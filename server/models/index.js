@@ -1,3 +1,27 @@
+const mongoose = require('mongoose');
+
+// Add global isDemo and demoSet fields across all models for safe demo seeding & isolation
+mongoose.plugin((schema) => {
+  if (!schema.path('isDemo')) {
+    schema.add({
+      isDemo: {
+        type: Boolean,
+        default: false,
+        index: true,
+      },
+    });
+  }
+  if (!schema.path('demoSet')) {
+    schema.add({
+      demoSet: {
+        type: String,
+        default: null,
+        index: true,
+      },
+    });
+  }
+});
+
 const User = require('./User');
 const Student = require('./Student');
 const Company = require('./Company');
