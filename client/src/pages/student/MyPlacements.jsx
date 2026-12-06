@@ -46,7 +46,7 @@ const MyPlacements = () => {
       </div>
 
       {placements.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-12 text-center">
           <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
             <Award className="w-6 h-6" />
           </div>
@@ -60,7 +60,7 @@ const MyPlacements = () => {
           {placements.map((placement) => (
             <div
               key={placement._id}
-              className="relative overflow-hidden bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm flex flex-col justify-between"
+              className="relative overflow-hidden bg-white rounded-xl border border-emerald-200 p-6 shadow-sm flex flex-col justify-between"
             >
               <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -z-0" />
 

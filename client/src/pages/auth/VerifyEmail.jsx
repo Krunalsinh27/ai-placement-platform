@@ -168,7 +168,7 @@ const VerifyEmail = () => {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Brand Icon */}
-        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-600/30">
+        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
           <ShieldCheck className="w-8 h-8" />
         </div>
         <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -181,7 +181,7 @@ const VerifyEmail = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 shadow-xl shadow-slate-200/50 rounded-2xl sm:px-10 border border-slate-200/80">
+        <div className="bg-white py-8 px-6 shadow-sm rounded-xl sm:px-10 border border-slate-200/80">
           {devOtp && (
             <div className="mb-6 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center justify-between gap-2 shadow-xs">
               <div className="flex items-center gap-2 min-w-0">

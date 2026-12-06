@@ -88,7 +88,7 @@ const ResetPassword = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-600/30">
+        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
           <Lock className="w-8 h-8" />
         </div>
         <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -100,7 +100,7 @@ const ResetPassword = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 shadow-xl shadow-slate-200/50 rounded-2xl sm:px-10 border border-slate-200/80">
+        <div className="bg-white py-8 px-6 shadow-sm rounded-xl sm:px-10 border border-slate-200/80">
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email Field */}
             <div>

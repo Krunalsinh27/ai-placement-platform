@@ -60,7 +60,7 @@ const ForgotPassword = () => {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Brand Icon */}
-        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-600/30">
+        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
           <KeyRound className="w-8 h-8" />
         </div>
         <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -72,7 +72,7 @@ const ForgotPassword = () => {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 shadow-xl shadow-slate-200/50 rounded-2xl sm:px-10 border border-slate-200/80">
+        <div className="bg-white py-8 px-6 shadow-sm rounded-xl sm:px-10 border border-slate-200/80">
           {!sentSuccess ? (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
@@ -121,7 +121,7 @@ const ForgotPassword = () => {
             </form>
           ) : (
             <div className="space-y-5">
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-start gap-3 text-emerald-800 text-xs leading-relaxed">
+              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-3 text-emerald-800 text-xs leading-relaxed">
                 <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600 mt-0.5" />
                 <div>
                   <p className="font-bold text-emerald-900 text-sm">Reset Code Sent!</p>

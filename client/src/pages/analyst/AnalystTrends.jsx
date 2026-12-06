@@ -99,7 +99,7 @@ const AnalystTrends = () => {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label className="block text-[11px] font-semibold text-slate-600 mb-1">State</label>
@@ -159,7 +159,7 @@ const AnalystTrends = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Branch Chart */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs lg:col-span-1">
+          <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs lg:col-span-1">
             <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
               Cohort Volume & Placements
             </h3>
@@ -192,7 +192,7 @@ const AnalystTrends = () => {
           </div>
 
           {/* Branch Table */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden lg:col-span-2">
+          <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden lg:col-span-2">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -250,7 +250,7 @@ const AnalystTrends = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Year Trend Chart */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs lg:col-span-1">
+          <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs lg:col-span-1">
             <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
               Placement Rate (%) by Year
             </h3>
@@ -289,7 +289,7 @@ const AnalystTrends = () => {
           </div>
 
           {/* Year Table */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden lg:col-span-2">
+          <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden lg:col-span-2">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>

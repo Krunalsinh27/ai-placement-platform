@@ -29,7 +29,7 @@ export function RoundTimelineDetails({ round: r, interviewSlots = [], timelineDa
     });
 
     return (
-      <div className="mt-2.5 p-4 rounded-2xl bg-brand-50/60 border border-brand-200/80 space-y-3 text-xs" data-testid="platform-test-timeline">
+      <div className="mt-2.5 p-4 rounded-xl bg-brand-50/60 border border-brand-200/80 space-y-3 text-xs" data-testid="platform-test-timeline">
         <div className="flex items-center justify-between pb-2 border-b border-brand-100">
           <div className="flex items-center gap-2">
             <span className="p-1.5 rounded-lg bg-brand-600 text-white">

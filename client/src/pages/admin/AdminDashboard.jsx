@@ -425,7 +425,7 @@ const AdminDashboard = () => {
       {/* Row 1: Top Metric Stat Cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {/* Total Students */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               Students
@@ -446,7 +446,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Total Applied */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               Applied
@@ -467,7 +467,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Total Placed */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               Placed
@@ -488,7 +488,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Placement Percentage */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               Rate
@@ -509,7 +509,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Highest Package */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               Highest CTC
@@ -530,7 +530,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Average Package */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               Average CTC
@@ -552,7 +552,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* College Settings Section */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
             <div className="p-2.5 rounded-xl bg-brand-50 text-brand-600 shrink-0 border border-brand-100">
@@ -607,7 +607,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* Pending TPO Colleague Approvals */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <div className={`p-2 rounded-xl shrink-0 ${pendingTpos.length > 0 ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'}`}>
@@ -714,7 +714,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* Pending Student Approvals (when requireStudentApproval is true) */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <div className={`p-2 rounded-xl shrink-0 ${pendingStudents.length > 0 ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 text-slate-600'}`}>
@@ -829,7 +829,7 @@ const AdminDashboard = () => {
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Placed vs Unplaced Pie Chart */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
           <div className="pb-3 border-b border-slate-100">
             <h3 className="text-sm font-bold text-slate-900">
               Placement Conversion Ratio
@@ -873,7 +873,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Placement Percentage by Branch Bar Chart */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
           <div className="pb-3 border-b border-slate-100">
             <h3 className="text-sm font-bold text-slate-900">
               Branch-Wise Placement Percentage
@@ -914,7 +914,7 @@ const AdminDashboard = () => {
       {/* Row 3: Top Recruiting Companies & Year-Wise Trend */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top Recruiting Companies */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
           <div className="pb-3 border-b border-slate-100">
             <h3 className="text-sm font-bold text-slate-900">
               Top Recruiting Companies
@@ -956,7 +956,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Year-Wise Placement Trend */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
           <div className="pb-3 border-b border-slate-100">
             <h3 className="text-sm font-bold text-slate-900">
               Year-Wise Placement Trend
@@ -1000,7 +1000,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* Row 4: Company Recruitment Performance Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100">
           <h3 className="text-sm font-bold text-slate-900">
             Company Recruitment Analytics

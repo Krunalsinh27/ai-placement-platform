@@ -84,7 +84,7 @@ const SuperadminDashboard = () => {
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {/* Colleges */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
             <span>Colleges</span>
             <Building2 className="w-4 h-4 text-brand-600" />
@@ -100,7 +100,7 @@ const SuperadminDashboard = () => {
         </div>
 
         {/* Students */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
             <span>Total Students</span>
             <Users className="w-4 h-4 text-blue-600" />
@@ -112,7 +112,7 @@ const SuperadminDashboard = () => {
         </div>
 
         {/* Recruiters & Employers */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
             <span>Employers</span>
             <Briefcase className="w-4 h-4 text-sky-600" />
@@ -126,7 +126,7 @@ const SuperadminDashboard = () => {
         </div>
 
         {/* Drives */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
             <span>Recruitment Drives</span>
             <TrendingUp className="w-4 h-4 text-purple-600" />
@@ -138,7 +138,7 @@ const SuperadminDashboard = () => {
         </div>
 
         {/* Placements */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
             <span>Accepted Offers</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -152,7 +152,7 @@ const SuperadminDashboard = () => {
         {/* Pending Accounts Override Card */}
         <Link
           to="/superadmin/pending-accounts"
-          className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:border-amber-300 transition-colors block group"
+          className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs hover:border-amber-300 transition-colors block group"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
             <span className="group-hover:text-amber-700 font-semibold">Pending Accounts</span>
@@ -172,7 +172,7 @@ const SuperadminDashboard = () => {
       {/* Pending Action Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Pending Colleges */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-amber-600" />
@@ -224,7 +224,7 @@ const SuperadminDashboard = () => {
         </div>
 
         {/* Pending Analysts */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-amber-600" />
@@ -277,7 +277,7 @@ const SuperadminDashboard = () => {
         </div>
 
         {/* Pending TPO & Student Accounts Panel */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <UserCheck className="w-4 h-4 text-amber-600" />

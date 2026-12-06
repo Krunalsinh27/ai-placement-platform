@@ -232,7 +232,7 @@ const AspirantExplore = () => {
 
       {/* Non-PCM Eligibility Notice (if applicable) */}
       {isNonPcmStream && (
-        <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+        <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             <span className="font-bold">Academic Eligibility Notice: </span>
@@ -245,7 +245,7 @@ const AspirantExplore = () => {
       {/* 1. RECOMMENDED FOR YOU SECTION                                        */}
       {/* ===================================================================== */}
       {!hasPreferences ? (
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-brand-50 to-brand-100/60 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-xl bg-brand-50 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shrink-0 shadow-sm shadow-brand-600/30">
               <Sparkles className="w-5 h-5" />
@@ -270,7 +270,7 @@ const AspirantExplore = () => {
       ) : (
         <div className="space-y-4">
           {/* Section Header & Toggles */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white rounded-2xl border border-brand-100 shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white rounded-xl border border-brand-100 shadow-xs">
             <div>
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-xs">
@@ -329,7 +329,7 @@ const AspirantExplore = () => {
 
           {/* Nationwide Fallback Notice if no matching colleges in home state */}
           {showNationwideFallback && (
-            <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+            <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <div className="leading-relaxed">
                 No colleges in <strong>{preferences.state}</strong> have enough data for your branches yet. Showing the best matches nationwide instead.
@@ -339,7 +339,7 @@ const AspirantExplore = () => {
 
           {/* In Your State Spotlight for colleges with too little branch data */}
           {inStateWithoutData.length > 0 && (
-            <div className="p-4 rounded-2xl bg-brand-50/60 border border-brand-200/80 space-y-2.5">
+            <div className="p-4 rounded-xl bg-brand-50/60 border border-brand-200/80 space-y-2.5">
               <div className="flex items-center gap-1.5 text-xs font-bold text-brand-900 uppercase tracking-wider">
                 <MapPin className="w-3.5 h-3.5 text-brand-600" />
                 <span>In Your State ({preferences.state})</span>
@@ -381,12 +381,12 @@ const AspirantExplore = () => {
 
           {/* Recommendations Cards Grid */}
           {recLoading ? (
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400">
+            <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-slate-400">
               <div className="w-7 h-7 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
               <p className="text-xs font-semibold">Calculating personalized branch recommendations...</p>
             </div>
           ) : visibleRecommendations.length === 0 ? (
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-xs">
+            <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-slate-500 text-xs">
               <Building2 className="w-7 h-7 mx-auto mb-1.5 text-slate-300" />
               <p className="font-semibold text-slate-700">No matching colleges in this filter view</p>
               <p className="text-slate-400 mt-0.5">
@@ -400,7 +400,7 @@ const AspirantExplore = () => {
                 return (
                   <div
                     key={`rec-${c._id}`}
-                    className={`bg-white rounded-2xl border transition-all flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
+                    className={`bg-white rounded-xl border transition-all flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
                       c.isHomeState
                         ? 'border-amber-300 ring-1 ring-amber-200/60'
                         : 'border-slate-200/90'
@@ -559,7 +559,7 @@ const AspirantExplore = () => {
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-3">
           <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -614,12 +614,12 @@ const AspirantExplore = () => {
 
         {/* Colleges Grid */}
         {loading ? (
-          <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
+          <div className="bg-white p-12 rounded-xl border border-slate-200 text-center text-slate-400">
             <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs font-semibold">Loading college records...</p>
           </div>
         ) : colleges.length === 0 ? (
-          <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-500">
+          <div className="bg-white p-12 rounded-xl border border-slate-200 text-center text-slate-500">
             <Building2 className="w-8 h-8 mx-auto mb-2 text-slate-300" />
             {stateFilter ? (
               <div className="space-y-2 max-w-md mx-auto">
@@ -657,7 +657,7 @@ const AspirantExplore = () => {
               return (
                 <div
                   key={c._id}
-                  className="bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden"
+                  className="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden"
                 >
                   <div className="p-5 space-y-3">
                     <div className="flex items-start justify-between gap-2">

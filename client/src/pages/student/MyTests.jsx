@@ -92,7 +92,7 @@ export default function MyTests() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-            <span className="p-2 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100">
+            <span className="p-2 rounded-xl bg-brand-50 text-brand-600 border border-brand-100">
               <FileText className="w-6 h-6" />
             </span>
             <span>My Tests</span>
@@ -114,7 +114,7 @@ export default function MyTests() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 p-1.5 bg-slate-100/80 rounded-2xl border border-slate-200/80 overflow-x-auto">
+      <div className="flex items-center gap-2 p-1.5 bg-slate-100/80 rounded-xl border border-slate-200/80 overflow-x-auto">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -145,16 +145,16 @@ export default function MyTests() {
 
       {/* Main Content Area */}
       {loading ? (
-        <div className="min-h-[280px] bg-white rounded-3xl border border-slate-200/80 p-12 flex flex-col items-center justify-center text-center">
-          <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center animate-spin mb-3">
+        <div className="min-h-[280px] bg-white rounded-xl border border-slate-200/80 p-12 flex flex-col items-center justify-center text-center">
+          <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center animate-spin mb-3">
             <RefreshCw className="w-6 h-6" />
           </div>
           <p className="text-sm font-bold text-slate-800">Loading your assessments...</p>
           <p className="text-xs text-slate-400 mt-0.5">Fetching test windows and attempt statuses</p>
         </div>
       ) : error ? (
-        <div className="bg-white rounded-3xl border border-rose-200 p-8 text-center space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+        <div className="bg-white rounded-xl border border-rose-200 p-8 text-center space-y-3">
+          <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <h3 className="text-base font-bold text-slate-900">Failed to Load Assessments</h3>
@@ -169,8 +169,8 @@ export default function MyTests() {
         </div>
       ) : currentTabTests.length === 0 ? (
         /* Empty State */
-        <div className="min-h-[260px] bg-white rounded-3xl border border-slate-200/80 p-12 flex flex-col items-center justify-center text-center space-y-3 shadow-2xs">
-          <div className="w-14 h-14 rounded-3xl bg-slate-100 text-slate-400 flex items-center justify-center">
+        <div className="min-h-[260px] bg-white rounded-xl border border-slate-200/80 p-12 flex flex-col items-center justify-center text-center space-y-3 shadow-2xs">
+          <div className="w-14 h-14 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center">
             <Layers className="w-7 h-7" />
           </div>
           <div className="space-y-1">
@@ -214,7 +214,7 @@ export default function MyTests() {
               <div
                 key={test.roundId}
                 data-testid={`test-card-${test.roundId}`}
-                className="rounded-3xl border border-slate-200/80 p-5 bg-white hover:border-brand-300 hover:shadow-xs transition-all space-y-4 flex flex-col justify-between"
+                className="rounded-xl border border-slate-200/80 p-5 bg-white hover:border-brand-300 hover:shadow-xs transition-all space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   {/* Top: Company, Drive Title & Status Badge */}
@@ -248,7 +248,7 @@ export default function MyTests() {
                   </div>
 
                   {/* Window in IST & Duration Info */}
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50/70 p-3 rounded-2xl border border-slate-200/60">
+                  <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50/70 p-3 rounded-xl border border-slate-200/60">
                     <div>
                       <span className="text-slate-400 block font-medium">Window Opens (IST):</span>
                       <strong className="text-slate-800 font-semibold">

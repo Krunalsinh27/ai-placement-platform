@@ -517,7 +517,7 @@ const StudioWizard = () => {
         )}
 
         {/* Dynamic Step Component */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-xs">
+        <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-8 shadow-xs">
           {/* STEP 1: START */}
           {currentStep.id === 'start' && (
             <div className="space-y-6" data-testid="wizard-step-start">
@@ -525,7 +525,7 @@ const StudioWizard = () => {
                 {/* Option A: Blank */}
                 <div
                   onClick={() => setStartMode('blank')}
-                  className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
+                  className={`p-5 rounded-xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'blank'
                       ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
@@ -556,7 +556,7 @@ const StudioWizard = () => {
                 {/* Option B: College Profile */}
                 <div
                   onClick={() => setStartMode('profile')}
-                  className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
+                  className={`p-5 rounded-xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'profile'
                       ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
@@ -589,7 +589,7 @@ const StudioWizard = () => {
                 {/* Option C: Upload Resume */}
                 <div
                   onClick={() => setStartMode('upload')}
-                  className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
+                  className={`p-5 rounded-xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'upload'
                       ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
@@ -627,7 +627,7 @@ const StudioWizard = () => {
                 {/* Option D: Paste Text */}
                 <div
                   onClick={() => setStartMode('text')}
-                  className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
+                  className={`p-5 rounded-xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'text'
                       ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'

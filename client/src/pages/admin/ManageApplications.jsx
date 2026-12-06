@@ -360,7 +360,7 @@ const ManageApplications = () => {
 
       {/* Selected Drive Summary Card */}
       {currentDrive && (
-        <div className="p-4 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 font-extrabold flex items-center justify-center text-sm">
               {currentDrive.company?.name?.charAt(0) || 'C'}
@@ -446,7 +446,7 @@ const ManageApplications = () => {
       )}
 
       {/* Applicants Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
         <Table
           columns={columns}
           data={paginatedApplications}

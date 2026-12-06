@@ -94,7 +94,7 @@ const AiDashboard = () => {
           {/* Top KPI Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Total Calls */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
+            <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
                 <span>Total Calls</span>
                 <Activity className="w-4 h-4 text-brand-600" />
@@ -113,7 +113,7 @@ const AiDashboard = () => {
             </div>
 
             {/* Estimated Spend */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
+            <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
                 <span>Estimated Cost</span>
                 <DollarSign className="w-4 h-4 text-emerald-600" />
@@ -130,7 +130,7 @@ const AiDashboard = () => {
             </div>
 
             {/* Daily Quota Utilization */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
+            <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
                 <span>Today's Quota</span>
                 <Zap className="w-4 h-4 text-amber-500" />
@@ -157,7 +157,7 @@ const AiDashboard = () => {
             </div>
 
             {/* Resiliency & Latency */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
+            <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
                 <span>Average Latency</span>
                 <Clock className="w-4 h-4 text-violet-600" />
@@ -175,7 +175,7 @@ const AiDashboard = () => {
           </div>
 
           {/* Circuit Breakers & Provider Health */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs space-y-4">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Server className="w-4 h-4 text-brand-600" />
@@ -242,7 +242,7 @@ const AiDashboard = () => {
           </div>
 
           {/* Feature Breakdown Table */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+          <div className="bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-2xs">
             <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">
@@ -316,7 +316,7 @@ const AiDashboard = () => {
           </div>
 
           {/* Feature Flags Registry */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs space-y-3">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-2xs space-y-3">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-brand-600" />
               <h3 className="text-sm font-bold text-slate-900">

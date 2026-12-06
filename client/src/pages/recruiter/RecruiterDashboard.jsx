@@ -59,13 +59,13 @@ const RecruiterDashboard = () => {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-40 bg-slate-200 rounded-2xl animate-pulse" />
+        <div className="h-40 bg-slate-200 rounded-xl animate-pulse" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="h-28 bg-slate-200 rounded-xl animate-pulse" />
           ))}
         </div>
-        <div className="h-64 bg-slate-200 rounded-2xl animate-pulse" />
+        <div className="h-64 bg-slate-200 rounded-xl animate-pulse" />
       </div>
     );
   }
@@ -85,8 +85,8 @@ const RecruiterDashboard = () => {
   return (
     <div className="space-y-6">
       {/* Welcome & Company Header Card */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-slate-900/10 border border-slate-800">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden bg-brand-900 rounded-xl p-6 sm:p-8 text-white shadow-sm border border-slate-800">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-4 sm:gap-5">
@@ -94,13 +94,13 @@ const RecruiterDashboard = () => {
               <img
                 src={company.logoUrl}
                 alt={company?.name}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain bg-white p-2 border border-white/20 shadow-md shrink-0"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-contain bg-white p-2 border border-white/20 shadow-md shrink-0"
                 onError={(e) => {
                   e.target.style.display = 'none';
                 }}
               />
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-sky-500 to-brand-600 flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-sky-500/30 shrink-0">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-brand-600 flex items-center justify-center text-white text-2xl font-black shadow-sm shrink-0">
                 <Building2 className="w-10 h-10" />
               </div>
             )}
@@ -138,7 +138,7 @@ const RecruiterDashboard = () => {
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <Link
               to="/recruiter/requirements"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition-all shadow-md shadow-sky-500/25"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-sm"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Job Requirements</span>
@@ -157,7 +157,7 @@ const RecruiterDashboard = () => {
       {/* Metric Cards Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Requirements Metric */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Job Postings
@@ -175,7 +175,7 @@ const RecruiterDashboard = () => {
         </div>
 
         {/* Total Openings Metric */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Total Openings
@@ -193,7 +193,7 @@ const RecruiterDashboard = () => {
         </div>
 
         {/* Drives count */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Campus Drives
@@ -211,7 +211,7 @@ const RecruiterDashboard = () => {
         </div>
 
         {/* Highest Package */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Max Package
@@ -230,7 +230,7 @@ const RecruiterDashboard = () => {
       </div>
 
       {/* Job Requirements Section */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-4">
+      <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -270,7 +270,7 @@ const RecruiterDashboard = () => {
             {requirements.slice(0, 3).map((r) => (
               <div
                 key={r._id}
-                className="p-4 rounded-xl border border-slate-200/80 hover:border-brand-300 transition-all bg-gradient-to-b from-white to-slate-50/50 flex flex-col justify-between space-y-3"
+                className="p-4 rounded-xl border border-slate-200/80 hover:border-brand-300 transition-all bg-white flex flex-col justify-between space-y-3"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-1.5">
@@ -314,7 +314,7 @@ const RecruiterDashboard = () => {
       {/* Main Grid: Posted Drives & Company Details */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Drives Table */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
@@ -391,7 +391,7 @@ const RecruiterDashboard = () => {
 
         {/* Right Column: Company Info Snapshot */}
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-4">
+          <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-4">
             <h2 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
               <Building2 className="w-4 h-4 text-sky-600" />
               <span>Company Information</span>

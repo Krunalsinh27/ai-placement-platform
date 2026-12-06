@@ -379,7 +379,7 @@ const ManageDrives = () => {
       </div>
 
       {/* Drives Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
         <Table
           columns={columns}
           data={paginatedDrives}

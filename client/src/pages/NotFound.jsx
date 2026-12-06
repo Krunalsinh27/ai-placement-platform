@@ -6,7 +6,7 @@ const NotFound = () => {
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
       <div className="text-center max-w-md">
-        <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center mx-auto mb-4">
           <HelpCircle className="w-8 h-8" />
         </div>
         <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">404</h1>
@@ -17,7 +17,7 @@ const NotFound = () => {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Dashboard</span>

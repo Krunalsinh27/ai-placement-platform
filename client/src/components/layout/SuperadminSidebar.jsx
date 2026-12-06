@@ -115,7 +115,7 @@ const SuperadminSidebar = ({ isOpen, onClose }) => {
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800 bg-black/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-600 flex items-center justify-center text-white shadow-md shadow-rose-600/30">
+            <div className="w-8 h-8 rounded-lg bg-rose-600 flex items-center justify-center text-white shadow-sm">
               <ShieldAlert className="w-4 h-4" />
             </div>
             <div>

@@ -367,20 +367,20 @@ const DriveProgress = () => {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-44 bg-slate-200 rounded-2xl animate-pulse" />
+        <div className="h-44 bg-slate-200 rounded-xl animate-pulse" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="h-24 bg-slate-200 rounded-xl animate-pulse" />
           ))}
         </div>
-        <div className="h-96 bg-slate-200 rounded-2xl animate-pulse" />
+        <div className="h-96 bg-slate-200 rounded-xl animate-pulse" />
       </div>
     );
   }
 
   if (!driveData || !driveData.drive) {
     return (
-      <div className="text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <div className="text-center py-16 bg-white rounded-xl border border-slate-200">
         <Briefcase className="w-12 h-12 text-slate-300 mx-auto mb-3" />
         <h3 className="text-base font-bold text-slate-700">Drive Not Found</h3>
         <Link
@@ -525,17 +525,17 @@ const DriveProgress = () => {
       </div>
 
       {/* Main Drive Banner */}
-      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs relative overflow-hidden">
+      <div className="bg-white rounded-xl p-6 sm:p-7 border border-slate-200/90 shadow-xs relative overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             {drive.company?.logoUrl ? (
               <img
                 src={drive.company.logoUrl}
                 alt={drive.company.name}
-                className="w-16 h-16 rounded-2xl object-contain bg-slate-50 p-2 border border-slate-200 shrink-0"
+                className="w-16 h-16 rounded-xl object-contain bg-slate-50 p-2 border border-slate-200 shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-brand-50 text-brand-700 font-bold text-2xl flex items-center justify-center shrink-0 border border-brand-100">
+              <div className="w-16 h-16 rounded-xl bg-brand-50 text-brand-700 font-bold text-2xl flex items-center justify-center shrink-0 border border-brand-100">
                 {drive.company?.name?.charAt(0) || 'C'}
               </div>
             )}
@@ -611,27 +611,27 @@ const DriveProgress = () => {
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Applied</span>
           <p className="text-xl font-extrabold text-slate-900 mt-1">{metrics.totalApplied || 0}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Valid Enrolled</span>
           <p className="text-xl font-extrabold text-brand-700 mt-1">{metrics.validApplicants || 0}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Excluded</span>
           <p className="text-xl font-extrabold text-rose-600 mt-1">{metrics.excludedCount || 0}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Rounds</span>
           <p className="text-xl font-extrabold text-slate-900 mt-1">{rounds.length}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Offers Made</span>
           <p className="text-xl font-extrabold text-amber-700 mt-1">{metrics.totalOffers || 0}</p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+        <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Accepted Offers</span>
           <p className="text-xl font-extrabold text-emerald-600 mt-1">{metrics.acceptedOffers || 0}</p>
         </div>
@@ -686,7 +686,7 @@ const DriveProgress = () => {
       {activeTab === 'pipeline' && (
         <div className="space-y-6">
           {rounds.length === 0 ? (
-            <div className="p-12 text-center bg-white rounded-2xl border border-dashed border-slate-300">
+            <div className="p-12 text-center bg-white rounded-xl border border-dashed border-slate-300">
               <Layers className="w-10 h-10 text-slate-300 mx-auto mb-2" />
               <h3 className="font-bold text-sm text-slate-800">No Rounds Scheduled Yet</h3>
               <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -725,7 +725,7 @@ const DriveProgress = () => {
 
               {/* Current Round Overview Card */}
               {currentRound && (
-                <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-6">
+                <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-xs space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
                     <div>
                       <div className="flex items-center gap-2">
@@ -782,7 +782,7 @@ const DriveProgress = () => {
                   {/* Interview Live Status & Panel Queue (Task 29B) */}
                   {['technical', 'hr', 'group_discussion'].includes(currentRound.type) && (
                     <div className="space-y-4 pt-2">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-brand-50/70 border border-brand-100">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-brand-50/70 border border-brand-100">
                         <div className="flex items-center gap-2.5">
                           <div className="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold shadow-xs">
                             <Video className="w-4 h-4" />
@@ -810,19 +810,19 @@ const DriveProgress = () => {
 
                       {/* Summary Metrics */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-                        <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                           <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Slots</span>
                           <span className="text-base font-black text-slate-800">{interviewSlots.length}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800">
+                        <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
                           <span className="text-[10px] uppercase font-bold text-amber-700 block">In Progress</span>
                           <span className="text-base font-black">{interviewSlots.filter((s) => s.status === 'in_progress').length}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
                           <span className="text-[10px] uppercase font-bold text-emerald-700 block">Completed</span>
                           <span className="text-base font-black">{interviewSlots.filter((s) => s.status === 'completed').length}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800">
+                        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
                           <span className="text-[10px] uppercase font-bold text-rose-700 block">No Show</span>
                           <span className="text-base font-black">{interviewSlots.filter((s) => s.status === 'no_show').length}</span>
                         </div>
@@ -838,7 +838,7 @@ const DriveProgress = () => {
                             {interviewPanels.map((panel) => {
                               const panelSlotCount = interviewSlots.filter((s) => s.panel?._id === panel._id).length;
                               return (
-                                <div key={panel._id} className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-xs space-y-1.5">
+                                <div key={panel._id} className="p-3 rounded-xl bg-white border border-slate-200 shadow-xs text-xs space-y-1.5">
                                   <div className="flex items-center justify-between">
                                     <span className="font-bold text-slate-900">{panel.name}</span>
                                     <span className="text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
@@ -867,7 +867,7 @@ const DriveProgress = () => {
                           <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                             Live Queue Slots & Re-Test Actions ({interviewSlots.length})
                           </h4>
-                          <div className="overflow-x-auto border border-slate-200 rounded-2xl bg-white shadow-xs">
+                          <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-xs">
                             <table className="w-full text-left text-xs">
                               <thead className="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200 tracking-wider">
                                 <tr>
@@ -976,7 +976,7 @@ const DriveProgress = () => {
                   {/* On-Platform Aptitude Assessment Read-Only Status & Re-Test (Task 32B) */}
                   {currentRound.deliveryMode === 'platform_test' && (
                     <div className="space-y-4 pt-2">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-brand-50/70 border border-brand-100">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-brand-50/70 border border-brand-100">
                         <div className="flex items-center gap-2.5">
                           <div className="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold shadow-xs">
                             <BookOpen className="w-4 h-4" />
@@ -1046,7 +1046,7 @@ const DriveProgress = () => {
                         const visibleCount = testReadiness?.visibleStudentCount ?? (currentRound.metrics?.totalEnrolled || 0);
 
                         return (
-                          <div className={`p-4.5 rounded-2xl border transition-all ${
+                          <div className={`p-4.5 rounded-xl border transition-all ${
                             isReady
                               ? 'bg-emerald-50/60 border-emerald-200'
                               : 'bg-amber-50/60 border-amber-200'
@@ -1142,36 +1142,36 @@ const DriveProgress = () => {
 
                       {/* Summary Metrics */}
                       <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-center">
-                        <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                           <span className="text-[10px] uppercase font-bold text-slate-400 block">Enrolled</span>
                           <span className="text-base font-black text-slate-800">
                             {aptitudeSummary?.totalEnrolled ?? currentRound.metrics?.totalEnrolled ?? 0}
                           </span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
                           <span className="text-[10px] uppercase font-bold text-emerald-700 block">Submitted</span>
                           <span className="text-base font-black">{aptitudeSummary?.submittedCount ?? 0}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-800">
+                        <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-800">
                           <span className="text-[10px] uppercase font-bold text-sky-700 block">In Progress</span>
                           <span className="text-base font-black">{aptitudeSummary?.inProgressCount ?? 0}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800">
+                        <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
                           <span className="text-[10px] uppercase font-bold text-amber-700 block">Not Started</span>
                           <span className="text-base font-black">{aptitudeSummary?.notStartedCount ?? 0}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800">
+                        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
                           <span className="text-[10px] uppercase font-bold text-rose-700 block">Absent</span>
                           <span className="text-base font-black">{aptitudeSummary?.absentCount ?? 0}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-brand-50 border border-brand-200 text-brand-900">
+                        <div className="p-3 rounded-xl bg-brand-50 border border-brand-200 text-brand-900">
                           <span className="text-[10px] uppercase font-bold text-brand-700 block">Average Score</span>
                           <span className="text-base font-black">{aptitudeSummary?.averageScore ?? 0}%</span>
                         </div>
                       </div>
 
                       {/* Candidate Results Table */}
-                      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+                      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-xs text-slate-700">
                             <thead className="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
@@ -1405,7 +1405,7 @@ const DriveProgress = () => {
 
       {/* TAB 2: APPLICANTS LIST */}
       {activeTab === 'applicants' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 flex-wrap">
               <h3 className="font-bold text-sm text-slate-900">
@@ -1540,7 +1540,7 @@ const DriveProgress = () => {
 
       {/* TAB 3: ATTENDANCE SHEET */}
       {activeTab === 'attendance' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <h3 className="font-bold text-sm text-slate-900">Attendance Verification Sheet</h3>
@@ -1623,7 +1623,7 @@ const DriveProgress = () => {
 
       {/* TAB 4: DAY-WISE CLASH REPORT */}
       {activeTab === 'clashes' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-5">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-5 shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
               <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
@@ -1653,7 +1653,7 @@ const DriveProgress = () => {
           ) : !clashReport ? (
             <p className="text-xs text-slate-400 py-6 text-center">No clash report available for selected date.</p>
           ) : clashReport.totalClashes === 0 ? (
-            <div className="p-6 bg-emerald-50 rounded-2xl border border-emerald-200 text-center space-y-1">
+            <div className="p-6 bg-emerald-50 rounded-xl border border-emerald-200 text-center space-y-1">
               <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
               <h4 className="font-bold text-emerald-900 text-sm">Zero Clashes Detected for {clashDate}</h4>
               <p className="text-xs text-emerald-700">
@@ -1718,8 +1718,8 @@ const DriveProgress = () => {
       {/* Confirmation Modal: Freeze List */}
       {freezeModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
               <Lock className="w-6 h-6" />
             </div>
 
@@ -1758,10 +1758,10 @@ const DriveProgress = () => {
       {/* Round Announcement Modal */}
       {announcementModalOpen && currentRound && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in duration-200">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
                   <Megaphone className="w-4 h-4" />
                 </div>
                 <div>
@@ -1788,7 +1788,7 @@ const DriveProgress = () => {
             ) : (
               <div>
                 {/* Recipient Count Indicator */}
-                <div className="p-3 bg-purple-50/70 border border-purple-100 rounded-2xl flex items-center justify-between mb-4">
+                <div className="p-3 bg-purple-50/70 border border-purple-100 rounded-xl flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <Users className="w-4 h-4 text-purple-600" />
                     <span className="text-xs font-semibold text-purple-900">
@@ -1853,7 +1853,7 @@ const DriveProgress = () => {
                   </form>
                 ) : (
                   <div className="space-y-4 text-xs">
-                    <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 space-y-2">
+                    <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
                       <div className="flex items-center gap-2 font-bold text-amber-900 text-sm">
                         <AlertCircle className="w-4 h-4 text-amber-600" />
                         <span>Confirm Announcement Broadcast</span>
@@ -1867,7 +1867,7 @@ const DriveProgress = () => {
                       </p>
                     </div>
 
-                    <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
+                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-slate-400 block">Subject</span>
                         <span className="font-bold text-slate-900">{announcementForm.subject}</span>

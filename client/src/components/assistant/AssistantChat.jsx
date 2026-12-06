@@ -690,7 +690,7 @@ const AssistantChat = ({ role: propRole = null }) => {
   const conversationGroups = groupConversationsByDate(filteredConversations);
 
   return (
-    <div className="flex flex-1 min-h-0 w-full h-full bg-slate-950 text-slate-100 overflow-hidden rounded-2xl border border-slate-800 shadow-2xl">
+    <div className="flex flex-1 min-h-0 w-full h-full bg-slate-950 text-slate-100 overflow-hidden rounded-xl border border-slate-800 shadow-2xl">
       {/* Sidebar / Conversation Drawer */}
       <div
         className={`${
@@ -896,7 +896,7 @@ const AssistantChat = ({ role: propRole = null }) => {
             >
               <MessageSquare className="w-4 h-4" />
             </button>
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-500 flex items-center justify-center text-white shadow-md">
+            <div className="w-8 h-8 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -943,7 +943,7 @@ const AssistantChat = ({ role: propRole = null }) => {
         >
           {messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center max-w-2xl mx-auto text-center py-10">
-              <div className="w-16 h-16 rounded-2xl bg-brand-600/10 border border-brand-500/20 flex items-center justify-center text-brand-400 mb-4 shadow-xl">
+              <div className="w-16 h-16 rounded-xl bg-brand-600/10 border border-brand-500/20 flex items-center justify-center text-brand-400 mb-4 shadow-xl">
                 <Sparkles className="w-8 h-8" />
               </div>
               <h1 className="text-xl md:text-2xl font-bold text-slate-100 mb-2">
@@ -989,7 +989,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                       </div>
                     )}
                     <div
-                      className={`rounded-2xl px-4 py-3.5 shadow-md max-w-full break-words ${
+                      className={`rounded-xl px-4 py-3.5 shadow-md max-w-full break-words ${
                         isUser
                           ? 'bg-brand-600 text-white rounded-tr-none text-sm leading-relaxed'
                           : 'bg-slate-800/80 border border-slate-700 text-slate-100 text-[15px] leading-7 rounded-tl-none'
@@ -1134,7 +1134,7 @@ const AssistantChat = ({ role: propRole = null }) => {
               e.preventDefault();
               handleSubmit();
             }}
-            className="flex flex-col gap-2 bg-slate-900/90 border border-slate-800 focus-within:border-brand-500/70 rounded-2xl p-2.5 shadow-xl transition-colors"
+            className="flex flex-col gap-2 bg-slate-900/90 border border-slate-800 focus-within:border-brand-500/70 rounded-xl p-2.5 shadow-xl transition-colors"
           >
             <textarea
               ref={textareaRef}

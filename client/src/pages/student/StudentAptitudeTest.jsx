@@ -353,7 +353,7 @@ export default function StudentAptitudeTest() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center animate-spin mb-4">
+        <div className="w-12 h-12 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center animate-spin mb-4">
           <RefreshCw className="w-6 h-6" />
         </div>
         <h3 className="text-base font-bold text-slate-800">Initializing Assessment Session...</h3>
@@ -365,8 +365,8 @@ export default function StudentAptitudeTest() {
   if (error) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-3xl border border-rose-200 p-8 shadow-xs text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+        <div className="max-w-md w-full bg-white rounded-xl border border-rose-200 p-8 shadow-xs text-center space-y-4">
+          <div className="w-14 h-14 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
             <XCircle className="w-8 h-8" />
           </div>
           <div className="space-y-1">
@@ -420,7 +420,7 @@ export default function StudentAptitudeTest() {
         </header>
 
         <main className="flex-1 flex items-center justify-center p-4">
-          <div className="max-w-xl w-full bg-white rounded-3xl border border-slate-200/80 p-8 shadow-sm text-center space-y-6">
+          <div className="max-w-xl w-full bg-white rounded-xl border border-slate-200/80 p-8 shadow-sm text-center space-y-6">
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-9 h-9" />
             </div>
@@ -437,7 +437,7 @@ export default function StudentAptitudeTest() {
 
             {/* If recruiter permitted candidate score visibility */}
             {showScore ? (
-              <div className="p-6 rounded-2xl bg-brand-50/60 border border-brand-100 text-center space-y-3">
+              <div className="p-6 rounded-xl bg-brand-50/60 border border-brand-100 text-center space-y-3">
                 <span className="text-xs font-bold text-brand-700 uppercase tracking-wider">Your Test Performance</span>
                 <div className="flex items-center justify-center gap-6">
                   <div>
@@ -458,7 +458,7 @@ export default function StudentAptitudeTest() {
                 </div>
               </div>
             ) : (
-              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+              <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
                 <span className="font-bold text-slate-800 block">Score Visibility Notice:</span>
                 <p>
                   Scores for this assessment are kept confidential until the hiring team completes evaluation and publishes shortlisting results.
@@ -476,13 +476,13 @@ export default function StudentAptitudeTest() {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to="/student/dashboard"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 transition-all shadow-xs"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 transition-all shadow-xs"
               >
                 <span>Back to Dashboard</span>
               </Link>
               <Link
                 to="/student/tests"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-all shadow-xs"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-all shadow-xs"
               >
                 <span>My Tests</span>
               </Link>
@@ -516,7 +516,7 @@ export default function StudentAptitudeTest() {
         </header>
 
         <main className="flex-1 p-4 md:p-8 flex items-center justify-center">
-          <div className="max-w-2xl w-full bg-white rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-xs space-y-6">
+          <div className="max-w-2xl w-full bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 px-2 py-0.5 rounded-full bg-brand-50 border border-brand-200">
@@ -529,26 +529,26 @@ export default function StudentAptitudeTest() {
                   {roundInfo?.companyName} • {roundInfo?.role}
                 </p>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                 <FileText className="w-6 h-6" />
               </div>
             </div>
 
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Duration</span>
                 <span className="text-base font-black text-slate-900">{roundInfo?.durationMinutes || 60} min</span>
               </div>
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Questions</span>
                 <span className="text-base font-black text-slate-900">{roundInfo?.questionCount || 0}</span>
               </div>
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total Marks</span>
                 <span className="text-base font-black text-slate-900">{roundInfo?.totalMarks || 0}</span>
               </div>
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Negative Marking</span>
                 <span className={`text-xs font-bold block mt-1 ${roundInfo?.negativeMarking ? 'text-amber-600' : 'text-emerald-600'}`}>
                   {roundInfo?.negativeMarking ? 'Enabled' : 'None'}
@@ -558,7 +558,7 @@ export default function StudentAptitudeTest() {
 
             {/* Pre-start Window State Warning if disabled */}
             {btnState.disabled && (
-              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-2.5">
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-2.5">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>
                   {btnState.action === 'not_scheduled'
@@ -571,7 +571,7 @@ export default function StudentAptitudeTest() {
             )}
 
             {/* Test Guidelines */}
-            <div className="space-y-3 bg-slate-50/80 rounded-2xl p-5 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+            <div className="space-y-3 bg-slate-50/80 rounded-xl p-5 border border-slate-200 text-xs text-slate-700 leading-relaxed">
               <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-brand-600" />
                 <span>Assessment Instructions & Guidelines:</span>
@@ -607,7 +607,7 @@ export default function StudentAptitudeTest() {
                   <button
                     type="button"
                     disabled
-                    className="w-full sm:w-auto px-8 py-3 rounded-2xl bg-slate-200 text-slate-500 font-bold text-sm shadow-none cursor-not-allowed border border-slate-300"
+                    className="w-full sm:w-auto px-8 py-3 rounded-xl bg-slate-200 text-slate-500 font-bold text-sm shadow-none cursor-not-allowed border border-slate-300"
                   >
                     {btnState.action === 'before_window'
                       ? btnState.label
@@ -627,7 +627,7 @@ export default function StudentAptitudeTest() {
                 <button
                   type="button"
                   onClick={() => setStartConfirmOpen(true)}
-                  className="w-full sm:w-auto px-8 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
                 >
                   Begin Assessment
                 </button>
@@ -639,7 +639,7 @@ export default function StudentAptitudeTest() {
         {/* Start Confirmation Dialog */}
         {startConfirmOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
+            <div className="bg-white rounded-xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
               <div className="w-12 h-12 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
                 <Clock className="w-6 h-6" />
               </div>
@@ -719,7 +719,7 @@ export default function StudentAptitudeTest() {
           <div className="flex items-center gap-3">
             {/* Timer Badge */}
             <div
-              className={`px-3.5 py-1.5 rounded-2xl border font-mono font-black text-sm flex items-center gap-2 transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl border font-mono font-black text-sm flex items-center gap-2 transition-all ${
                 isTimeCritical
                   ? 'bg-rose-50 border-rose-300 text-rose-700 animate-pulse'
                   : isTimeWarning
@@ -764,7 +764,7 @@ export default function StudentAptitudeTest() {
       {/* 2. MAIN SPLIT WORKSPACE: QUESTIONS & NAVIGATOR */}
       <div className="max-w-7xl mx-auto w-full p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6 flex-1">
         {/* LEFT / CENTER: ACTIVE QUESTION DISPLAY (3 cols) */}
-        <div className="lg:col-span-3 flex flex-col justify-between bg-white rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-xs">
+        <div className="lg:col-span-3 flex flex-col justify-between bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 shadow-xs">
           {currentQ ? (
             <div className="space-y-6">
               {/* Question metadata */}
@@ -803,7 +803,7 @@ export default function StudentAptitudeTest() {
                       key={oIdx}
                       type="button"
                       onClick={() => handleSelectOption(oIdx)}
-                      className={`w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 cursor-pointer ${
+                      className={`w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3.5 cursor-pointer ${
                         isSelected
                           ? 'bg-brand-50/80 border-brand-400 ring-2 ring-brand-400/20 text-brand-900 shadow-xs'
                           : 'bg-white border-slate-200 hover:border-brand-200 hover:bg-slate-50 text-slate-800'
@@ -878,7 +878,7 @@ export default function StudentAptitudeTest() {
 
         {/* RIGHT COLUMN: QUESTION NAVIGATOR PALETTE (1 col) */}
         <div className="lg:col-span-1 space-y-4">
-          <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-4">
             <h3 className="font-black text-slate-900 text-sm">Question Navigator</h3>
 
             {/* Status Legend */}
@@ -932,7 +932,7 @@ export default function StudentAptitudeTest() {
       {/* 3. SUBMIT CONFIRMATION MODAL */}
       {submitConfirmOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5 text-center">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5 text-center">
             <div className="w-14 h-14 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
               <Send className="w-7 h-7" />
             </div>
@@ -946,11 +946,11 @@ export default function StudentAptitudeTest() {
 
             {/* Answer summary counts */}
             <div className="grid grid-cols-2 gap-3 py-2">
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
                 <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Answered</span>
                 <span className="text-xl font-black text-emerald-900">{answeredCount}</span>
               </div>
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-2xl text-center">
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center">
                 <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">Unanswered</span>
                 <span className="text-xl font-black text-amber-900">{unansweredCount}</span>
               </div>

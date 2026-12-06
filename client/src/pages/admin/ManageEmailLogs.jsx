@@ -149,7 +149,7 @@ const ManageEmailLogs = () => {
             setStatusFilter('all');
             setPage(1);
           }}
-          className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+          className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
             statusFilter === 'all'
               ? 'bg-brand-50 border-brand-200 shadow-xs ring-1 ring-brand-500/20'
               : 'bg-white border-slate-200 hover:bg-slate-50'
@@ -164,7 +164,7 @@ const ManageEmailLogs = () => {
             setStatusFilter('sent');
             setPage(1);
           }}
-          className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+          className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
             statusFilter === 'sent'
               ? 'bg-emerald-50 border-emerald-200 shadow-xs ring-1 ring-emerald-500/20'
               : 'bg-white border-slate-200 hover:bg-slate-50'
@@ -179,7 +179,7 @@ const ManageEmailLogs = () => {
             setStatusFilter('failed');
             setPage(1);
           }}
-          className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+          className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
             statusFilter === 'failed'
               ? 'bg-rose-50 border-rose-200 shadow-xs ring-1 ring-rose-500/20'
               : 'bg-white border-slate-200 hover:bg-slate-50'
@@ -194,7 +194,7 @@ const ManageEmailLogs = () => {
             setStatusFilter('queued');
             setPage(1);
           }}
-          className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+          className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
             statusFilter === 'queued'
               ? 'bg-amber-50 border-amber-200 shadow-xs ring-1 ring-amber-500/20'
               : 'bg-white border-slate-200 hover:bg-slate-50'
@@ -206,7 +206,7 @@ const ManageEmailLogs = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         <form onSubmit={handleSearchSubmit} className="flex-1 flex items-center gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -246,7 +246,7 @@ const ManageEmailLogs = () => {
       </div>
 
       {/* Main Logs Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200">

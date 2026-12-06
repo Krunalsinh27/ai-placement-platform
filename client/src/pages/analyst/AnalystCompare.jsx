@@ -117,7 +117,7 @@ const AnalystCompare = () => {
       </div>
 
       {/* College Selector Control */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex-1 max-w-md">
             <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -176,7 +176,7 @@ const AnalystCompare = () => {
 
       {/* Side-by-Side Cards */}
       {selectedIds.length === 0 ? (
-        <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
+        <div className="bg-white p-12 rounded-xl border border-slate-200 text-center text-slate-400">
           <GitCompare className="w-8 h-8 mx-auto mb-2 text-slate-300" />
           <p className="text-sm font-semibold">Select colleges to view comparison</p>
           <p className="text-xs">Choose up to 3 institutions from the selector above</p>
@@ -194,7 +194,7 @@ const AnalystCompare = () => {
           {comparison.map((c) => (
             <div
               key={c._id}
-              className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4"
+              className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4"
             >
               <div className="flex items-start justify-between pb-3 border-b border-slate-100">
                 <div className="min-w-0">
@@ -283,7 +283,7 @@ const AnalystCompare = () => {
 
       {/* Grouped Comparison Chart */}
       {comparison.length > 0 && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <h3 className="text-sm font-bold text-slate-900 mb-1">
             Comparative Benchmark Visualization
           </h3>

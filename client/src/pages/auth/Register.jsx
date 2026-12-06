@@ -684,7 +684,7 @@ const Register = () => {
         <div className="max-w-4xl mx-auto w-full space-y-8">
           {/* Header */}
           <div className="text-center space-y-2">
-            <div className="mx-auto w-14 h-14 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-600/25">
+            <div className="mx-auto w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
               <GraduationCap className="w-8 h-8" />
             </div>
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -711,7 +711,7 @@ const Register = () => {
                       setErrors({});
                       setAlreadyRegisteredError(null);
                     }}
-                    className="flex flex-col text-left p-6 bg-white rounded-2xl border-2 border-slate-200/90 hover:border-brand-600 hover:shadow-lg transition-all duration-200 group cursor-pointer relative"
+                    className="flex flex-col text-left p-6 bg-white rounded-xl border-2 border-slate-200/90 hover:border-brand-600 hover:shadow-lg transition-all duration-200 group cursor-pointer relative"
                   >
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-brand-50 flex items-center justify-center text-slate-700 group-hover:text-brand-600 transition-colors">
@@ -777,7 +777,7 @@ const Register = () => {
         </button>
 
         {/* Brand Icon & Heading */}
-        <div className="mx-auto w-12 h-12 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-brand-600/30">
+        <div className="mx-auto w-12 h-12 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
           {selectedRole === 'aspirant' && <Compass className="w-7 h-7" />}
           {selectedRole === 'student' && <GraduationCap className="w-7 h-7" />}
           {selectedRole === 'tpo' && <Shield className="w-7 h-7" />}
@@ -813,7 +813,7 @@ const Register = () => {
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-2xl">
-        <div className="bg-white py-8 px-6 shadow-xl shadow-slate-200/50 rounded-2xl sm:px-10 border border-slate-200/80">
+        <div className="bg-white py-8 px-6 shadow-sm rounded-xl sm:px-10 border border-slate-200/80">
           {alreadyRegisteredError && (
             <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
@@ -978,7 +978,7 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 transition-colors shadow-lg shadow-teal-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Registering...' : 'Create Prospective Student Account'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1177,7 +1177,7 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Registering...' : 'Register as College Student'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1303,7 +1303,7 @@ const Register = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{isSubmitting ? 'Submitting...' : 'Join as College TPO'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1461,7 +1461,7 @@ const Register = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{isSubmitting ? 'Registering...' : 'Register College & TPO Account'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1640,7 +1640,7 @@ const Register = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>{isSubmitting ? 'Registering...' : 'Register as Recruiter'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1780,7 +1780,7 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Submitting...' : 'Register as Observer Analyst'}</span>
                 <ArrowRight className="w-4 h-4" />

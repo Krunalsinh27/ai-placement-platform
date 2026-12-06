@@ -409,9 +409,9 @@ const ManageDriveRequests = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-slate-900/10 border border-slate-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-brand-900 rounded-xl p-6 sm:p-8 text-white shadow-sm border border-slate-800">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-200 border border-brand-500/30 mb-2">
             <CalendarCheck className="w-3.5 h-3.5" />
             <span>Recruiter Campus Drive Portal</span>
           </div>
@@ -433,7 +433,7 @@ const ManageDriveRequests = () => {
             }
             setIsSendModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-brand-600 hover:from-sky-400 hover:to-brand-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/25 transition-all shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all shrink-0 cursor-pointer"
         >
           <Send className="w-4 h-4" />
           <span>Send Drive Request</span>
@@ -442,7 +442,7 @@ const ManageDriveRequests = () => {
 
       {/* Primary Section Switcher Tabs: Active Drives vs Previous Drives */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
-        <div className="flex items-center gap-2 p-1 bg-slate-100 rounded-2xl">
+        <div className="flex items-center gap-2 p-1 bg-slate-100 rounded-xl">
           <button
             onClick={() => setSection('active')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
@@ -503,7 +503,7 @@ const ManageDriveRequests = () => {
 
       {/* KPI Summary Tiles */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               {section === 'active' ? 'Active Outreach' : 'Historical Outreaches'}
@@ -518,7 +518,7 @@ const ManageDriveRequests = () => {
           <span className="text-[11px] text-slate-500 block mt-1">Colleges contacted</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Action Required
@@ -537,7 +537,7 @@ const ManageDriveRequests = () => {
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Ready / Confirmed
@@ -552,7 +552,7 @@ const ManageDriveRequests = () => {
           <span className="text-[11px] text-slate-500 block mt-1">Ready for TPO publication</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Published &amp; Live
@@ -569,7 +569,7 @@ const ManageDriveRequests = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-3">
+      <div className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs space-y-3">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
           {/* Status Tabs */}
           <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
@@ -628,11 +628,11 @@ const ManageDriveRequests = () => {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-44 bg-slate-200 rounded-3xl animate-pulse" />
+            <div key={i} className="h-44 bg-slate-200 rounded-xl animate-pulse" />
           ))}
         </div>
       ) : requests.length === 0 ? (
-        <div className="text-center py-16 px-4 rounded-3xl bg-white border border-dashed border-slate-200 shadow-xs">
+        <div className="text-center py-16 px-4 rounded-xl bg-white border border-dashed border-slate-200 shadow-xs">
           <CalendarCheck className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <h3 className="text-base font-bold text-slate-800">
             {section === 'active' ? 'No active drive requests' : 'No previous drive records in archive'}
@@ -664,10 +664,10 @@ const ManageDriveRequests = () => {
             return (
               <div
                 key={grp.requirementId}
-                className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden"
+                className="bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden"
               >
                 {/* Parent Requirement Header Card */}
-                <div className="p-6 bg-gradient-to-r from-slate-50 via-brand-50/30 to-white border-b border-slate-200/80">
+                <div className="p-6 bg-slate-50 border-b border-slate-200/80">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
@@ -903,7 +903,7 @@ const ManageDriveRequests = () => {
           {filteredRequests.map((req) => (
             <div
               key={req._id}
-              className={`bg-white rounded-2xl border p-5 sm:p-6 transition-all hover:shadow-md ${
+              className={`bg-white rounded-xl border p-5 sm:p-6 transition-all hover:shadow-md ${
                 req.status === 'accepted'
                   ? 'border-amber-300 ring-2 ring-amber-500/10'
                   : req.status === 'reschedule_proposed'
@@ -1412,7 +1412,7 @@ const ManageDriveRequests = () => {
               </div>
 
               {/* Right Column: Discussion / Chat Thread */}
-              <div className="flex flex-col h-[380px] bg-slate-50/70 rounded-2xl border border-slate-200/80 p-3">
+              <div className="flex flex-col h-[380px] bg-slate-50/70 rounded-xl border border-slate-200/80 p-3">
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-1.5 pb-2 border-b border-slate-200">
                   <MessageSquare className="w-4 h-4 text-sky-600" />
                   <span>College Placement Cell Discussion</span>
@@ -1440,7 +1440,7 @@ const ManageDriveRequests = () => {
                             <span>• {new Date(m.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                           </div>
                           <div
-                            className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
+                            className={`max-w-[85%] rounded-xl px-3 py-2 text-xs leading-relaxed ${
                               isMe
                                 ? 'bg-brand-600 text-white rounded-br-none shadow-xs'
                                 : 'bg-white text-slate-800 border border-slate-200 rounded-bl-none shadow-xs'

@@ -144,13 +144,13 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
 
       <div className="flex min-h-full items-center justify-center p-3 sm:p-4 text-center">
         <div
-          className="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all w-full max-w-5xl border border-slate-200/90 my-6"
+          className="relative transform overflow-hidden rounded-xl bg-white text-left shadow-2xl transition-all w-full max-w-5xl border border-slate-200/90 my-6"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4.5 border-b border-slate-100 bg-slate-50/70 gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-xs shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-xs shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
@@ -201,8 +201,8 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
           <div className="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
             {/* Summary KPI Tiles */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="bg-sky-50/70 border border-sky-100 rounded-2xl p-4 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
+              <div className="bg-sky-50/70 border border-sky-100 rounded-xl p-4 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
@@ -218,7 +218,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                 </div>
               </div>
 
-              <div className="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 flex items-center gap-3.5">
+              <div className="bg-emerald-50/70 border border-emerald-100 rounded-xl p-4 flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
                   <Briefcase className="w-5 h-5" />
                 </div>
@@ -235,7 +235,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                 </div>
               </div>
 
-              <div className="bg-brand-50/70 border border-brand-100 rounded-2xl p-4 flex items-center gap-3.5">
+              <div className="bg-brand-50/70 border border-brand-100 rounded-xl p-4 flex items-center gap-3.5">
                 <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
                   <Users className="w-5 h-5" />
                 </div>
@@ -290,7 +290,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                 <p className="text-xs font-bold text-slate-600">Loading college application breakdown...</p>
               </div>
             ) : error ? (
-              <div className="p-6 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-3">
+              <div className="p-6 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
                   <span>{error}</span>
@@ -304,7 +304,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                 </button>
               </div>
             ) : filteredRows.length === 0 ? (
-              <div className="py-14 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 p-6 space-y-2">
+              <div className="py-14 text-center rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-6 space-y-2">
                 <Building2 className="w-10 h-10 text-slate-300 mx-auto" />
                 <h4 className="text-sm font-bold text-slate-800">No Colleges Match Filters</h4>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
@@ -314,7 +314,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                 </p>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
+              <div className="bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-2xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs text-slate-700">
                     <thead className="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">

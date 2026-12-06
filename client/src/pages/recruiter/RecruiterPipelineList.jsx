@@ -89,7 +89,7 @@ const RecruiterPipelineList = () => {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
             Total Confirmed Drives
           </span>
@@ -97,7 +97,7 @@ const RecruiterPipelineList = () => {
           <span className="text-xs text-slate-500 mt-1 block">Scheduled on academic calendars</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">
             Accepting Applications
           </span>
@@ -105,7 +105,7 @@ const RecruiterPipelineList = () => {
           <span className="text-xs text-slate-500 mt-1 block">Eligible students can still apply</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-xs font-bold text-brand-600 uppercase tracking-wider block mb-1">
             Pipeline Active / Frozen
           </span>
@@ -115,7 +115,7 @@ const RecruiterPipelineList = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200/80 shadow-xs">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -160,12 +160,12 @@ const RecruiterPipelineList = () => {
 
       {/* Drives List */}
       {loading ? (
-        <div className="p-12 text-center bg-white rounded-3xl border border-slate-200/80">
+        <div className="p-12 text-center bg-white rounded-xl border border-slate-200/80">
           <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-brand-600 border-t-transparent mb-3" />
           <p className="text-xs font-semibold text-slate-500">Loading company recruitment pipelines...</p>
         </div>
       ) : filteredDrives.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-3xl border border-slate-200/80">
+        <div className="p-12 text-center bg-white rounded-xl border border-slate-200/80">
           <GitBranch className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <h3 className="font-bold text-slate-800 text-sm">No Confirmed Drives Found</h3>
           <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -191,7 +191,7 @@ const RecruiterPipelineList = () => {
             return (
               <div
                 key={d._id}
-                className="bg-white rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between"
+                className="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between"
               >
                 <div>
                   {/* Top Bar: College & Status */}
@@ -223,7 +223,7 @@ const RecruiterPipelineList = () => {
                   </div>
 
                   {/* Role Title & Specs */}
-                  <div className="bg-slate-50/70 p-3.5 rounded-2xl border border-slate-100 mb-4">
+                  <div className="bg-slate-50/70 p-3.5 rounded-xl border border-slate-100 mb-4">
                     <div className="flex items-center justify-between">
                       <h3 className="font-black text-slate-900 text-base">{d.role}</h3>
                       <span className="text-sm font-black text-brand-600">{d.packageLpa} LPA</span>

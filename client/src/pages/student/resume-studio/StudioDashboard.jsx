@@ -394,10 +394,10 @@ const StudioDashboard = ({
       ) : resumes.length === 0 ? (
         /* Empty State */
         <div
-          className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center"
+          className="rounded-xl border-2 border-dashed border-slate-200 bg-white p-12 text-center"
           data-testid="empty-state"
         >
-          <div className="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
             {activeTab === 'trash' ? (
               <Trash2 className="w-8 h-8 text-slate-400" />
             ) : activeTab === 'archived' ? (
@@ -503,7 +503,7 @@ const StudioDashboard = ({
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4"
           data-testid="trash-confirm-modal"
         >
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+          <div className="bg-white rounded-xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5" />

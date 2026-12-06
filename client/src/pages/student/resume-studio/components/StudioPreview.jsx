@@ -326,7 +326,7 @@ const StudioPreview = ({
       )}
 
       {/* A4 Live Preview Canvas */}
-      <div className="relative bg-slate-300/60 p-4 sm:p-6 rounded-2xl overflow-x-auto shadow-inner">
+      <div className="relative bg-slate-300/60 p-4 sm:p-6 rounded-xl overflow-x-auto shadow-inner">
         <div
           ref={containerRef}
           data-testid="live-a4-preview"
