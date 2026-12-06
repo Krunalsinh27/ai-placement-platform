@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
+const { JWT_ALGORITHM, getRefreshSecret } = require('./jwtConfig');
 
 /**
  * Generate a signed JWT access token (15 minutes)
@@ -9,6 +10,7 @@ const crypto = require('crypto');
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: '15m',
+    algorithm: JWT_ALGORITHM,
   });
 };
 
@@ -18,7 +20,7 @@ const generateToken = (id) => {
  * @returns {string} - JWT Refresh Token
  */
 const generateRefreshToken = (id) => {
-  const secret = process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET;
+  const secret = getRefreshSecret();
   return jwt.sign(
     {
       id,
@@ -28,6 +30,7 @@ const generateRefreshToken = (id) => {
     secret,
     {
       expiresIn: '7d',
+      algorithm: JWT_ALGORITHM,
     }
   );
 };

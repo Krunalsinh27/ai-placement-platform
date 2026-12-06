@@ -354,6 +354,7 @@ async function runSeedGuardTests() {
     process.env.MONGO_URI = 'mongodb+srv://user:pass@cluster.example.net/placement_management';
     process.env.REDIS_URL = 'redis://127.0.0.1:6379';
     process.env.JWT_SECRET = 'a'.repeat(32);
+    process.env.JWT_REFRESH_SECRET = 'b'.repeat(32);
     process.env.PORT = '0';
     process.env.CLIENT_URL = 'https://app.example.com';
     delete process.env.MONGO_URI_TEST;

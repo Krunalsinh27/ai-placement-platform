@@ -26,6 +26,7 @@ const { initCronJobs } = require('./utils/cronJobs');
 const { migrateAuthUsers } = require('./utils/migrateAuth');
 const { verifyTransporter } = require('./utils/emailService');
 const { publicApiLimiter } = require('./middleware/rateLimitMiddleware');
+const { validateJwtConfig } = require('./utils/jwtConfig');
 const { validateCorsConfig, parseAllowedOrigins, isOriginAllowed } = require('./utils/corsConfig');
 const { waitForPendingNotifications, getNotificationJobCounts } = require('./utils/notificationService');
 
@@ -35,12 +36,11 @@ if (process.env.NODE_ENV === 'production' && !process.env.MONGO_URI) {
   process.exit(1);
 }
 
-// Fail fast in production if JWT_SECRET is missing or insufficiently long
-if (
-  process.env.NODE_ENV === 'production' &&
-  (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
-) {
-  console.error('FATAL: JWT_SECRET must be at least 32 characters long in production');
+// Fail fast in production if the JWT secrets are missing, too short or identical
+try {
+  validateJwtConfig(process.env);
+} catch (jwtErr) {
+  console.error(jwtErr.message);
   process.exit(1);
 }
 

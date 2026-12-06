@@ -53,6 +53,7 @@
     "test:pii": "node tests/testPiiRedaction.js",
     "test:provider": "node tests/testAiProviderConfig.js",
     "test:queue": "node tests/testQueueReliability.js",
+    "test:jwt": "node tests/testJwtConfig.js",
     "test:seedguard": "node tests/testSeedGuard.js",
     "test:redis": "node tests/testRedisDurable.js",
     "test:ratelimit": "node tests/testRedisRateLimitResilience.js",

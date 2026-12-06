@@ -26,6 +26,7 @@ const testSuites = [
   { name: 'test:storage', file: 'tests/testStorage.js' },
   { name: 'test:deploy', file: 'tests/testDeployConfig.js' },
   { name: 'test:prodguard', file: 'tests/testProdGuard.js' },
+  { name: 'test:jwt', file: 'tests/testJwtConfig.js' },
   { name: 'test:reports', file: 'tests/testReports.js' },
   { name: 'test:ai', file: 'tests/testAiFeatures.js' },
   { name: 'test:assistant', file: 'tests/testAssistant.js' },
