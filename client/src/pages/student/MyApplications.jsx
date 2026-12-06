@@ -197,7 +197,7 @@ const MyApplications = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="applied">Applied</option>
@@ -216,7 +216,7 @@ const MyApplications = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search application..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             />
           </div>
         </div>
@@ -224,10 +224,10 @@ const MyApplications = () => {
 
       {/* UPCOMING INTERVIEW SLOTS (Task 29B) */}
       {interviewSlots.length > 0 && (
-        <div className="bg-white rounded-3xl border border-indigo-100 p-5 shadow-xs space-y-3">
+        <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
                 <Video className="w-4 h-4" />
               </div>
               <div>
@@ -235,7 +235,7 @@ const MyApplications = () => {
                 <p className="text-[11px] text-slate-500">Live queue slots, panel details, and meeting room links</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-indigo-600">
+            <span className="text-xs font-bold text-brand-600">
               {interviewSlots.length} Scheduled
             </span>
           </div>
@@ -258,14 +258,14 @@ const MyApplications = () => {
                   key={slot._id}
                   className={`p-4 rounded-2xl border transition-all space-y-3 ${
                     isSlotInProgress
-                      ? 'border-indigo-400 bg-gradient-to-br from-indigo-50/50 to-white shadow-md shadow-indigo-500/10'
-                      : 'border-slate-200/80 bg-white hover:border-indigo-200'
+                      ? 'border-brand-400 bg-gradient-to-br from-brand-50/50 to-white shadow-md shadow-brand-500/10'
+                      : 'border-slate-200/80 bg-white hover:border-brand-200'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600">
                           {slot.round?.drive?.company?.name || 'Recruiter'} • {slot.round?.drive?.role}
                         </span>
                       </div>
@@ -282,7 +282,7 @@ const MyApplications = () => {
 
                   <div className="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-2">
                     <div className="flex items-center gap-2 text-slate-700 font-semibold">
-                      <Clock className="w-3.5 h-3.5 text-indigo-600" />
+                      <Clock className="w-3.5 h-3.5 text-brand-600" />
                       <span>
                         {formatISTDateTime(slot.startTime)} - {formatISTTime(slot.endTime)} IST
                       </span>
@@ -303,7 +303,7 @@ const MyApplications = () => {
                           href={slot.meetingLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-sm shadow-indigo-600/20 transition-all"
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-black shadow-sm shadow-brand-600/20 transition-all"
                         >
                           <Video className="w-4 h-4" />
                           <span>{isSlotInProgress ? 'Join Interview Room (Called!)' : 'Enter Interview Room'}</span>
@@ -324,7 +324,7 @@ const MyApplications = () => {
                           <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                           <span>Recruiter Evaluation Score</span>
                         </span>
-                        <span className="font-black text-indigo-600 text-sm">{slot.evaluation.score}%</span>
+                        <span className="font-black text-brand-600 text-sm">{slot.evaluation.score}%</span>
                       </div>
                       <div className="grid grid-cols-3 gap-1 text-[10px] text-center text-slate-600 pt-1">
                         <div className="p-1 bg-white rounded-lg border border-slate-200">
@@ -353,7 +353,7 @@ const MyApplications = () => {
 
       {loading ? (
         <div className="flex items-center justify-center min-h-[40vh]">
-          <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : filteredApplications.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
@@ -368,7 +368,7 @@ const MyApplications = () => {
           </p>
           <Link
             to="/student/drives"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
           >
             <span>Browse Eligible Drives</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -403,7 +403,7 @@ const MyApplications = () => {
                       {/* Company */}
                       <td className="py-4 px-4 sm:px-6">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 font-bold flex items-center justify-center shrink-0">
                             {app.drive?.company?.name?.charAt(0) || 'C'}
                           </div>
                           <div>
@@ -449,7 +449,7 @@ const MyApplications = () => {
                       <td className="py-4 px-4 sm:px-6 text-right">
                         <button
                           onClick={() => handleOpenTimeline(app)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition-colors cursor-pointer"
                         >
                           <Layers className="w-3.5 h-3.5" />
                           <span>View Pipeline</span>
@@ -496,14 +496,14 @@ const MyApplications = () => {
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
               {timelineLoading ? (
                 <div className="flex flex-col items-center justify-center py-16 space-y-3">
-                  <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
                   <span className="text-xs text-slate-500 font-medium">Fetching recruitment milestones...</span>
                 </div>
               ) : (
                 <>
                   {/* STEP 0: APPLICATION SUBMISSION */}
-                  <div className="relative pl-8 pb-6 border-l-2 border-indigo-600">
-                    <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold shadow-md shadow-indigo-600/30">
+                  <div className="relative pl-8 pb-6 border-l-2 border-brand-600">
+                    <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-brand-600 text-white flex items-center justify-center text-[10px] font-bold shadow-md shadow-brand-600/30">
                       ✓
                     </div>
                     <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1">
@@ -607,7 +607,7 @@ const MyApplications = () => {
                                           badgeColor = 'bg-emerald-100 text-emerald-800';
                                         } else {
                                           badgeLabel = 'Assessment Upcoming';
-                                          badgeColor = 'bg-indigo-100 text-indigo-800';
+                                          badgeColor = 'bg-brand-100 text-brand-800';
                                         }
                                       } else {
                                         badgeLabel = 'Scheduling Pending';
@@ -646,25 +646,25 @@ const MyApplications = () => {
                                   const matchingSlot = interviewSlots.find((s) => s.round?._id === r.roundId);
                                   if (!matchingSlot) return null;
                                   return (
-                                    <div className="mt-2.5 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs space-y-2">
+                                    <div className="mt-2.5 p-3 rounded-xl bg-brand-50/70 border border-brand-200 text-xs space-y-2">
                                       <div className="flex items-center justify-between">
-                                        <span className="font-bold text-indigo-900 flex items-center gap-1.5">
-                                          <Video className="w-3.5 h-3.5 text-indigo-600" />
+                                        <span className="font-bold text-brand-900 flex items-center gap-1.5">
+                                          <Video className="w-3.5 h-3.5 text-brand-600" />
                                           <span>Interview Slot • Queue #{matchingSlot.queueNumber}</span>
                                         </span>
-                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800">
+                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-brand-100 text-brand-800">
                                           {matchingSlot.status.replace('_', ' ')}
                                         </span>
                                       </div>
 
-                                      <div className="text-[11px] text-indigo-700 font-medium">
+                                      <div className="text-[11px] text-brand-700 font-medium">
                                         Panel: {matchingSlot.panel?.name} • Time: {formatISTDateTime(matchingSlot.startTime)} - {formatISTTime(matchingSlot.endTime)} IST
                                       </div>
 
                                       <div>
                                         <Link
                                           to={`/student/interview/${matchingSlot._id}`}
-                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs cursor-pointer"
+                                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs cursor-pointer"
                                         >
                                           <Video className="w-3.5 h-3.5" />
                                           <span>Enter Interview Room</span>
@@ -673,9 +673,9 @@ const MyApplications = () => {
                                       </div>
 
                                       {matchingSlot.evaluation && (
-                                        <div className="pt-2 border-t border-indigo-200/60 text-[11px] text-slate-700 space-y-1">
+                                        <div className="pt-2 border-t border-brand-200/60 text-[11px] text-slate-700 space-y-1">
                                           <div className="flex items-center justify-between">
-                                            <span className="font-bold text-indigo-900">
+                                            <span className="font-bold text-brand-900">
                                               Evaluation: {matchingSlot.evaluation.score}% • {matchingSlot.evaluation.recommendation?.replace('_', ' ')}
                                             </span>
                                           </div>

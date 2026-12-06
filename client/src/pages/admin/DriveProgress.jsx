@@ -385,7 +385,7 @@ const DriveProgress = () => {
         <h3 className="text-base font-bold text-slate-700">Drive Not Found</h3>
         <Link
           to="/admin/drives"
-          className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold"
+          className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 text-white rounded-xl text-xs font-bold"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Drives
         </Link>
@@ -506,13 +506,13 @@ const DriveProgress = () => {
       {/* Top Breadcrumb & Navigation */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Link to="/admin/drives" className="hover:text-indigo-600 font-medium inline-flex items-center gap-1">
+          <Link to="/admin/drives" className="hover:text-brand-600 font-medium inline-flex items-center gap-1">
             <ArrowLeft className="w-3.5 h-3.5" /> Placement Drives
           </Link>
           <span>/</span>
           <span className="text-slate-800 font-semibold">{drive.role}</span>
           <span>/</span>
-          <span className="text-indigo-600 font-semibold">On-Campus Pipeline</span>
+          <span className="text-brand-600 font-semibold">On-Campus Pipeline</span>
         </div>
 
         <button
@@ -535,7 +535,7 @@ const DriveProgress = () => {
                 className="w-16 h-16 rounded-2xl object-contain bg-slate-50 p-2 border border-slate-200 shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-700 font-bold text-2xl flex items-center justify-center shrink-0 border border-indigo-100">
+              <div className="w-16 h-16 rounded-2xl bg-brand-50 text-brand-700 font-bold text-2xl flex items-center justify-center shrink-0 border border-brand-100">
                 {drive.company?.name?.charAt(0) || 'C'}
               </div>
             )}
@@ -545,7 +545,7 @@ const DriveProgress = () => {
                 <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                   {drive.role}
                 </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
                   {drive.packageLpa != null && !isNaN(drive.packageLpa) ? `${drive.packageLpa} LPA` : '—'}
                 </span>
                 {drive.applicationsClosed ? (
@@ -597,7 +597,7 @@ const DriveProgress = () => {
                   <button
                     onClick={handleReopenApplications}
                     disabled={reopening}
-                    className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold inline-flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+                    className="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold inline-flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
                   >
                     <Unlock className="w-4 h-4" />
                     <span>{reopening ? 'Reopening...' : 'Reopen Applications'}</span>
@@ -617,7 +617,7 @@ const DriveProgress = () => {
         </div>
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Valid Enrolled</span>
-          <p className="text-xl font-extrabold text-indigo-700 mt-1">{metrics.validApplicants || 0}</p>
+          <p className="text-xl font-extrabold text-brand-700 mt-1">{metrics.validApplicants || 0}</p>
         </div>
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Excluded</span>
@@ -643,7 +643,7 @@ const DriveProgress = () => {
           onClick={() => setActiveTab('pipeline')}
           className={`py-3 px-4 font-bold text-xs border-b-2 transition-colors cursor-pointer ${
             activeTab === 'pipeline'
-              ? 'border-indigo-600 text-indigo-700'
+              ? 'border-brand-600 text-brand-700'
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
@@ -653,7 +653,7 @@ const DriveProgress = () => {
           onClick={() => setActiveTab('applicants')}
           className={`py-3 px-4 font-bold text-xs border-b-2 transition-colors cursor-pointer ${
             activeTab === 'applicants'
-              ? 'border-indigo-600 text-indigo-700'
+              ? 'border-brand-600 text-brand-700'
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
@@ -663,7 +663,7 @@ const DriveProgress = () => {
           onClick={() => setActiveTab('attendance')}
           className={`py-3 px-4 font-bold text-xs border-b-2 transition-colors cursor-pointer ${
             activeTab === 'attendance'
-              ? 'border-indigo-600 text-indigo-700'
+              ? 'border-brand-600 text-brand-700'
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
@@ -673,7 +673,7 @@ const DriveProgress = () => {
           onClick={() => setActiveTab('clashes')}
           className={`py-3 px-4 font-bold text-xs border-b-2 transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
             activeTab === 'clashes'
-              ? 'border-indigo-600 text-indigo-700'
+              ? 'border-brand-600 text-brand-700'
               : 'border-transparent text-slate-500 hover:text-slate-700'
           }`}
         >
@@ -695,7 +695,7 @@ const DriveProgress = () => {
               {!drive.applicationsClosed && (
                 <button
                   onClick={() => setFreezeModalOpen(true)}
-                  className="mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold inline-flex items-center gap-2"
+                  className="mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold inline-flex items-center gap-2"
                 >
                   <Lock className="w-3.5 h-3.5" /> Freeze List & Create Default Rounds
                 </button>
@@ -711,7 +711,7 @@ const DriveProgress = () => {
                     onClick={() => setSelectedRoundIndex(idx)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       selectedRoundIndex === idx
-                        ? 'bg-indigo-600 text-white shadow-xs'
+                        ? 'bg-brand-600 text-white shadow-xs'
                         : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
                     }`}
                   >
@@ -738,7 +738,7 @@ const DriveProgress = () => {
                             {currentRound.deliveryMode.replace('_', ' ')}
                           </span>
                         )}
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-50 text-indigo-700">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-brand-50 text-brand-700">
                           {currentRound.status}
                         </span>
                       </div>
@@ -782,9 +782,9 @@ const DriveProgress = () => {
                   {/* Interview Live Status & Panel Queue (Task 29B) */}
                   {['technical', 'hr', 'group_discussion'].includes(currentRound.type) && (
                     <div className="space-y-4 pt-2">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-brand-50/70 border border-brand-100">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-xs">
+                          <div className="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold shadow-xs">
                             <Video className="w-4 h-4" />
                           </div>
                           <div>
@@ -841,7 +841,7 @@ const DriveProgress = () => {
                                 <div key={panel._id} className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-xs space-y-1.5">
                                   <div className="flex items-center justify-between">
                                     <span className="font-bold text-slate-900">{panel.name}</span>
-                                    <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
+                                    <span className="text-[10px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">
                                       {panelSlotCount} Candidate(s)
                                     </span>
                                   </div>
@@ -915,7 +915,7 @@ const DriveProgress = () => {
                                       </td>
                                       <td className="py-2.5 px-3 text-center">
                                         {evaluation ? (
-                                          <span className="font-black text-indigo-700 text-xs">
+                                          <span className="font-black text-brand-700 text-xs">
                                             {evaluation.score}% ({evaluation.recommendation?.replace('_', ' ')})
                                           </span>
                                         ) : (
@@ -976,9 +976,9 @@ const DriveProgress = () => {
                   {/* On-Platform Aptitude Assessment Read-Only Status & Re-Test (Task 32B) */}
                   {currentRound.deliveryMode === 'platform_test' && (
                     <div className="space-y-4 pt-2">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-brand-50/70 border border-brand-100">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-xs">
+                          <div className="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold shadow-xs">
                             <BookOpen className="w-4 h-4" />
                           </div>
                           <div>
@@ -1164,8 +1164,8 @@ const DriveProgress = () => {
                           <span className="text-[10px] uppercase font-bold text-rose-700 block">Absent</span>
                           <span className="text-base font-black">{aptitudeSummary?.absentCount ?? 0}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-900">
-                          <span className="text-[10px] uppercase font-bold text-indigo-700 block">Average Score</span>
+                        <div className="p-3 rounded-2xl bg-brand-50 border border-brand-200 text-brand-900">
+                          <span className="text-[10px] uppercase font-bold text-brand-700 block">Average Score</span>
                           <span className="text-base font-black">{aptitudeSummary?.averageScore ?? 0}%</span>
                         </div>
                       </div>
@@ -1309,7 +1309,7 @@ const DriveProgress = () => {
                           <div key={b._id} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
                             <div className="flex items-center justify-between font-bold text-slate-900">
                               <span>{b.batchName}</span>
-                              <span className="text-[10px] font-semibold text-indigo-600">Cap: {b.capacity}</span>
+                              <span className="text-[10px] font-semibold text-brand-600">Cap: {b.capacity}</span>
                             </div>
                             <div className="text-slate-600 flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -1416,8 +1416,8 @@ const DriveProgress = () => {
                 onClick={() => setRankByAiMatch((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   rankByAiMatch
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200'
+                    ? 'bg-brand-600 text-white shadow-xs'
+                    : 'bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200'
                 }`}
                 title="Toggle Deterministic AI Match Ranking"
               >
@@ -1433,7 +1433,7 @@ const DriveProgress = () => {
                   placeholder="Search candidates..."
                   value={applicantSearch}
                   onChange={(e) => setApplicantSearch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                 />
               </div>
             )}
@@ -1487,7 +1487,7 @@ const DriveProgress = () => {
                               `${app.student?.user?.name || 'Applicant'}'s Submitted Resume`
                             )
                           }
-                          className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-bold text-[11px] cursor-pointer"
+                          className="inline-flex items-center gap-1 text-brand-600 hover:text-brand-800 font-bold text-[11px] cursor-pointer"
                         >
                           <span>View submitted resume</span>
                           <ExternalLink className="w-3 h-3" />
@@ -1502,7 +1502,7 @@ const DriveProgress = () => {
                                 `${app.student?.user?.name || 'Student'}'s Resume`
                               )
                             }
-                            className="inline-flex items-center gap-1 text-slate-700 hover:text-indigo-600 font-semibold text-[11px] cursor-pointer"
+                            className="inline-flex items-center gap-1 text-slate-700 hover:text-brand-600 font-semibold text-[11px] cursor-pointer"
                           >
                             <span>Current resume</span>
                             <ExternalLink className="w-2.5 h-2.5" />
@@ -1549,7 +1549,7 @@ const DriveProgress = () => {
               </p>
             </div>
             {currentRound && (
-              <span className="text-xs font-bold px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg">
+              <span className="text-xs font-bold px-3 py-1 bg-brand-50 text-brand-700 rounded-lg">
                 Active: {currentRound.name}
               </span>
             )}
@@ -1640,14 +1640,14 @@ const DriveProgress = () => {
                 type="date"
                 value={clashDate}
                 onChange={(e) => setClashDate(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20"
               />
             </div>
           </div>
 
           {loadingClashes ? (
             <div className="py-8 text-center text-xs text-slate-400">
-              <RotateCw className="w-4 h-4 animate-spin mx-auto mb-1 text-indigo-600" />
+              <RotateCw className="w-4 h-4 animate-spin mx-auto mb-1 text-brand-600" />
               Checking daily schedules for clashes...
             </div>
           ) : !clashReport ? (

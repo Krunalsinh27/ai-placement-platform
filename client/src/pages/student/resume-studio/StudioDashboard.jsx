@@ -263,7 +263,7 @@ const StudioDashboard = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+            <span className="p-1.5 rounded-lg bg-brand-50 text-brand-600">
               <Sparkles className="w-5 h-5" />
             </span>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">Resume Builder</h1>
@@ -285,16 +285,16 @@ const StudioDashboard = ({
 
           <button
             onClick={() => navigate('/student/resume-studio/wizard')}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-sm font-semibold transition"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg text-sm font-semibold transition"
             title="Build Step-by-Step with Wizard"
           >
-            <Sparkles className="w-4 h-4 text-indigo-600" />
+            <Sparkles className="w-4 h-4 text-brand-600" />
             <span>Wizard</span>
           </button>
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold shadow-sm transition"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold shadow-sm transition"
           >
             <Plus className="w-4 h-4" />
             New Resume
@@ -309,7 +309,7 @@ const StudioDashboard = ({
             onClick={() => handleTabChange('active')}
             className={`pb-3 text-sm font-semibold border-b-2 transition ${
               activeTab === 'active'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-brand-600 text-brand-600'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
             data-testid="tab-active"
@@ -320,7 +320,7 @@ const StudioDashboard = ({
             onClick={() => handleTabChange('archived')}
             className={`pb-3 text-sm font-semibold border-b-2 transition flex items-center gap-1.5 ${
               activeTab === 'archived'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-brand-600 text-brand-600'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
             data-testid="tab-archived"
@@ -397,13 +397,13 @@ const StudioDashboard = ({
           className="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-12 text-center"
           data-testid="empty-state"
         >
-          <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
             {activeTab === 'trash' ? (
               <Trash2 className="w-8 h-8 text-slate-400" />
             ) : activeTab === 'archived' ? (
               <Archive className="w-8 h-8 text-amber-500" />
             ) : (
-              <FileText className="w-8 h-8 text-indigo-600" />
+              <FileText className="w-8 h-8 text-brand-600" />
             )}
           </div>
           <h3 className="text-lg font-bold text-slate-900 mb-1">
@@ -423,7 +423,7 @@ const StudioDashboard = ({
           {activeTab === 'active' && (
             <button
               onClick={() => setCreateModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-sm transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold shadow-sm transition"
             >
               <Plus className="w-4 h-4" />
               Create First Resume

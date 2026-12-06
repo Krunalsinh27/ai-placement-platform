@@ -201,8 +201,8 @@ const AnalystDashboard = () => {
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
               Cross-College Placement Overview
             </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-              <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-brand-600" />
               <span>Read-Only</span>
             </span>
           </div>
@@ -236,13 +236,13 @@ const AnalystDashboard = () => {
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-            <Filter className="w-3.5 h-3.5 text-indigo-600" />
+            <Filter className="w-3.5 h-3.5 text-brand-600" />
             <span>Global Scope Filters</span>
           </div>
           {(filters.state || filters.batchYear || filters.branch !== 'ALL' || filters.collegeId) && (
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-800 font-medium cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs text-brand-600 hover:text-brand-800 font-medium cursor-pointer"
             >
               <RotateCw className="w-3 h-3" />
               <span>Reset Filters</span>
@@ -259,7 +259,7 @@ const AnalystDashboard = () => {
             <select
               value={filters.state}
               onChange={(e) => handleFilterChange('state', e.target.value)}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               <option value="">All States / Regions</option>
               {filterOptions.states.map((st) => (
@@ -278,7 +278,7 @@ const AnalystDashboard = () => {
             <select
               value={filters.batchYear}
               onChange={(e) => handleFilterChange('batchYear', e.target.value)}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               <option value="">All Batch Years</option>
               {filterOptions.batchYears.map((yr) => (
@@ -297,7 +297,7 @@ const AnalystDashboard = () => {
             <select
               value={filters.branch}
               onChange={(e) => handleFilterChange('branch', e.target.value)}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               {BRANCH_OPTIONS.map((br) => (
                 <option key={br} value={br}>
@@ -315,7 +315,7 @@ const AnalystDashboard = () => {
             <select
               value={filters.collegeId}
               onChange={(e) => handleFilterChange('collegeId', e.target.value)}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               <option value="">All Approved Colleges</option>
               {collegesList.map((c) => (
@@ -341,7 +341,7 @@ const AnalystDashboard = () => {
               Excludes pending colleges
             </span>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
             <Building2 className="w-5 h-5" />
           </div>
         </div>
@@ -442,7 +442,7 @@ const AnalystDashboard = () => {
                     }}
                   />
                   <Bar dataKey="students" name="Total Cohort" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="placed" name="Placed" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="placed" name="Placed" fill="#167e7b" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -509,7 +509,7 @@ const AnalystDashboard = () => {
             <h3 className="text-sm font-bold text-slate-900">Top Recruiters</h3>
             <Link
               to="/analyst/recruiters"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5"
+              className="text-xs font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-0.5"
             >
               <span>View All</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -528,7 +528,7 @@ const AnalystDashboard = () => {
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="text-xs font-bold text-indigo-600 block">
+                    <span className="text-xs font-bold text-brand-600 block">
                       {renderMetricValue(r.hires)} hires
                     </span>
                     <span className="text-[10px] text-slate-400">
@@ -550,7 +550,7 @@ const AnalystDashboard = () => {
             </div>
             <Link
               to="/analyst/colleges"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5"
+              className="text-xs font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-0.5"
             >
               <span>Explore All</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -595,7 +595,7 @@ const AnalystDashboard = () => {
                           <div className="flex items-center gap-2">
                             <div className="flex-1 bg-slate-100 h-2 rounded-full overflow-hidden">
                               <div
-                                className="bg-indigo-600 h-full rounded-full"
+                                className="bg-brand-600 h-full rounded-full"
                                 style={{ width: `${Math.min(100, c.placementPercentage || 0)}%` }}
                               />
                             </div>

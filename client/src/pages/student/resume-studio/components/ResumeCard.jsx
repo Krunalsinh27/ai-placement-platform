@@ -59,7 +59,7 @@ const ResumeCard = ({
     <div
       className={`group relative bg-white rounded-xl border transition-all duration-200 hover:shadow-lg flex flex-col justify-between ${
         resume.isPrimary && !isInTrash && !isArchived
-          ? 'border-indigo-300 ring-2 ring-indigo-500/10 shadow-sm'
+          ? 'border-brand-300 ring-2 ring-brand-500/10 shadow-sm'
           : isInTrash
           ? 'border-rose-200 bg-rose-50/20 shadow-sm'
           : isArchived
@@ -78,7 +78,7 @@ const ResumeCard = ({
                   : isArchived
                   ? 'bg-amber-50 text-amber-600'
                   : resume.isPrimary
-                  ? 'bg-indigo-50 text-indigo-600'
+                  ? 'bg-brand-50 text-brand-600'
                   : 'bg-slate-100 text-slate-600'
               }`}
             >
@@ -89,7 +89,7 @@ const ResumeCard = ({
                 className={`font-semibold text-slate-900 text-base leading-snug truncate transition-colors ${
                   isInTrash
                     ? 'cursor-default'
-                    : 'cursor-pointer hover:text-indigo-600'
+                    : 'cursor-pointer hover:text-brand-600'
                 }`}
                 onClick={() => (!isInTrash && onOpen ? onOpen(resume) : null)}
                 title={resume.title}
@@ -204,7 +204,7 @@ const ResumeCard = ({
                     disabled={isActionLoading}
                     title="Restore to Active Resumes"
                     aria-label="Restore to Active Resumes"
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors disabled:opacity-50"
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors disabled:opacity-50"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -242,7 +242,7 @@ const ResumeCard = ({
             {onOpen && (
               <button
                 onClick={() => onOpen(resume)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 border border-indigo-200 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-brand-600 hover:text-brand-700 hover:bg-brand-50 border border-brand-200 transition-colors"
               >
                 Open Resume
                 <ArrowUpRight className="w-3.5 h-3.5" />

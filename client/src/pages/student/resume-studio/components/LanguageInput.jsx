@@ -64,7 +64,7 @@ const LanguageInput = ({ languages = [], onChange, label = 'Languages Spoken' })
   return (
     <div className="space-y-2" data-testid="language-input-container">
       <label className="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-        <Globe className="w-3.5 h-3.5 text-indigo-600" />
+        <Globe className="w-3.5 h-3.5 text-brand-600" />
         <span>{label}</span>
       </label>
 
@@ -81,7 +81,7 @@ const LanguageInput = ({ languages = [], onChange, label = 'Languages Spoken' })
           currentList.map((lang, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 border border-indigo-200/80 shadow-2xs transition-all hover:border-indigo-300"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-brand-700 border border-brand-200/80 shadow-2xs transition-all hover:border-brand-300"
               data-testid={`language-chip-${idx}`}
             >
               <span>{lang}</span>
@@ -108,14 +108,14 @@ const LanguageInput = ({ languages = [], onChange, label = 'Languages Spoken' })
           onKeyDown={handleKeyDown}
           onBlur={handleBlur}
           placeholder="Type language and press Enter or comma (e.g. English, Hindi, Gujarati)"
-          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
           data-testid="language-buffer-input"
         />
         <button
           type="button"
           onClick={() => handleAddTokens(buffer)}
           disabled={!buffer.trim()}
-          className="inline-flex items-center gap-1 px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-2xs transition disabled:opacity-40 shrink-0"
+          className="inline-flex items-center gap-1 px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold shadow-2xs transition disabled:opacity-40 shrink-0"
           data-testid="add-language-button"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -133,7 +133,7 @@ const LanguageInput = ({ languages = [], onChange, label = 'Languages Spoken' })
                 key={sugg}
                 type="button"
                 onClick={() => handleSuggestionClick(sugg)}
-                className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 transition-colors"
+                className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 transition-colors"
               >
                 <Plus className="w-2.5 h-2.5" />
                 <span>{sugg}</span>

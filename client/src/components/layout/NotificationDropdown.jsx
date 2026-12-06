@@ -44,7 +44,7 @@ const getNotificationIcon = (type) => {
     case 'interview_schedule':
       return <Calendar className="w-4 h-4 text-blue-600" />;
     case 'status_change':
-      return <TrendingUp className="w-4 h-4 text-indigo-600" />;
+      return <TrendingUp className="w-4 h-4 text-brand-600" />;
     case 'new_applicant':
       return <Users className="w-4 h-4 text-sky-600" />;
     default:
@@ -143,7 +143,7 @@ const NotificationDropdown = () => {
       <button
         onClick={handleToggle}
         title="Notifications"
-        className="relative p-2 rounded-xl text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+        className="relative p-2 rounded-xl text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500/20 cursor-pointer"
         aria-label="Open notifications"
       >
         <Bell className="w-5 h-5" />
@@ -174,7 +174,7 @@ const NotificationDropdown = () => {
               {unreadCount > 0 && (
                 <button
                   onClick={handleMarkAllRead}
-                  className="text-xs text-indigo-600 hover:text-indigo-800 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-brand-600 hover:text-brand-800 font-semibold inline-flex items-center gap-1 cursor-pointer"
                   title="Mark all as read"
                 >
                   <CheckCheck className="w-3.5 h-3.5" />
@@ -196,7 +196,7 @@ const NotificationDropdown = () => {
           <div className="max-h-88 overflow-y-auto divide-y divide-slate-100">
             {loading && notifications.length === 0 ? (
               <div className="py-8 text-center text-slate-400 text-xs">
-                <RotateCw className="w-4 h-4 animate-spin mx-auto mb-2 text-indigo-600" />
+                <RotateCw className="w-4 h-4 animate-spin mx-auto mb-2 text-brand-600" />
                 Loading notifications...
               </div>
             ) : notifications.length === 0 ? (
@@ -213,7 +213,7 @@ const NotificationDropdown = () => {
                   key={notif._id}
                   onClick={() => handleNotificationClick(notif)}
                   className={`px-4 py-3 flex items-start gap-3 transition-colors cursor-pointer ${
-                    notif.read ? 'hover:bg-slate-50/80 bg-white' : 'bg-indigo-50/40 hover:bg-indigo-50/70'
+                    notif.read ? 'hover:bg-slate-50/80 bg-white' : 'bg-brand-50/40 hover:bg-brand-50/70'
                   }`}
                 >
                   {/* Type icon */}
@@ -235,7 +235,7 @@ const NotificationDropdown = () => {
 
                   {/* Unread dot */}
                   {!notif.read && (
-                    <span className="w-2 h-2 rounded-full bg-indigo-600 mt-1.5 shrink-0" />
+                    <span className="w-2 h-2 rounded-full bg-brand-600 mt-1.5 shrink-0" />
                   )}
                 </div>
               ))

@@ -201,8 +201,8 @@ describe('Student My Tests Page & Sidebar Badge Tests', () => {
       expect(html).toContain('href="/student/tests"');
       expect(html).toContain('My Tests');
 
-      // Active link has bg-indigo-600
-      expect(html).toContain('bg-indigo-600');
+      // Active link has bg-brand-600
+      expect(html).toContain('bg-brand-600');
     });
 
     it('3D. Sidebar polling respects visibilitychange and 60-second intervals', () => {

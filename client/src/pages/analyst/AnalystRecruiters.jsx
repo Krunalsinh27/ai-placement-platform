@@ -109,7 +109,7 @@ const AnalystRecruiters = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search companies by name or industry..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>
         </div>
@@ -120,7 +120,7 @@ const AnalystRecruiters = () => {
             <select
               value={filters.state}
               onChange={(e) => setFilters((prev) => ({ ...prev, state: e.target.value }))}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               <option value="">All States</option>
               {filterOptions.states.map((st) => (
@@ -137,7 +137,7 @@ const AnalystRecruiters = () => {
             <select
               value={filters.batchYear}
               onChange={(e) => setFilters((prev) => ({ ...prev, batchYear: e.target.value }))}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               <option value="">All Years</option>
               {filterOptions.batchYears.map((yr) => (
@@ -152,7 +152,7 @@ const AnalystRecruiters = () => {
             <select
               value={filters.branch}
               onChange={(e) => setFilters((prev) => ({ ...prev, branch: e.target.value }))}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               {BRANCH_OPTIONS.map((br) => (
                 <option key={br} value={br}>
@@ -190,7 +190,7 @@ const AnalystRecruiters = () => {
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="hires" name="Total Hires" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="hires" name="Total Hires" fill="#167e7b" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -215,7 +215,7 @@ const AnalystRecruiters = () => {
               {loading ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-400">
-                    <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                    <div className="w-6 h-6 border-2 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                     <span>Loading recruiters...</span>
                   </td>
                 </tr>
@@ -233,7 +233,7 @@ const AnalystRecruiters = () => {
                     <td className="py-3 px-4 text-slate-600">
                       {renderMetric(r.collegesHiredFrom, ' colleges')}
                     </td>
-                    <td className="py-3 px-4 font-bold text-indigo-600">
+                    <td className="py-3 px-4 font-bold text-brand-600">
                       {renderMetric(r.hires)}
                     </td>
                     <td className="py-3 px-4 text-right font-medium text-slate-700">

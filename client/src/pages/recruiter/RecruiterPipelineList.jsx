@@ -70,7 +70,7 @@ const RecruiterPipelineList = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-            <GitBranch className="w-7 h-7 text-indigo-600" />
+            <GitBranch className="w-7 h-7 text-brand-600" />
             Recruitment Drive Pipeline
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -106,10 +106,10 @@ const RecruiterPipelineList = () => {
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block mb-1">
+          <span className="text-xs font-bold text-brand-600 uppercase tracking-wider block mb-1">
             Pipeline Active / Frozen
           </span>
-          <div className="text-3xl font-black text-indigo-600">{pipelineActiveDrives}</div>
+          <div className="text-3xl font-black text-brand-600">{pipelineActiveDrives}</div>
           <span className="text-xs text-slate-500 mt-1 block">Rounds ready for batching & scoring</span>
         </div>
       </div>
@@ -123,7 +123,7 @@ const RecruiterPipelineList = () => {
             placeholder="Search by college, code, or role..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
           />
         </div>
 
@@ -149,7 +149,7 @@ const RecruiterPipelineList = () => {
             <button
               onClick={() => setStatusFilter('closed')}
               className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
-                statusFilter === 'closed' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                statusFilter === 'closed' ? 'bg-white text-brand-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Active Pipeline
@@ -161,7 +161,7 @@ const RecruiterPipelineList = () => {
       {/* Drives List */}
       {loading ? (
         <div className="p-12 text-center bg-white rounded-3xl border border-slate-200/80">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-indigo-600 border-t-transparent mb-3" />
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-brand-600 border-t-transparent mb-3" />
           <p className="text-xs font-semibold text-slate-500">Loading company recruitment pipelines...</p>
         </div>
       ) : filteredDrives.length === 0 ? (
@@ -176,7 +176,7 @@ const RecruiterPipelineList = () => {
           <div className="mt-4">
             <Link
               to="/recruiter/drive-requests"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-brand-600 text-white hover:bg-brand-700 transition-colors shadow-xs"
             >
               <span>Manage Drive Requests</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -214,7 +214,7 @@ const RecruiterPipelineList = () => {
                     <span
                       className={`text-[11px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${
                         isFrozen
-                          ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                          ? 'bg-brand-50 text-brand-700 border-brand-200'
                           : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                       }`}
                     >
@@ -226,7 +226,7 @@ const RecruiterPipelineList = () => {
                   <div className="bg-slate-50/70 p-3.5 rounded-2xl border border-slate-100 mb-4">
                     <div className="flex items-center justify-between">
                       <h3 className="font-black text-slate-900 text-base">{d.role}</h3>
-                      <span className="text-sm font-black text-indigo-600">{d.packageLpa} LPA</span>
+                      <span className="text-sm font-black text-brand-600">{d.packageLpa} LPA</span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-slate-200/60 text-xs text-slate-600">
@@ -251,7 +251,7 @@ const RecruiterPipelineList = () => {
                         </>
                       ) : (
                         <>
-                          <Building2 className="w-3.5 h-3.5 text-indigo-600" />
+                          <Building2 className="w-3.5 h-3.5 text-brand-600" />
                           On-Campus
                         </>
                       )}
@@ -273,7 +273,7 @@ const RecruiterPipelineList = () => {
 
                   <Link
                     to={`/recruiter/drives/${d._id}/pipeline`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs hover:shadow-indigo-500/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs hover:shadow-brand-500/20 transition-all cursor-pointer"
                   >
                     <GitBranch className="w-3.5 h-3.5" />
                     <span>Open Pipeline</span>

@@ -36,8 +36,8 @@ const Table = ({
             {loading ? (
               <tr>
                 <td colSpan={columns.length} className="py-12 text-center">
-                  <div className="inline-flex items-center gap-2 text-indigo-600 font-medium">
-                    <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                  <div className="inline-flex items-center gap-2 text-brand-600 font-medium">
+                    <div className="w-5 h-5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
                     <span>Loading data...</span>
                   </div>
                 </td>

@@ -101,7 +101,7 @@ const ManageStudents = () => {
       header: 'Student Name',
       accessor: (row) => (
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-full bg-brand-50 text-brand-700 font-bold flex items-center justify-center shrink-0">
             {row.user?.name?.charAt(0).toUpperCase() || 'S'}
           </div>
           <div>
@@ -131,7 +131,7 @@ const ManageStudents = () => {
       header: 'CGPA / Backlogs',
       accessor: (row) => (
         <div className="text-slate-700">
-          <span className="font-semibold text-indigo-600">{row.cgpa} CGPA</span> •{' '}
+          <span className="font-semibold text-brand-600">{row.cgpa} CGPA</span> •{' '}
           <span
             className={
               row.backlogs > 0 ? 'text-rose-600 font-bold' : 'text-slate-500'
@@ -153,7 +153,7 @@ const ManageStudents = () => {
           <button
             type="button"
             onClick={() => openResumeInNewTab(row._id, `${row.user?.name || 'Student'}'s Resume`)}
-            className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-semibold text-xs cursor-pointer"
+            className="inline-flex items-center gap-1 text-brand-600 hover:text-brand-800 font-semibold text-xs cursor-pointer"
           >
             <span>PDF</span>
             <ExternalLink className="w-3 h-3" />
@@ -171,7 +171,7 @@ const ManageStudents = () => {
               setSelectedStudent(row);
               setViewModalOpen(true);
             }}
-            className="p-1.5 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 border border-slate-200 transition-colors"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-brand-600 hover:bg-brand-50 border border-slate-200 transition-colors"
             title="View Details"
           >
             <Eye className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ const ManageStudents = () => {
               setBranchFilter(e.target.value);
               setPage(1);
             }}
-            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
           >
             {BRANCH_LIST.map((b) => (
               <option key={b} value={b}>
@@ -231,7 +231,7 @@ const ManageStudents = () => {
               setPage(1);
             }}
             placeholder="Year..."
-            className="w-24 px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+            className="w-24 px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
           />
 
           {/* Search box */}
@@ -242,13 +242,13 @@ const ManageStudents = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Name or Enrollment..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             />
           </div>
 
           <button
             type="submit"
-            className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors cursor-pointer"
           >
             Filter
           </button>
@@ -282,7 +282,7 @@ const ManageStudents = () => {
         {selectedStudent && (
           <div className="space-y-4 text-xs">
             <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-              <div className="w-12 h-12 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-base flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-brand-100 text-brand-700 font-extrabold text-base flex items-center justify-center">
                 {selectedStudent.user?.name?.charAt(0).toUpperCase()}
               </div>
               <div>
@@ -290,7 +290,7 @@ const ManageStudents = () => {
                   {selectedStudent.user?.name}
                 </h3>
                 <p className="text-slate-500">{selectedStudent.user?.email}</p>
-                <span className="font-mono text-indigo-600 font-bold">
+                <span className="font-mono text-brand-600 font-bold">
                   {selectedStudent.enrollmentNo}
                 </span>
               </div>
@@ -328,7 +328,7 @@ const ManageStudents = () => {
                         `${selectedStudent.user?.name || 'Student'}'s Resume`
                       )
                     }
-                    className="text-indigo-600 hover:underline font-bold inline-flex items-center gap-1 cursor-pointer"
+                    className="text-brand-600 hover:underline font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>View Resume</span>
                     <ExternalLink className="w-3 h-3" />
@@ -348,7 +348,7 @@ const ManageStudents = () => {
                   selectedStudent.skills.map((s, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-medium"
+                      className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-medium"
                     >
                       {s}
                     </span>

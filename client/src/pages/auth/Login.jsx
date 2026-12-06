@@ -43,7 +43,7 @@ if (import.meta.env.DEV) {
         <button
           type="button"
           onClick={() => onFill('tpo.pict@college.com', 'Admin@123')}
-          className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors"
+          className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 transition-colors"
           title="PICT Pune TPO"
         >
           <ShieldCheck className="w-3 h-3" />

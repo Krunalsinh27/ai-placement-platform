@@ -243,7 +243,7 @@ const StudioPreview = ({
       <a
         key="email"
         href={`mailto:${contact.email}`}
-        className="hover:underline text-slate-700 hover:text-indigo-600 transition-colors"
+        className="hover:underline text-slate-700 hover:text-brand-600 transition-colors"
       >
         {contact.email}
       </a>
@@ -264,7 +264,7 @@ const StudioPreview = ({
         href={linkedinUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-indigo-600 hover:underline inline-flex items-center gap-0.5"
+        className="font-medium text-brand-600 hover:underline inline-flex items-center gap-0.5"
       >
         <span>{isShort ? 'LinkedIn' : contact.linkedin}</span>
       </a>
@@ -279,7 +279,7 @@ const StudioPreview = ({
         href={githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-indigo-600 hover:underline inline-flex items-center gap-0.5"
+        className="font-medium text-brand-600 hover:underline inline-flex items-center gap-0.5"
       >
         <span>{isShort ? 'GitHub' : contact.github}</span>
       </a>
@@ -293,7 +293,7 @@ const StudioPreview = ({
         href={portfolioUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-indigo-600 hover:underline inline-flex items-center gap-0.5"
+        className="font-medium text-brand-600 hover:underline inline-flex items-center gap-0.5"
       >
         <span>Portfolio</span>
       </a>

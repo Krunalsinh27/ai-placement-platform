@@ -149,7 +149,7 @@ const TpoResumeReviews = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-            <FileText className="w-7 h-7 text-indigo-600" />
+            <FileText className="w-7 h-7 text-brand-600" />
             Student Resumes & Feedback
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -168,12 +168,12 @@ const TpoResumeReviews = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by student name, enrollment no, or resume title..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
           <button
             type="submit"
-            className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 transition"
+            className="px-4 py-2 bg-brand-600 text-white rounded-xl text-xs font-bold hover:bg-brand-700 transition"
           >
             Search
           </button>
@@ -186,7 +186,7 @@ const TpoResumeReviews = () => {
               setReviewStatus(e.target.value);
               setPage(1);
             }}
-            className="text-xs font-medium py-2 px-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+            className="text-xs font-medium py-2 px-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
           >
             <option value="all">All Review Statuses</option>
             <option value="approved">Approved</option>
@@ -201,7 +201,7 @@ const TpoResumeReviews = () => {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-slate-400 text-xs">
-            <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-6 h-6 border-2 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             Loading student resumes...
           </div>
         ) : resumes.length === 0 ? (
@@ -245,7 +245,7 @@ const TpoResumeReviews = () => {
                       <td className="py-3.5 px-4 font-semibold text-slate-900">
                         {r.title}
                         {r.isPrimary && (
-                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold border border-indigo-200">
+                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-bold border border-brand-200">
                             Primary
                           </span>
                         )}
@@ -270,7 +270,7 @@ const TpoResumeReviews = () => {
                         <button
                           type="button"
                           onClick={() => handleOpenDetail(r._id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold rounded-xl transition cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Review</span>
@@ -320,7 +320,7 @@ const TpoResumeReviews = () => {
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div>
                 <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-indigo-600" />
+                  <FileText className="w-5 h-5 text-brand-600" />
                   <span>Resume Review & Drive Submissions</span>
                 </h3>
                 {resumeDetail?.resume && (
@@ -341,7 +341,7 @@ const TpoResumeReviews = () => {
             {/* Modal Body */}
             {detailLoading ? (
               <div className="p-12 text-center text-slate-400 text-xs">
-                <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                 Loading resume details...
               </div>
             ) : resumeDetail ? (
@@ -351,7 +351,7 @@ const TpoResumeReviews = () => {
                   {/* Submitted Applications Box */}
                   <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
                     <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-indigo-600" />
+                      <Layers className="w-4 h-4 text-brand-600" />
                       Drive Submissions ({resumeDetail.submittedApplications?.length || 0})
                     </h4>
                     {resumeDetail.submittedApplications?.length === 0 ? (
@@ -405,9 +405,9 @@ const TpoResumeReviews = () => {
                 {/* Right: Feedback & Reviews */}
                 <div className="lg:col-span-5 space-y-6">
                   {/* Feedback Form */}
-                  <div className="p-4 bg-indigo-50/60 rounded-2xl border border-indigo-100 space-y-3">
-                    <h4 className="text-xs font-bold text-indigo-950 flex items-center gap-1.5 uppercase tracking-wider">
-                      <MessageSquare className="w-4 h-4 text-indigo-600" />
+                  <div className="p-4 bg-brand-50/60 rounded-2xl border border-brand-100 space-y-3">
+                    <h4 className="text-xs font-bold text-brand-900 flex items-center gap-1.5 uppercase tracking-wider">
+                      <MessageSquare className="w-4 h-4 text-brand-600" />
                       Post TPO Review
                     </h4>
                     <form onSubmit={handleSubmitReview} className="space-y-3">
@@ -418,7 +418,7 @@ const TpoResumeReviews = () => {
                         <select
                           value={status}
                           onChange={(e) => setStatus(e.target.value)}
-                          className="w-full text-xs font-semibold py-1.5 px-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                          className="w-full text-xs font-semibold py-1.5 px-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
                         >
                           <option value="needs_revision">Needs Revision</option>
                           <option value="approved">Approved</option>
@@ -435,14 +435,14 @@ const TpoResumeReviews = () => {
                           value={comment}
                           onChange={(e) => setComment(e.target.value)}
                           placeholder="Provide actionable feedback on structure, formatting, metrics, or technical content..."
-                          className="w-full p-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          className="w-full p-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
                         />
                       </div>
 
                       <button
                         type="submit"
                         disabled={submittingReview}
-                        className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-50 cursor-pointer"
+                        className="w-full py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-50 cursor-pointer"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>{submittingReview ? 'Posting...' : 'Post Review'}</span>

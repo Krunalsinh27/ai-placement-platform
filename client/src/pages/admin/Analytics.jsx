@@ -120,7 +120,7 @@ const Analytics = () => {
             onClick={() => setActiveTab('overview')}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
               activeTab === 'overview'
-                ? 'bg-white text-indigo-600 shadow-xs'
+                ? 'bg-white text-brand-600 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -234,7 +234,7 @@ const Analytics = () => {
               <select
                 value={riskTierFilter}
                 onChange={(e) => setRiskTierFilter(e.target.value)}
-                className="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               >
                 <option value="ALL">All Risk Tiers</option>
                 <option value="high">High Risk Only</option>
@@ -246,7 +246,7 @@ const Analytics = () => {
               <select
                 value={branchFilter}
                 onChange={(e) => setBranchFilter(e.target.value)}
-                className="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
               >
                 <option value="ALL">All Branches</option>
                 <option value="CSE">CSE</option>
@@ -288,7 +288,7 @@ const Analytics = () => {
 
             {atRiskLoading ? (
               <div className="flex flex-col items-center justify-center py-16 space-y-3">
-                <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
                 <p className="text-xs text-slate-500">Evaluating transparent risk formulas...</p>
               </div>
             ) : atRiskData.students.length === 0 ? (
@@ -381,7 +381,7 @@ const Analytics = () => {
                             {st.suggestions?.slice(0, 1).map((sug, i) => (
                               <div
                                 key={i}
-                                className="p-1.5 rounded-lg bg-indigo-50/60 text-indigo-900 border border-indigo-100/70"
+                                className="p-1.5 rounded-lg bg-brand-50/60 text-brand-900 border border-brand-100/70"
                               >
                                 {sug}
                               </div>
@@ -446,7 +446,7 @@ const Analytics = () => {
           ) : weeklySummaryData?.summary ? (
             <div className="space-y-6">
               {/* Executive Summary Card */}
-              <div className="bg-gradient-to-br from-violet-900 via-indigo-900 to-slate-900 text-white p-6 rounded-3xl shadow-lg space-y-3">
+              <div className="bg-gradient-to-br from-brand-900 via-brand-900 to-slate-900 text-white p-6 rounded-3xl shadow-lg space-y-3">
                 <div className="flex items-center justify-between text-xs text-violet-300">
                   <span className="font-semibold uppercase tracking-wider">
                     Executive Briefing
@@ -493,15 +493,15 @@ const Analytics = () => {
                 </div>
 
                 {/* Recommended Interventions */}
-                <div className="bg-white p-5 rounded-2xl border border-indigo-100 shadow-2xs space-y-3">
-                  <div className="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
-                    <Sparkles className="w-4 h-4 text-indigo-600" />
+                <div className="bg-white p-5 rounded-2xl border border-brand-100 shadow-2xs space-y-3">
+                  <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
+                    <Sparkles className="w-4 h-4 text-brand-600" />
                     <span>Recommended Interventions</span>
                   </div>
                   <ul className="space-y-2 text-xs text-slate-700">
                     {weeklySummaryData.summary.recommendedInterventions?.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-500 mt-1.5 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -548,7 +548,7 @@ const Analytics = () => {
                       <span className="text-[10px] text-slate-400 block font-semibold">
                         Placement %
                       </span>
-                      <span className="text-base font-bold text-indigo-700">
+                      <span className="text-base font-bold text-brand-700">
                         {weeklySummaryData.metrics.placementRate}
                       </span>
                     </div>

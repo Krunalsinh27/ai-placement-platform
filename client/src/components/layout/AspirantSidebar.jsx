@@ -62,14 +62,14 @@ const AspirantSidebar = ({ isOpen, onClose }) => {
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800 bg-slate-950/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/30">
+            <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-600/30">
               <GraduationCap className="w-4 h-4" />
             </div>
             <div>
               <span className="text-sm font-bold text-white tracking-wide block">
                 CAMPUS INSIGHTS
               </span>
-              <span className="text-[10px] text-indigo-400 font-medium block">
+              <span className="text-[10px] text-brand-400 font-medium block">
                 Prospective Student
               </span>
             </div>
@@ -97,7 +97,7 @@ const AspirantSidebar = ({ isOpen, onClose }) => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
+                      ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30'
                       : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
                   }`
                 }

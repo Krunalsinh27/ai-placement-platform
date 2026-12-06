@@ -11,7 +11,7 @@ const VARIANTS = {
     heading: 'text-slate-900',
     bold: 'text-slate-900',
     list: 'text-slate-800',
-    inlineCode: 'bg-slate-200/70 text-indigo-700',
+    inlineCode: 'bg-slate-200/70 text-brand-700',
     linkLabel: 'text-slate-800',
     linkUrl: 'text-slate-400',
     codeBlock: {
@@ -33,8 +33,8 @@ const VARIANTS = {
     heading: 'text-white',
     bold: 'text-white',
     list: 'text-slate-200',
-    inlineCode: 'bg-slate-800 text-indigo-300',
-    linkLabel: 'text-indigo-300',
+    inlineCode: 'bg-slate-800 text-brand-300',
+    linkLabel: 'text-brand-300',
     linkUrl: 'text-slate-400',
     codeBlock: {
       wrapper: 'bg-slate-950 border-slate-800 text-slate-200',

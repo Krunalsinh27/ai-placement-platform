@@ -350,8 +350,8 @@ const ManageDriveRequests = () => {
         );
       case 'reschedule_proposed':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 animate-pulse">
-            <AlertCircle className="w-3.5 h-3.5 text-indigo-600" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 border border-brand-200 animate-pulse">
+            <AlertCircle className="w-3.5 h-3.5 text-brand-600" />
             <span>Action Required: TPO Proposed New Date</span>
           </span>
         );
@@ -409,7 +409,7 @@ const ManageDriveRequests = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-slate-900/10 border border-slate-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-slate-900/10 border border-slate-800">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 mb-2">
             <CalendarCheck className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ const ManageDriveRequests = () => {
             }
             setIsSendModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/25 transition-all shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-brand-600 hover:from-sky-400 hover:to-brand-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/25 transition-all shrink-0 cursor-pointer"
         >
           <Send className="w-4 h-4" />
           <span>Send Drive Request</span>
@@ -451,9 +451,9 @@ const ManageDriveRequests = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Briefcase className="w-4 h-4 text-indigo-600" />
+            <Briefcase className="w-4 h-4 text-brand-600" />
             <span>Active Drives</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-50 text-indigo-700">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-brand-50 text-brand-700">
               {summary.totalActive ?? requests.length}
             </span>
           </button>
@@ -484,7 +484,7 @@ const ManageDriveRequests = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Layers className="w-3.5 h-3.5 text-indigo-600" />
+            <Layers className="w-3.5 h-3.5 text-brand-600" />
             <span>Job-wise View</span>
           </button>
           <button
@@ -542,11 +542,11 @@ const ManageDriveRequests = () => {
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               Ready / Confirmed
             </span>
-            <div className="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-700">
+            <div className="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center text-brand-700">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <span className="text-2xl sm:text-3xl font-black text-indigo-600">
+          <span className="text-2xl sm:text-3xl font-black text-brand-600">
             {summary.recruiterConfirmed ?? 0}
           </span>
           <span className="text-[11px] text-slate-500 block mt-1">Ready for TPO publication</span>
@@ -618,7 +618,7 @@ const ManageDriveRequests = () => {
               placeholder="Search by college or role..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>
         </div>
@@ -645,7 +645,7 @@ const ManageDriveRequests = () => {
           {requirements.length > 0 && section === 'active' && (
             <button
               onClick={() => setIsSendModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Send Drive Request</span>
@@ -667,11 +667,11 @@ const ManageDriveRequests = () => {
                 className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden"
               >
                 {/* Parent Requirement Header Card */}
-                <div className="p-6 bg-gradient-to-r from-slate-50 via-indigo-50/30 to-white border-b border-slate-200/80">
+                <div className="p-6 bg-gradient-to-r from-slate-50 via-brand-50/30 to-white border-b border-slate-200/80">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="p-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs">
+                        <span className="p-1.5 rounded-lg bg-brand-600 text-white font-bold text-xs">
                           <Briefcase className="w-4 h-4" />
                         </span>
                         <h2 className="text-lg font-black text-slate-900 tracking-tight">
@@ -689,7 +689,7 @@ const ManageDriveRequests = () => {
                       </div>
 
                       <p className="text-xs text-slate-600 flex flex-wrap items-center gap-3">
-                        <span className="font-bold text-indigo-700 text-sm">
+                        <span className="font-bold text-brand-700 text-sm">
                           {req.packageLpa ? `${req.packageLpa} LPA` : 'Competitive'}
                         </span>
                         <span>•</span>
@@ -708,7 +708,7 @@ const ManageDriveRequests = () => {
                     {/* Aggregate Stats Pill */}
                     <div className="flex flex-wrap items-center gap-2">
                       <div className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs flex items-center gap-1.5">
-                        <Building2 className="w-3.5 h-3.5 text-indigo-600" />
+                        <Building2 className="w-3.5 h-3.5 text-brand-600" />
                         <span>{grp.collegeRequests.length} Colleges Reached</span>
                       </div>
                       <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 flex items-center gap-1.5">
@@ -718,8 +718,8 @@ const ManageDriveRequests = () => {
                       <div className="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-800 flex items-center gap-1.5">
                         <span>{grp.stats.shortlisted} Shortlisted</span>
                       </div>
-                      <div className="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800 flex items-center gap-1.5">
-                        <Award className="w-3.5 h-3.5 text-indigo-600" />
+                      <div className="px-3 py-1.5 rounded-xl bg-brand-50 border border-brand-200 text-xs font-bold text-brand-800 flex items-center gap-1.5">
+                        <Award className="w-3.5 h-3.5 text-brand-600" />
                         <span>{grp.stats.offers} Offers</span>
                       </div>
                     </div>
@@ -739,7 +739,7 @@ const ManageDriveRequests = () => {
                           collegeReq.status === 'accepted'
                             ? 'bg-amber-50/30'
                             : collegeReq.status === 'reschedule_proposed'
-                            ? 'bg-indigo-50/20'
+                            ? 'bg-brand-50/20'
                             : ''
                         }`}
                       >
@@ -770,7 +770,7 @@ const ManageDriveRequests = () => {
                                   </>
                                 ) : (
                                   <>
-                                    <Building2 className="w-3.5 h-3.5 text-indigo-600" />
+                                    <Building2 className="w-3.5 h-3.5 text-brand-600" />
                                     On-Campus Drive
                                   </>
                                 )}
@@ -803,7 +803,7 @@ const ManageDriveRequests = () => {
                                 {collegeStats.selected} Selected
                               </span>
                               <span>→</span>
-                              <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">
+                              <span className="px-2 py-0.5 rounded bg-brand-50 text-brand-800 font-bold">
                                 {collegeStats.offers} Offers
                               </span>
                             </div>
@@ -838,7 +838,7 @@ const ManageDriveRequests = () => {
                                   }
                                   setIsAcceptRescheduleOpen(true);
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Review Proposed Date</span>
@@ -907,7 +907,7 @@ const ManageDriveRequests = () => {
                 req.status === 'accepted'
                   ? 'border-amber-300 ring-2 ring-amber-500/10'
                   : req.status === 'reschedule_proposed'
-                  ? 'border-indigo-300 ring-2 ring-indigo-500/10'
+                  ? 'border-brand-300 ring-2 ring-brand-500/10'
                   : 'border-slate-200/80 shadow-xs'
               }`}
             >
@@ -937,7 +937,7 @@ const ManageDriveRequests = () => {
                         </>
                       ) : (
                         <>
-                          <Building2 className="w-3.5 h-3.5 text-indigo-600" />
+                          <Building2 className="w-3.5 h-3.5 text-brand-600" />
                           On-Campus Drive
                         </>
                       )}
@@ -973,7 +973,7 @@ const ManageDriveRequests = () => {
                         }
                         setIsAcceptRescheduleOpen(true);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
                       <span>Review Proposed Date</span>
@@ -988,7 +988,7 @@ const ManageDriveRequests = () => {
                           ? `/recruiter/drives/${req.drive?._id || req.drive}/pipeline`
                           : '/recruiter/pipeline'
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs hover:shadow-indigo-500/20 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs hover:shadow-brand-500/20 transition-all cursor-pointer"
                     >
                       <GitBranch className="w-3.5 h-3.5" />
                       <span>Open Pipeline</span>
@@ -1031,7 +1031,7 @@ const ManageDriveRequests = () => {
                   <p className="font-bold text-slate-800 text-sm">
                     {req.jobRequirement?.title || req.jobRequirementSnapshot?.title}
                   </p>
-                  <p className="text-indigo-600 font-extrabold mt-0.5">
+                  <p className="text-brand-600 font-extrabold mt-0.5">
                     {req.jobRequirement?.packageLpa || req.jobRequirementSnapshot?.packageLpa} LPA
                     {req.jobRequirement?.openings ? ` • ${req.jobRequirement.openings} Openings` : ''}
                   </p>
@@ -1074,16 +1074,16 @@ const ManageDriveRequests = () => {
                     </div>
                   ) : req.status === 'reschedule_proposed' ? (
                     <div>
-                      <span className="text-[11px] font-bold text-indigo-600 block uppercase tracking-wider mb-1">
+                      <span className="text-[11px] font-bold text-brand-600 block uppercase tracking-wider mb-1">
                         TPO Alternative Dates
                       </span>
                       <div className="flex flex-wrap gap-1.5 mt-1">
                         {req.tpoProposedDates?.map((d, idx) => (
                           <span
                             key={idx}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 font-bold text-indigo-700 text-[11px]"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 font-bold text-brand-700 text-[11px]"
                           >
-                            <Calendar className="w-3 h-3 text-indigo-500" />
+                            <Calendar className="w-3 h-3 text-brand-500" />
                             {new Date(d).toLocaleDateString()}
                           </span>
                         ))}
@@ -1138,7 +1138,7 @@ const ManageDriveRequests = () => {
                   : ''
               }
               onChange={(e) => setSelectedConfirmDate(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
               required
             />
           </div>
@@ -1155,7 +1155,7 @@ const ManageDriveRequests = () => {
               type="button"
               onClick={handleConfirmSchedule}
               disabled={confirmingSchedule}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
             >
               <Check className="w-4 h-4" />
               <span>{confirmingSchedule ? 'Confirming...' : 'Lock & Confirm Date'}</span>
@@ -1180,7 +1180,7 @@ const ManageDriveRequests = () => {
             <select
               value={selectedRequirement}
               onChange={(e) => setSelectedRequirement(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
               required
             >
               <option value="">-- Choose a requirement --</option>
@@ -1204,7 +1204,7 @@ const ManageDriveRequests = () => {
                   <label
                     key={col._id}
                     className={`flex items-center justify-between p-2.5 rounded-lg cursor-pointer transition-colors ${
-                      isChecked ? 'bg-indigo-50/70' : 'hover:bg-slate-50'
+                      isChecked ? 'bg-brand-50/70' : 'hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -1212,7 +1212,7 @@ const ManageDriveRequests = () => {
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleCollege(col._id)}
-                        className="rounded text-indigo-600 focus:ring-indigo-500"
+                        className="rounded text-brand-600 focus:ring-brand-500"
                       />
                       <div>
                         <span className="font-bold text-slate-800">{col.name}</span>
@@ -1241,7 +1241,7 @@ const ManageDriveRequests = () => {
                 onClick={() => setDriveMode('on-campus')}
                 className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                   driveMode === 'on-campus'
-                    ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                    ? 'border-brand-600 bg-brand-50 text-brand-700'
                     : 'border-slate-200 hover:bg-slate-50 text-slate-600'
                 }`}
               >
@@ -1253,7 +1253,7 @@ const ManageDriveRequests = () => {
                 onClick={() => setDriveMode('virtual')}
                 className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                   driveMode === 'virtual'
-                    ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                    ? 'border-brand-600 bg-brand-50 text-brand-700'
                     : 'border-slate-200 hover:bg-slate-50 text-slate-600'
                 }`}
               >
@@ -1272,7 +1272,7 @@ const ManageDriveRequests = () => {
               <button
                 type="button"
                 onClick={handleAddDateInput}
-                className="text-xs text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer"
+                className="text-xs text-brand-600 hover:text-brand-800 font-bold flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add another date</span>
@@ -1287,7 +1287,7 @@ const ManageDriveRequests = () => {
                     value={dateVal}
                     min={toISTInputValue(new Date(), { dateOnly: true })}
                     onChange={(e) => handleDateChange(index, e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     required
                   />
                   {proposedDates.length > 1 && (
@@ -1314,7 +1314,7 @@ const ManageDriveRequests = () => {
               value={initialMessage}
               onChange={(e) => setInitialMessage(e.target.value)}
               placeholder="e.g. We require a 200-seater auditorium and lab facilities for online assessments..."
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>
 
@@ -1329,7 +1329,7 @@ const ManageDriveRequests = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{submitting ? 'Sending...' : 'Send Drive Request(s)'}</span>
@@ -1354,7 +1354,7 @@ const ManageDriveRequests = () => {
                   {selectedRequest.jobRequirement?.title || selectedRequest.jobRequirementSnapshot?.title}
                 </p>
                 <p className="text-slate-500 text-xs mt-0.5">
-                  Package: <strong className="text-indigo-600">{selectedRequest.jobRequirement?.packageLpa || selectedRequest.jobRequirementSnapshot?.packageLpa} LPA</strong> •
+                  Package: <strong className="text-brand-600">{selectedRequest.jobRequirement?.packageLpa || selectedRequest.jobRequirementSnapshot?.packageLpa} LPA</strong> •
                   Batch: {selectedRequest.jobRequirement?.batchYear || selectedRequest.jobRequirementSnapshot?.batchYear || 'All'} •
                   Mode: <strong className="capitalize">{selectedRequest.mode}</strong>
                 </p>
@@ -1367,15 +1367,15 @@ const ManageDriveRequests = () => {
               {/* Left Column: Status Timeline */}
               <div className="space-y-3">
                 <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-indigo-600" />
+                  <Clock className="w-4 h-4 text-brand-600" />
                   <span>Workflow Status Timeline</span>
                 </h4>
 
-                <div className="relative pl-6 border-l-2 border-indigo-100 space-y-4 py-1">
+                <div className="relative pl-6 border-l-2 border-brand-100 space-y-4 py-1">
                   {(selectedRequest.statusTimeline || selectedRequest.timeline || []).map(
                     (step, idx) => (
                       <div key={idx} className="relative">
-                        <div className="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50 flex items-center justify-center text-white text-[9px]">
+                        <div className="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-brand-50 flex items-center justify-center text-white text-[9px]">
                           ✓
                         </div>
 
@@ -1388,7 +1388,7 @@ const ManageDriveRequests = () => {
                               className={`text-[9px] px-1.5 py-0.2 rounded font-bold uppercase ${
                                 step.updatedByRole === 'recruiter'
                                   ? 'bg-sky-100 text-sky-800'
-                                  : 'bg-indigo-100 text-indigo-800'
+                                  : 'bg-brand-100 text-brand-800'
                               }`}
                             >
                               {step.updatedByRole}
@@ -1442,7 +1442,7 @@ const ManageDriveRequests = () => {
                           <div
                             className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
                               isMe
-                                ? 'bg-indigo-600 text-white rounded-br-none shadow-xs'
+                                ? 'bg-brand-600 text-white rounded-br-none shadow-xs'
                                 : 'bg-white text-slate-800 border border-slate-200 rounded-bl-none shadow-xs'
                             }`}
                           >
@@ -1461,12 +1461,12 @@ const ManageDriveRequests = () => {
                     value={chatMessage}
                     onChange={(e) => setChatMessage(e.target.value)}
                     placeholder="Type a message to the college TPO..."
-                    className="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={sendingMessage || !chatMessage.trim()}
-                    className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer disabled:opacity-50"
+                    className="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold cursor-pointer disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
@@ -1495,7 +1495,7 @@ const ManageDriveRequests = () => {
                 key={idx}
                 className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                   selectedTpoDate === d
-                    ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 font-bold'
+                    ? 'border-brand-600 bg-brand-50/70 text-brand-900 font-bold'
                     : 'border-slate-200 hover:bg-slate-50 text-slate-700'
                 }`}
               >
@@ -1504,10 +1504,10 @@ const ManageDriveRequests = () => {
                   name="tpoDate"
                   checked={selectedTpoDate === d}
                   onChange={() => setSelectedTpoDate(d)}
-                  className="text-indigo-600 focus:ring-indigo-500"
+                  className="text-brand-600 focus:ring-brand-500"
                 />
                 <span className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-indigo-600" />
+                  <Calendar className="w-4 h-4 text-brand-600" />
                   {new Date(d).toLocaleDateString('en-US', {
                     weekday: 'long',
                     year: 'numeric',
@@ -1531,7 +1531,7 @@ const ManageDriveRequests = () => {
               type="button"
               onClick={handleAcceptTpoDate}
               disabled={acceptingReschedule || !selectedTpoDate}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
             >
               <Check className="w-4 h-4" />
               <span>{acceptingReschedule ? 'Confirming...' : 'Confirm Date'}</span>

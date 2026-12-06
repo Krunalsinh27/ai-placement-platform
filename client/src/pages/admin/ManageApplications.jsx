@@ -196,7 +196,7 @@ const ManageApplications = () => {
       header: 'Applicant Name',
       accessor: (row) => (
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center shrink-0">
             {row.student?.user?.name?.charAt(0).toUpperCase() || 'S'}
           </div>
           <div>
@@ -259,7 +259,7 @@ const ManageApplications = () => {
                   `${row.student?.user?.name || 'Applicant'}'s Submitted Resume`
                 )
               }
-              className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs cursor-pointer border border-indigo-200 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs cursor-pointer border border-brand-200 transition-colors shadow-2xs"
               title="View the exact resume submitted at application time"
             >
               <span>View submitted resume</span>
@@ -281,7 +281,7 @@ const ManageApplications = () => {
                     `${row.student?.user?.name || 'Student'}'s Resume`
                   )
                 }
-                className="inline-flex items-center gap-1 text-slate-700 hover:text-indigo-600 font-semibold text-xs cursor-pointer"
+                className="inline-flex items-center gap-1 text-slate-700 hover:text-brand-600 font-semibold text-xs cursor-pointer"
               >
                 <span>Current resume</span>
                 <ExternalLink className="w-3 h-3" />
@@ -305,7 +305,7 @@ const ManageApplications = () => {
             value={row.status}
             disabled={updatingId === row._id}
             onChange={(e) => handleStatusChange(row._id, e.target.value)}
-            className={`text-xs font-bold py-1 px-2.5 rounded-lg border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+            className={`text-xs font-bold py-1 px-2.5 rounded-lg border focus:outline-none focus:ring-2 focus:ring-brand-500 ${
               row.status === 'selected'
                 ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
                 : row.status === 'rejected'
@@ -347,7 +347,7 @@ const ManageApplications = () => {
           <select
             value={selectedDriveId}
             onChange={handleDriveChange}
-            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none"
           >
             {drives.map((d) => (
               <option key={d._id} value={d._id}>
@@ -362,7 +362,7 @@ const ManageApplications = () => {
       {currentDrive && (
         <div className="p-4 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 font-extrabold flex items-center justify-center text-sm">
+            <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 font-extrabold flex items-center justify-center text-sm">
               {currentDrive.company?.name?.charAt(0) || 'C'}
             </div>
             <div>
@@ -406,7 +406,7 @@ const ManageApplications = () => {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shadow-2xs"
                 title="Download PDF"
               >
-                <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                <FileText className="w-3.5 h-3.5 text-brand-600" />
                 <span>PDF</span>
               </button>
               <button
@@ -438,7 +438,7 @@ const ManageApplications = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter candidate..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
               />
             </div>
           </div>

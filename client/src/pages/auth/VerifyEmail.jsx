@@ -168,7 +168,7 @@ const VerifyEmail = () => {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Brand Icon */}
-        <div className="mx-auto w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-600/30">
+        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-600/30">
           <ShieldCheck className="w-8 h-8" />
         </div>
         <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -190,7 +190,7 @@ const VerifyEmail = () => {
                 </span>
                 <span className="truncate">
                   OTP Code:{' '}
-                  <strong className="font-mono text-sm tracking-widest text-indigo-700">
+                  <strong className="font-mono text-sm tracking-widest text-brand-700">
                     {devOtp}
                   </strong>
                 </span>
@@ -224,7 +224,7 @@ const VerifyEmail = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@college.com"
                   required
-                  className="block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none"
+                  className="block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -245,7 +245,7 @@ const VerifyEmail = () => {
                     value={digit}
                     onChange={(e) => handleChange(idx, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(idx, e)}
-                    className="w-11 h-13 sm:w-12 sm:h-14 text-center text-2xl font-extrabold text-slate-900 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all"
+                    className="w-11 h-13 sm:w-12 sm:h-14 text-center text-2xl font-extrabold text-slate-900 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all"
                   />
                 ))}
               </div>
@@ -266,7 +266,7 @@ const VerifyEmail = () => {
             <button
               type="submit"
               disabled={submitting || otpDigits.join('').length !== 6}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-md text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-md text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all disabled:opacity-50 cursor-pointer"
             >
               {submitting ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -291,7 +291,7 @@ const VerifyEmail = () => {
                     type="button"
                     onClick={handleResend}
                     disabled={resending}
-                    className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="font-semibold text-brand-600 hover:text-brand-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
                     <span>Resend Code</span>

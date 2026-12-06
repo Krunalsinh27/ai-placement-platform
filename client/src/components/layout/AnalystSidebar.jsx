@@ -70,14 +70,14 @@ const AnalystSidebar = ({ isOpen, onClose }) => {
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800 bg-slate-950/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/30">
+            <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-600/30">
               <TrendingUp className="w-4 h-4" />
             </div>
             <div>
               <span className="text-sm font-bold text-white tracking-wide block">
                 ANALYTICS HUB
               </span>
-              <span className="text-[10px] text-indigo-400 font-medium block">
+              <span className="text-[10px] text-brand-400 font-medium block">
                 Cross-College Observer
               </span>
             </div>
@@ -105,7 +105,7 @@ const AnalystSidebar = ({ isOpen, onClose }) => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/40'
+                      ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/40'
                       : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
                   }`
                 }
@@ -121,7 +121,7 @@ const AnalystSidebar = ({ isOpen, onClose }) => {
         <div className="p-3 border-t border-slate-800 bg-slate-950/50">
           <div className="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700/50 mb-2">
             <div className="flex items-center gap-2 mb-1">
-              <div className="w-7 h-7 rounded-full bg-indigo-600/30 text-indigo-400 flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-full bg-brand-600/30 text-brand-400 flex items-center justify-center font-bold text-xs">
                 {user?.name?.[0] || 'A'}
               </div>
               <div className="min-w-0 flex-1">
@@ -132,7 +132,7 @@ const AnalystSidebar = ({ isOpen, onClose }) => {
               </div>
             </div>
             {user?.designation && (
-              <p className="text-[10px] text-indigo-300 font-medium truncate mt-1">
+              <p className="text-[10px] text-brand-300 font-medium truncate mt-1">
                 {user.designation}
               </p>
             )}

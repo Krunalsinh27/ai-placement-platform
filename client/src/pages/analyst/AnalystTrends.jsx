@@ -106,7 +106,7 @@ const AnalystTrends = () => {
             <select
               value={filters.state}
               onChange={(e) => setFilters((prev) => ({ ...prev, state: e.target.value }))}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               <option value="">All States</option>
               {filterOptions.states.map((st) => (
@@ -123,7 +123,7 @@ const AnalystTrends = () => {
             <select
               value={filters.batchYear}
               onChange={(e) => setFilters((prev) => ({ ...prev, batchYear: e.target.value }))}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               <option value="">All Years</option>
               {filterOptions.batchYears.map((yr) => (
@@ -138,7 +138,7 @@ const AnalystTrends = () => {
             <select
               value={filters.branch}
               onChange={(e) => setFilters((prev) => ({ ...prev, branch: e.target.value }))}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             >
               {BRANCH_OPTIONS.map((br) => (
                 <option key={br} value={br}>
@@ -153,7 +153,7 @@ const AnalystTrends = () => {
       {/* SECTION 1: Branch Distribution */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="w-4 h-4 text-indigo-600" />
+          <Layers className="w-4 h-4 text-brand-600" />
           <h2 className="text-base font-bold text-slate-900">Branch-Wise Benchmark Analysis</h2>
         </div>
 
@@ -185,7 +185,7 @@ const AnalystTrends = () => {
                     }}
                   />
                   <Bar dataKey="Students" fill="#94a3b8" radius={[3, 3, 0, 0]} />
-                  <Bar dataKey="Placed" fill="#4f46e5" radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="Placed" fill="#167e7b" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -244,7 +244,7 @@ const AnalystTrends = () => {
       {/* SECTION 2: Year-over-Year Progression */}
       <div className="space-y-4 pt-4 border-t border-slate-200">
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-indigo-600" />
+          <Calendar className="w-4 h-4 text-brand-600" />
           <h2 className="text-base font-bold text-slate-900">Graduating Batch Year Trends</h2>
         </div>
 

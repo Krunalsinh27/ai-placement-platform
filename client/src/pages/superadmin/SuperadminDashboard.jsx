@@ -87,7 +87,7 @@ const SuperadminDashboard = () => {
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
             <span>Colleges</span>
-            <Building2 className="w-4 h-4 text-indigo-600" />
+            <Building2 className="w-4 h-4 text-brand-600" />
           </div>
           <div className="text-2xl font-bold text-slate-900">
             {loading ? '...' : data?.totals?.colleges?.total ?? 0}
@@ -164,7 +164,7 @@ const SuperadminDashboard = () => {
           <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-1 font-medium">
             <span className="text-purple-600 font-semibold">{data?.pendingCounts?.tpos ?? 0} TPO</span>
             <span>•</span>
-            <span className="text-indigo-600 font-semibold">{data?.pendingCounts?.students ?? 0} Student</span>
+            <span className="text-brand-600 font-semibold">{data?.pendingCounts?.students ?? 0} Student</span>
           </div>
         </Link>
       </div>
@@ -305,7 +305,7 @@ const SuperadminDashboard = () => {
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="text-xs font-bold text-slate-800 truncate">{acc.name}</p>
-                      <span className={`text-[9px] uppercase px-1.5 py-0.2 rounded-md font-bold ${acc.role === 'tpo' ? 'bg-purple-100 text-purple-700' : 'bg-indigo-100 text-indigo-700'}`}>
+                      <span className={`text-[9px] uppercase px-1.5 py-0.2 rounded-md font-bold ${acc.role === 'tpo' ? 'bg-purple-100 text-purple-700' : 'bg-brand-100 text-brand-700'}`}>
                         {acc.role}
                       </span>
                     </div>

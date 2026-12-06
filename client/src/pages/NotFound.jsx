@@ -17,7 +17,7 @@ const NotFound = () => {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-medium text-sm hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-600/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-sm hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Dashboard</span>

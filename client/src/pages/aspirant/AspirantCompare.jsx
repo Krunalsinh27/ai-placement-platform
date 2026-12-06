@@ -208,7 +208,7 @@ const AspirantCompare = () => {
           <button
             onClick={() => setSaveModalOpen(true)}
             disabled={selectedIds.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Save Comparison</span>
@@ -230,7 +230,7 @@ const AspirantCompare = () => {
                 e.target.value = '';
               }}
               disabled={selectedIds.length >= 3}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white disabled:bg-slate-100"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white disabled:bg-slate-100"
             >
               <option value="" disabled>
                 {selectedIds.length >= 3
@@ -254,7 +254,7 @@ const AspirantCompare = () => {
               return (
                 <span
                   key={id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200"
                 >
                   <Building2 className="w-3.5 h-3.5" />
                   <span>{col?.code || 'College'}</span>
@@ -284,9 +284,9 @@ const AspirantCompare = () => {
                 >
                   <button
                     onClick={() => handleLoadSavedComparison(sc)}
-                    className="flex items-center gap-1.5 hover:text-indigo-600 cursor-pointer"
+                    className="flex items-center gap-1.5 hover:text-brand-600 cursor-pointer"
                   >
-                    <FolderOpen className="w-3.5 h-3.5 text-indigo-500" />
+                    <FolderOpen className="w-3.5 h-3.5 text-brand-500" />
                     <span>{sc.name}</span>
                     <span className="text-[10px] text-slate-400">
                       ({sc.colleges?.length || 0})
@@ -330,7 +330,7 @@ const AspirantCompare = () => {
             >
               <div className="flex items-start justify-between pb-3 border-b border-slate-100">
                 <div className="min-w-0">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 font-mono">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 font-mono">
                     {c.code}
                   </span>
                   <h3 className="text-sm font-bold text-slate-900 truncate">{c.name}</h3>
@@ -368,7 +368,7 @@ const AspirantCompare = () => {
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50">
                   <span className="text-[10px] text-slate-500 block">Avg Package</span>
-                  <span className="font-bold text-indigo-600 text-sm">
+                  <span className="font-bold text-brand-600 text-sm">
                     {typeof c.averagePackage === 'number'
                       ? `${c.averagePackage} LPA`
                       : renderMetric(c.averagePackage)}
@@ -400,7 +400,7 @@ const AspirantCompare = () => {
                       Branch Distribution
                     </p>
                     {myBranches.length > 0 && (
-                      <span className="text-[10px] text-indigo-600 font-medium">
+                      <span className="text-[10px] text-brand-600 font-medium">
                         Target branches highlighted
                       </span>
                     )}
@@ -415,14 +415,14 @@ const AspirantCompare = () => {
                           key={br.branch}
                           className={`flex items-center justify-between py-1 px-2 rounded-lg transition-colors ${
                             isTarget
-                              ? 'bg-indigo-50/80 border border-indigo-200 text-indigo-950 font-semibold'
+                              ? 'bg-brand-50/80 border border-brand-200 text-brand-900 font-semibold'
                               : 'text-slate-600 hover:bg-slate-50'
                           }`}
                         >
                           <span className="flex items-center gap-1.5">
                             <span className="font-medium">{br.branch}</span>
                             {isTarget && (
-                              <span className="text-[9px] bg-indigo-200 text-indigo-800 font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">
+                              <span className="text-[9px] bg-brand-200 text-brand-800 font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">
                                 Target
                               </span>
                             )}
@@ -431,7 +431,7 @@ const AspirantCompare = () => {
                             {renderMetric(br.placed)} / {renderMetric(br.students)} (
                             {renderMetric(br.placementPercentage, '%')})
                             {typeof br.averagePackage === 'number' && (
-                              <span className="text-[10px] text-indigo-600 ml-1 font-medium">
+                              <span className="text-[10px] text-brand-600 ml-1 font-medium">
                                 • {br.averagePackage} LPA
                               </span>
                             )}
@@ -482,7 +482,7 @@ const AspirantCompare = () => {
                 <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
                 <Bar dataKey="Students" fill="#94a3b8" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="Placed" fill="#10b981" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Avg Package" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Avg Package" fill="#1f9b94" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -514,7 +514,7 @@ const AspirantCompare = () => {
                   onChange={(e) => setComparisonName(e.target.value)}
                   placeholder="e.g. Maharashtra NITs vs BITS"
                   required
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
@@ -533,7 +533,7 @@ const AspirantCompare = () => {
                 <button
                   type="submit"
                   disabled={savingComparison}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold rounded-xl cursor-pointer"
+                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-xs font-semibold rounded-xl cursor-pointer"
                 >
                   {savingComparison ? 'Saving...' : 'Save Comparison'}
                 </button>

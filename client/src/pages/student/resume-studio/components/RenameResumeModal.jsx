@@ -24,7 +24,7 @@ const RenameResumeModal = ({ isOpen, onClose, onSave, resume, isSubmitting }) =>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
               <Edit2 className="w-4 h-4" />
             </div>
             <h2 className="text-base font-bold text-slate-900">Rename Resume</h2>
@@ -52,7 +52,7 @@ const RenameResumeModal = ({ isOpen, onClose, onSave, resume, isSubmitting }) =>
               placeholder="e.g. SDE 1 - Backend Variant"
               maxLength={120}
               autoFocus
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
             />
           </div>
 
@@ -68,7 +68,7 @@ const RenameResumeModal = ({ isOpen, onClose, onSave, resume, isSubmitting }) =>
             <button
               type="submit"
               disabled={isSubmitting || !title.trim()}
-              className="px-4 py-2 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg shadow-sm transition"
+              className="px-4 py-2 text-xs font-medium text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-50 rounded-lg shadow-sm transition"
             >
               {isSubmitting ? 'Saving...' : 'Save Title'}
             </button>

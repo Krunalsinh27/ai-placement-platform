@@ -148,7 +148,7 @@ const PlacementReport = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+            <span className="p-1.5 rounded-lg bg-brand-50 text-brand-600">
               <FileSpreadsheet className="w-5 h-5" />
             </span>
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -196,7 +196,7 @@ const PlacementReport = () => {
       <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5 text-slate-600 text-sm font-medium mr-2">
-            <Filter className="w-4 h-4 text-indigo-600" />
+            <Filter className="w-4 h-4 text-brand-600" />
             <span>Filters:</span>
           </div>
 
@@ -209,7 +209,7 @@ const PlacementReport = () => {
               id="report-batch-year"
               value={batchYear}
               onChange={(e) => setBatchYear(e.target.value)}
-              className="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               {BATCH_YEAR_OPTIONS.map((y) => (
                 <option key={y} value={y}>
@@ -228,7 +228,7 @@ const PlacementReport = () => {
               id="report-department"
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
-              className="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               {DEPARTMENT_OPTIONS.map((d) => (
                 <option key={d} value={d}>
@@ -243,7 +243,7 @@ const PlacementReport = () => {
         {(department !== 'ALL' || batchYear !== 'ALL') && (
           <button
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Filters</span>
@@ -254,7 +254,7 @@ const PlacementReport = () => {
       {/* Loading & Error States */}
       {loading && (
         <div className="flex flex-col items-center justify-center p-16 bg-white rounded-2xl border border-slate-100 shadow-sm">
-          <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mb-3" />
+          <Loader2 className="w-8 h-8 text-brand-600 animate-spin mb-3" />
           <p className="text-sm font-semibold text-slate-700">Generating placement report...</p>
           <p className="text-xs text-slate-400 mt-1">Aggregating records and running pipeline metrics</p>
         </div>
@@ -320,7 +320,7 @@ const PlacementReport = () => {
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Registered
                 </span>
-                <FileCheck2 className="w-4 h-4 text-indigo-500" />
+                <FileCheck2 className="w-4 h-4 text-brand-500" />
               </div>
               <p className="text-2xl font-bold text-slate-900">{summary.registeredForPlacement ?? 0}</p>
               <p className="text-[11px] text-slate-400 mt-0.5">Active drive applicants</p>
@@ -373,9 +373,9 @@ const PlacementReport = () => {
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Average Package
                 </span>
-                <TrendingUp className="w-4 h-4 text-indigo-500" />
+                <TrendingUp className="w-4 h-4 text-brand-500" />
               </div>
-              <p className="text-2xl font-bold text-indigo-600">
+              <p className="text-2xl font-bold text-brand-600">
                 {summary.averagePackage ? `${summary.averagePackage} LPA` : '—'}
               </p>
               <p className="text-[11px] text-slate-400 mt-0.5">Accepted compensation</p>
@@ -458,7 +458,7 @@ const PlacementReport = () => {
                           fontSize: '12px',
                         }}
                       />
-                      <Bar dataKey="placementPercentage" fill="#4f46e5" radius={[6, 6, 0, 0]} name="Placement %" />
+                      <Bar dataKey="placementPercentage" fill="#167e7b" radius={[6, 6, 0, 0]} name="Placement %" />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
@@ -505,7 +505,7 @@ const PlacementReport = () => {
                         type="monotone"
                         dataKey="offers"
                         name="Offers Issued"
-                        stroke="#6366f1"
+                        stroke="#1f9b94"
                         strokeWidth={2.5}
                         dot={{ r: 4 }}
                       />
@@ -559,7 +559,7 @@ const PlacementReport = () => {
                           fontSize: '12px',
                         }}
                       />
-                      <Bar dataKey="count" fill="#8b5cf6" radius={[6, 6, 0, 0]} name="Placed Students" />
+                      <Bar dataKey="count" fill="#3fb8ae" radius={[6, 6, 0, 0]} name="Placed Students" />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
@@ -734,7 +734,7 @@ const PlacementReport = () => {
                     driveWise.map((d, idx) => (
                       <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-slate-800 flex items-center gap-2">
-                          <Briefcase className="w-4 h-4 text-indigo-500 shrink-0" />
+                          <Briefcase className="w-4 h-4 text-brand-500 shrink-0" />
                           <span>{d.driveTitle}</span>
                         </td>
                         <td className="py-3.5 px-4 text-slate-600 font-medium">{d.company}</td>
