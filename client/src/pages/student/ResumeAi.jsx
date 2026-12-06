@@ -546,7 +546,7 @@ Requirements:
   return (
     <div className="space-y-6">
       {/* 1. Header Strip */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           {/* Left: Title & File details */}
           <div className="space-y-1.5">
@@ -699,7 +699,7 @@ Requirements:
       </div>
 
       {/* 2. Full Resume Analyzer & ATS Readiness Workspace */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 lg:p-6 shadow-xs space-y-5">
+      <div className="bg-white rounded-xl border border-slate-200/80 p-5 lg:p-6 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center shrink-0">
@@ -872,7 +872,7 @@ Requirements:
             {/* Top Row: Score Ring + Breakdown Bars */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
               {/* Score Ring (4 cols) */}
-              <div className="md:col-span-4 flex flex-col items-center justify-center p-5 bg-slate-50/80 rounded-2xl border border-slate-200/80 text-center">
+              <div className="md:col-span-4 flex flex-col items-center justify-center p-5 bg-slate-50/80 rounded-xl border border-slate-200/80 text-center">
                 <div className="relative w-28 h-28 flex items-center justify-center">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                     <circle
@@ -942,7 +942,7 @@ Requirements:
               </div>
 
               {/* 7-Part Breakdown Bars (8 cols) */}
-              <div className="md:col-span-8 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
+              <div className="md:col-span-8 bg-white p-5 rounded-xl border border-slate-200/80 shadow-2xs space-y-3">
                 <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider pb-1 border-b border-slate-100">
                   ATS Score Breakdown (Deterministic • 100 pts)
                 </h3>
@@ -1094,7 +1094,7 @@ Requirements:
             </div>
 
             {/* Matched vs Missing Skills */}
-            <div className="bg-slate-50/70 rounded-2xl border border-slate-200/80 p-4 space-y-3">
+            <div className="bg-slate-50/70 rounded-xl border border-slate-200/80 p-4 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                 <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -1356,7 +1356,7 @@ Requirements:
         {/* ========================================================= */}
         <div className="lg:col-span-7 space-y-6">
           {/* Card: Categorized Skills */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 leading-tight">
@@ -1512,7 +1512,7 @@ Requirements:
             </h2>
 
             {/* Professional Summary */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-2">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-2">
               <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <FileText className="w-3.5 h-3.5" />
                 <span>Professional Summary</span>
@@ -1527,7 +1527,7 @@ Requirements:
             </div>
 
             {/* Education */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <GraduationCap className="w-4 h-4" />
                 <span>Education</span>
@@ -1549,7 +1549,7 @@ Requirements:
             </div>
 
             {/* Work Experience */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <Briefcase className="w-3.5 h-3.5" />
                 <span>Experience</span>
@@ -1584,7 +1584,7 @@ Requirements:
             </div>
 
             {/* Projects */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <Layers className="w-3.5 h-3.5" />
                 <span>Projects</span>
@@ -1624,7 +1624,7 @@ Requirements:
             </div>
 
             {/* Certifications */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-3">
               <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <Award className="w-3.5 h-3.5" />
                 <span>Certifications</span>
@@ -1654,7 +1654,7 @@ Requirements:
         {/* ========================================================= */}
         <div className="lg:col-span-5 space-y-6">
           {/* Card: Your match with open drives */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 leading-tight">
@@ -1781,7 +1781,7 @@ Requirements:
           </div>
 
           {/* Card: Skills to Learn Next */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
                 <TrendingUp className="w-4 h-4" />
@@ -1828,7 +1828,7 @@ Requirements:
           </div>
 
           {/* Card: Privacy & Data Safeguards */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3.5">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-3.5">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-4 h-4" />
@@ -1881,7 +1881,7 @@ Requirements:
       {/* Confirmation Modal for Delete */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150 space-y-4">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150 space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5" />

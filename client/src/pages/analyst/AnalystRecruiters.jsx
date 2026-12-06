@@ -100,7 +100,7 @@ const AnalystRecruiters = () => {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -166,7 +166,7 @@ const AnalystRecruiters = () => {
 
       {/* Bar Chart Visualization */}
       {filteredRecruiters.length > 0 && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <h3 className="text-sm font-bold text-slate-900 mb-1">Hiring Volume by Recruiter</h3>
           <p className="text-xs text-slate-500 mb-4">Total accepted offers across colleges</p>
           <div className="h-64">
@@ -198,7 +198,7 @@ const AnalystRecruiters = () => {
       )}
 
       {/* Recruiters Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>

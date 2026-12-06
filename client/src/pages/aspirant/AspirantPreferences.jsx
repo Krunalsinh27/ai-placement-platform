@@ -107,7 +107,7 @@ const AspirantPreferences = () => {
 
   if (loading) {
     return (
-      <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
+      <div className="bg-white p-12 rounded-xl border border-slate-200 text-center text-slate-400">
         <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
         <p className="text-xs font-semibold">Loading preferences...</p>
       </div>
@@ -126,7 +126,7 @@ const AspirantPreferences = () => {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl border border-slate-200/80 shadow-xs space-y-6">
         {/* Account Snapshot */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
           <div>

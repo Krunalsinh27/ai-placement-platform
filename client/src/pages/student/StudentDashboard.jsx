@@ -204,7 +204,7 @@ const StudentDashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Welcome back, {user?.name || 'Student'}! 👋
+            Welcome back, {user?.name || 'Student'}!
           </h1>
           <p className="text-sm text-slate-500">
             {student?.branch} • Batch {student?.batchYear} • CGPA: {student?.cgpa}
@@ -225,11 +225,11 @@ const StudentDashboard = () => {
           {activeOffers.map((offer) => (
             <div
               key={offer._id}
-              className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 p-6 text-white shadow-xl shadow-orange-500/20 border border-amber-400"
+              className="relative overflow-hidden rounded-xl bg-amber-500 p-6 text-white shadow-sm border border-amber-400"
             >
               <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl border border-white/30 shrink-0">
+                  <div className="p-3 bg-white/20 backdrop-blur-md rounded-xl border border-white/30 shrink-0">
                     <Sparkles className="w-8 h-8 text-amber-100" />
                   </div>
                   <div className="space-y-1">
@@ -281,10 +281,10 @@ const StudentDashboard = () => {
 
       {/* Placement Status Banner */}
       {isPlaced ? (
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 p-6 text-white shadow-lg shadow-emerald-900/10">
+        <div className="relative overflow-hidden rounded-xl bg-emerald-600 p-6 text-white shadow-sm">
           <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 shrink-0">
+              <div className="p-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shrink-0">
                 <Award className="w-8 h-8 text-amber-300" />
               </div>
               <div>
@@ -311,7 +311,7 @@ const StudentDashboard = () => {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-gradient-to-r from-brand-900 via-slate-900 to-brand-900 p-6 text-white shadow-md">
+        <div className="rounded-xl bg-brand-900 p-6 text-white shadow-md">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-300 border border-brand-500/30">
@@ -334,7 +334,7 @@ const StudentDashboard = () => {
 
       {/* UPCOMING ONLINE TESTS */}
       {myTests.length > 0 && (
-        <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-brand-100 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
@@ -371,7 +371,7 @@ const StudentDashboard = () => {
               return (
                 <div
                   key={test.roundId}
-                  className="rounded-2xl border border-slate-200/80 p-4 bg-slate-50/50 hover:bg-slate-50 transition-colors space-y-3"
+                  className="rounded-xl border border-slate-200/80 p-4 bg-slate-50/50 hover:bg-slate-50 transition-colors space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-0.5">
@@ -472,7 +472,7 @@ const StudentDashboard = () => {
 
       {/* UPCOMING INTERVIEW SLOTS (Task 29B) */}
       {interviewSlots.length > 0 && (
-        <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-3">
+        <div className="bg-white rounded-xl border border-brand-100 p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
@@ -507,9 +507,9 @@ const StudentDashboard = () => {
               return (
                 <div
                   key={slot._id}
-                  className={`p-4 rounded-2xl border transition-all space-y-3 ${
+                  className={`p-4 rounded-xl border transition-all space-y-3 ${
                     isSlotInProgress
-                      ? 'border-brand-400 bg-gradient-to-br from-brand-50/50 to-white shadow-md shadow-brand-500/10'
+                      ? 'border-brand-400 bg-brand-50/50 shadow-sm'
                       : 'border-slate-200/80 bg-white hover:border-brand-200'
                   }`}
                 >
@@ -606,7 +606,7 @@ const StudentDashboard = () => {
         if (validUpcomingRounds.length === 0) return null;
 
         return (
-          <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-3">
+          <div className="bg-white rounded-xl border border-brand-100 p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
@@ -640,7 +640,7 @@ const StudentDashboard = () => {
                 return (
                   <div
                     key={idx}
-                    className="p-4 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 space-y-2.5 hover:border-brand-300 transition-all"
+                    className="p-4 rounded-xl border border-slate-200/80 bg-white space-y-2.5 hover:border-brand-300 transition-all"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -708,7 +708,7 @@ const StudentDashboard = () => {
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Applied */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <FileCheck2 className="w-6 h-6" />
           </div>
@@ -721,7 +721,7 @@ const StudentDashboard = () => {
         </div>
 
         {/* Shortlisted / Interview */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
             <Clock className="w-6 h-6" />
           </div>
@@ -734,7 +734,7 @@ const StudentDashboard = () => {
         </div>
 
         {/* Selected */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-6 h-6" />
           </div>
@@ -747,7 +747,7 @@ const StudentDashboard = () => {
         </div>
 
         {/* Rejected */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
             <XCircle className="w-6 h-6" />
           </div>
@@ -763,7 +763,7 @@ const StudentDashboard = () => {
       {/* Grid: Recent Applications & Eligible Drives Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Applications Preview */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
             <h3 className="font-bold text-slate-900 text-sm">Recent Applications</h3>
             <Link
@@ -818,7 +818,7 @@ const StudentDashboard = () => {
         </div>
 
         {/* Recommended Eligible Drives Preview */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
             <h3 className="font-bold text-slate-900 text-sm">Open Eligible Drives</h3>
             <Link

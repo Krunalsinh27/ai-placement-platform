@@ -117,12 +117,12 @@ const AspirantShortlist = () => {
       </div>
 
       {loading ? (
-        <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
+        <div className="bg-white p-12 rounded-xl border border-slate-200 text-center text-slate-400">
           <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
           <p className="text-xs font-semibold">Loading shortlisted institutions...</p>
         </div>
       ) : colleges.length === 0 ? (
-        <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center space-y-3">
+        <div className="bg-white p-12 rounded-xl border border-slate-200 text-center space-y-3">
           <BookmarkCheck className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-800">Your shortlist is currently empty</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
@@ -153,7 +153,7 @@ const AspirantShortlist = () => {
               return (
                 <div
                   key={c._id}
-                  className={`bg-white rounded-2xl border transition-all flex flex-col justify-between overflow-hidden ${
+                  className={`bg-white rounded-xl border transition-all flex flex-col justify-between overflow-hidden ${
                     isSelected
                       ? 'border-brand-500 ring-2 ring-brand-500/20 shadow-sm'
                       : 'border-slate-200/80 shadow-xs'

@@ -100,7 +100,7 @@ const RankedApplicantsView = ({ driveId, driveRole = 'Drive' }) => {
   return (
     <div className="space-y-4">
       {/* Disclaimer Banner */}
-      <div className="p-3.5 bg-gradient-to-r from-brand-50 to-brand-50 border border-brand-100/80 rounded-2xl flex items-center justify-between gap-3 text-xs shadow-xs">
+      <div className="p-3.5 bg-brand-50 border border-brand-100/80 rounded-xl flex items-center justify-between gap-3 text-xs shadow-xs">
         <div className="flex items-center gap-2.5 text-brand-900 font-medium">
           <Sparkles className="w-4 h-4 text-brand-600 shrink-0" />
           <span>
@@ -119,7 +119,7 @@ const RankedApplicantsView = ({ driveId, driveRole = 'Drive' }) => {
       </div>
 
       {rateLimited && (
-        <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-center gap-3 text-xs text-amber-800">
+        <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3 text-xs text-amber-800">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
           <span>
             Daily AI request limit reached. AI features have safely fallen back to deterministic rule-based analysis.
@@ -128,23 +128,23 @@ const RankedApplicantsView = ({ driveId, driveRole = 'Drive' }) => {
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-center gap-3 text-xs text-rose-800">
+        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-3 text-xs text-rose-800">
           <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {loading ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center">
           <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
           <p className="text-xs text-slate-500 font-medium">Computing deterministic candidate match scores...</p>
         </div>
       ) : applicants.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-xs">
+        <div className="bg-white rounded-xl border border-slate-200 p-10 text-center text-slate-500 text-xs">
           No applicants found for this drive yet.
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -371,7 +371,7 @@ const RankedApplicantsView = ({ driveId, driveRole = 'Drive' }) => {
       {/* Explanation Modal */}
       {explanationModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2 text-brand-700 font-bold text-sm">
                 <Sparkles className="w-4 h-4 text-brand-600" />

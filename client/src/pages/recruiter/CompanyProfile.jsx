@@ -121,7 +121,7 @@ const CompanyProfile = () => {
     return (
       <div className="space-y-6">
         <div className="h-8 w-48 bg-slate-200 rounded-lg animate-pulse" />
-        <div className="h-96 bg-slate-200 rounded-2xl animate-pulse" />
+        <div className="h-96 bg-slate-200 rounded-xl animate-pulse" />
       </div>
     );
   }
@@ -141,7 +141,7 @@ const CompanyProfile = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Edit Form */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-xs p-6">
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Section 1: General Info */}
             <h2 className="text-xs font-bold text-sky-700 uppercase tracking-wider border-b border-slate-100 pb-2">
@@ -164,7 +164,7 @@ const CompanyProfile = () => {
                     onChange={handleChange}
                     required
                     placeholder="e.g. Google India Private Limited"
-                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -180,7 +180,7 @@ const CompanyProfile = () => {
                   onChange={handleChange}
                   required
                   placeholder="e.g. Technology, Cloud & AI"
-                  className="block w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                  className="block w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
@@ -198,7 +198,7 @@ const CompanyProfile = () => {
                     value={formData.website}
                     onChange={handleChange}
                     placeholder="https://company.com"
-                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -217,7 +217,7 @@ const CompanyProfile = () => {
                     value={formData.logoUrl}
                     onChange={handleChange}
                     placeholder="https://company.com/logo.png"
-                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ const CompanyProfile = () => {
                 value={formData.description}
                 onChange={handleChange}
                 placeholder="Introduce your organization's mission, work culture, engineering challenges, and graduate career tracks..."
-                className="block w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="block w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -257,7 +257,7 @@ const CompanyProfile = () => {
                     value={formData.hrContact.name}
                     onChange={handleChange}
                     placeholder="e.g. Sarah Connor"
-                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -276,7 +276,7 @@ const CompanyProfile = () => {
                     value={formData.hrContact.email}
                     onChange={handleChange}
                     placeholder="talent@company.com"
-                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -295,7 +295,7 @@ const CompanyProfile = () => {
                     value={formData.hrContact.phone}
                     onChange={handleChange}
                     placeholder="+1-555-0199"
-                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="block w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ const CompanyProfile = () => {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl shadow-md text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 transition-all disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl shadow-md text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all disabled:opacity-60 cursor-pointer"
               >
                 {isSaving ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -327,7 +327,7 @@ const CompanyProfile = () => {
             <span>Student Portal Card Preview</span>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 space-y-4">
+          <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 {formData.logoUrl ? (
@@ -340,7 +340,7 @@ const CompanyProfile = () => {
                     }}
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-500 to-brand-600 flex items-center justify-center text-white font-bold shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold shrink-0">
                     <Building2 className="w-6 h-6" />
                   </div>
                 )}
@@ -384,7 +384,7 @@ const CompanyProfile = () => {
             </div>
           </div>
 
-          <div className="p-4 bg-sky-50 rounded-2xl border border-sky-100 text-xs text-sky-800 space-y-1">
+          <div className="p-4 bg-sky-50 rounded-xl border border-sky-100 text-xs text-sky-800 space-y-1">
             <span className="font-bold block">Corporate Verification Notice</span>
             <p className="text-[11px] leading-relaxed text-sky-700">
               Your company profile is active and verified by default. In upcoming updates, Superadmin

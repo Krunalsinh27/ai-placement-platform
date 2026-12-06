@@ -370,7 +370,7 @@ const MockInterview = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-16">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 rounded-2xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden border border-brand-900/40">
+      <div className="bg-brand-900 rounded-xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden border border-brand-900/40">
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-medium border border-brand-500/30">
@@ -451,7 +451,7 @@ const MockInterview = () => {
           {/* STAGE 1: SETUP FORM                                               */}
           {/* ================================================================= */}
           {stage === 'setup' && (
-            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-8">
+            <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-8">
               <div className="space-y-1">
                 <h2 className="text-lg font-bold text-slate-900">Configure Your Mock Interview</h2>
                 <p className="text-xs text-slate-500">
@@ -581,7 +581,7 @@ const MockInterview = () => {
                 <button
                   onClick={handleStartInterview}
                   disabled={isStarting || quota.remaining <= 0}
-                  className="w-full sm:w-auto px-8 py-3 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white font-semibold rounded-xl transition-all shadow-md shadow-brand-600/30 flex items-center justify-center gap-2 text-sm"
+                  className="w-full sm:w-auto px-8 py-3 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white font-semibold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 text-sm"
                 >
                   {isStarting ? (
                     <>
@@ -639,7 +639,7 @@ const MockInterview = () => {
               </div>
 
               {/* Question Card */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-4">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200">
                     {currentSession.questions[currentQuestionIdx]?.category || 'Technical'}
@@ -666,7 +666,7 @@ const MockInterview = () => {
               </div>
 
               {/* Answer Box */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-4">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                     <span>Your Response</span>
@@ -740,7 +740,7 @@ const MockInterview = () => {
           {stage === 'feedback' && latestEvaluation && (
             <div className="space-y-6">
               {/* Question Recap */}
-              <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 space-y-2">
+              <div className="bg-slate-900 text-white rounded-xl p-6 shadow-md border border-slate-800 space-y-2">
                 <div className="text-xs font-semibold text-brand-400 uppercase tracking-wider">
                   Evaluated Question {currentQuestionIdx + 1}
                 </div>
@@ -785,7 +785,7 @@ const MockInterview = () => {
 
               {/* STAR Framework Evaluation (if applicable) */}
               {latestEvaluation.starEvaluation && (
-                <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
                   <div className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-2">
                     <Target className="w-4 h-4 text-brand-600" />
                     <span>STAR Methodology Alignment</span>
@@ -824,7 +824,7 @@ const MockInterview = () => {
               )}
 
               {/* Assessor Feedback */}
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-2">
+              <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-2">
                 <div className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500" />
                   <span>Assessor Critique & Observations</span>
@@ -835,7 +835,7 @@ const MockInterview = () => {
               </div>
 
               {/* Collapsible Ideal Sample Answer */}
-              <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
                 <button
                   type="button"
                   onClick={() => setShowSampleAnswer(!showSampleAnswer)}
@@ -865,7 +865,7 @@ const MockInterview = () => {
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button
                   onClick={handleNextQuestion}
-                  className="px-8 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-brand-600/30 flex items-center gap-2 text-sm"
+                  className="px-8 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition-all shadow-sm flex items-center gap-2 text-sm"
                 >
                   <span>
                     {currentQuestionIdx + 1 < currentSession.questions.length
@@ -884,7 +884,7 @@ const MockInterview = () => {
           {stage === 'report' && currentSession && (
             <div className="space-y-8">
               {/* Report Header Card */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
                   <div className="space-y-1">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
@@ -899,7 +899,7 @@ const MockInterview = () => {
                     </p>
                   </div>
 
-                  <div className="bg-brand-50/80 border border-brand-100 rounded-2xl px-6 py-4 text-center">
+                  <div className="bg-brand-50/80 border border-brand-100 rounded-xl px-6 py-4 text-center">
                     <div className="text-xs font-semibold text-brand-700 uppercase tracking-wider">
                       Overall Score
                     </div>
@@ -987,7 +987,7 @@ const MockInterview = () => {
               {/* Personalized 7-Day Improvement Plan */}
               {Array.isArray(currentSession.feedback?.improvementPlan) &&
                 currentSession.feedback.improvementPlan.length > 0 && (
-                  <div className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                  <div className="bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
                     <div className="space-y-1">
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold">
                         <Calendar className="w-3.5 h-3.5 text-brand-600" />
@@ -1025,7 +1025,7 @@ const MockInterview = () => {
                       );
                       if (!activeDayObj) return null;
                       return (
-                        <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 space-y-4">
+                        <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-6 space-y-4">
                           <div>
                             <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">
                               Day {activeDayObj.day} Focus
@@ -1063,7 +1063,7 @@ const MockInterview = () => {
                 )}
 
               {/* Complete Interview Transcript Review */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-4">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-4">
                 <div className="space-y-1">
                   <h3 className="text-base font-bold text-slate-900">Full Session Transcript Review</h3>
                   <p className="text-xs text-slate-500">
@@ -1163,7 +1163,7 @@ const MockInterview = () => {
       {/* TAB 2: PAST SESSIONS & REPORT HISTORY                                */}
       {/* --------------------------------------------------------------------- */}
       {activeTab === 'history' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-6">
+        <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm p-6 md:p-8 space-y-6">
           <div className="space-y-1">
             <h2 className="text-lg font-bold text-slate-900">Your Mock Interview History</h2>
             <p className="text-xs text-slate-500">
@@ -1177,7 +1177,7 @@ const MockInterview = () => {
               <p className="text-xs">Loading past interview records...</p>
             </div>
           ) : historySessions.length === 0 ? (
-            <div className="py-16 text-center text-slate-400 space-y-3 border-2 border-dashed border-slate-200 rounded-2xl">
+            <div className="py-16 text-center text-slate-400 space-y-3 border-2 border-dashed border-slate-200 rounded-xl">
               <Bot className="w-10 h-10 mx-auto text-slate-300" />
               <div className="text-sm font-semibold text-slate-700">No mock interview sessions recorded yet</div>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">

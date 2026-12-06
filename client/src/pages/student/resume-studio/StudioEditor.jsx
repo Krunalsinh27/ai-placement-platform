@@ -375,7 +375,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
 
   if (isDeleted) {
     return (
-      <div className="rounded-2xl bg-rose-50 border border-rose-200 p-8 text-center max-w-lg mx-auto my-12" data-testid="editor-deleted-state">
+      <div className="rounded-xl bg-rose-50 border border-rose-200 p-8 text-center max-w-lg mx-auto my-12" data-testid="editor-deleted-state">
         <Trash2 className="w-10 h-10 text-rose-600 mx-auto mb-3" />
         <h3 className="text-base font-bold text-rose-900 mb-1">This Resume is in Trash</h3>
         <p className="text-xs text-rose-700 mb-6">
@@ -404,7 +404,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
 
   if (isArchived) {
     return (
-      <div className="rounded-2xl bg-amber-50 border border-amber-200 p-8 text-center max-w-lg mx-auto my-12" data-testid="editor-archived-state">
+      <div className="rounded-xl bg-amber-50 border border-amber-200 p-8 text-center max-w-lg mx-auto my-12" data-testid="editor-archived-state">
         <Archive className="w-10 h-10 text-amber-600 mx-auto mb-3" />
         <h3 className="text-base font-bold text-amber-900 mb-1">This Resume is Archived</h3>
         <p className="text-xs text-amber-700 mb-6">
@@ -458,7 +458,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
     }
 
     return (
-      <div className="rounded-2xl bg-rose-50 border border-rose-200 p-8 text-center max-w-lg mx-auto my-12" data-testid="editor-error">
+      <div className="rounded-xl bg-rose-50 border border-rose-200 p-8 text-center max-w-lg mx-auto my-12" data-testid="editor-error">
         <AlertCircle className="w-10 h-10 text-rose-600 mx-auto mb-3" />
         <h3 className="text-base font-bold text-rose-900 mb-1">Unable to Open Resume</h3>
         {errorTitle !== 'Unable to Open Resume' && (
@@ -493,7 +493,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
       {/* =================================================================== */}
       {/* TOP STICKY TOOLBAR                                                 */}
       {/* =================================================================== */}
-      <div className="sticky top-16 z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="sticky top-16 z-20 bg-white/95 backdrop-blur-md rounded-xl border border-slate-200/90 px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
         {/* Left: Back + Title */}
         <div className="flex items-center gap-3 min-w-0">
           <button
@@ -643,7 +643,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
         <div className="lg:col-span-5 space-y-4">
           {/* TPO Feedback Alert Banner */}
           {reviews.length > 0 && reviews[0]?.status === 'needs_revision' && (
-            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl flex items-start justify-between gap-3 text-xs shadow-2xs">
+            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-start justify-between gap-3 text-xs shadow-2xs">
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                 <div>
@@ -689,7 +689,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
       {/* TPO Feedback Slide-Over / Modal */}
       {showFeedbackModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+          <div className="bg-white rounded-xl max-w-lg w-full max-h-[85vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-brand-600" />
@@ -712,7 +712,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
                 reviews.map((rev) => (
                   <div
                     key={rev._id}
-                    className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5"
+                    className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900">{rev.tpo?.name || 'TPO Reviewer'}</span>
@@ -756,7 +756,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
 
       {/* Floating AI Generating Indicator */}
       {isSuggesting && (
-        <div className="fixed bottom-6 right-6 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-pulse border border-slate-700">
+        <div className="fixed bottom-6 right-6 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-pulse border border-slate-700">
           <Loader2 className="w-4 h-4 animate-spin text-brand-400" />
           <span>Generating grounded AI suggestion...</span>
         </div>
@@ -765,7 +765,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
       {/* Side-by-Side Suggestion Modal */}
       {activeSuggestion && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
             {/* Header */}
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">

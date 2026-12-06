@@ -33,8 +33,8 @@ class ErrorBoundary extends React.Component {
 
       return (
         <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center mx-auto shadow-xs">
+          <div className="max-w-md w-full bg-white rounded-xl shadow-xl border border-slate-200/80 p-6 sm:p-8 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="w-14 h-14 rounded-xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center mx-auto shadow-xs">
               <AlertTriangle className="w-7 h-7" />
             </div>
 
@@ -46,7 +46,7 @@ class ErrorBoundary extends React.Component {
             </div>
 
             {errorMessage && (
-              <div className="p-3.5 bg-rose-50/70 border border-rose-200/80 rounded-2xl text-left max-h-40 overflow-y-auto">
+              <div className="p-3.5 bg-rose-50/70 border border-rose-200/80 rounded-xl text-left max-h-40 overflow-y-auto">
                 <p className="text-[11px] font-mono text-rose-800 break-words leading-relaxed font-semibold">
                   {errorMessage}
                 </p>

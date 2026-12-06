@@ -217,7 +217,7 @@ const AspirantCompare = () => {
       </div>
 
       {/* Selector & Saved Comparisons bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex-1 max-w-md">
             <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -308,7 +308,7 @@ const AspirantCompare = () => {
 
       {/* Comparison Grid */}
       {selectedIds.length === 0 ? (
-        <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
+        <div className="bg-white p-12 rounded-xl border border-slate-200 text-center text-slate-400">
           <GitCompare className="w-8 h-8 mx-auto mb-2 text-slate-300" />
           <p className="text-sm font-semibold">Select colleges to view comparison</p>
           <p className="text-xs">Choose up to 3 institutions from the selector above</p>
@@ -326,7 +326,7 @@ const AspirantCompare = () => {
           {comparison.map((c) => (
             <div
               key={c._id}
-              className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4"
+              className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4"
             >
               <div className="flex items-start justify-between pb-3 border-b border-slate-100">
                 <div className="min-w-0">
@@ -449,7 +449,7 @@ const AspirantCompare = () => {
 
       {/* Benchmark Chart */}
       {comparison.length > 0 && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <h3 className="text-sm font-bold text-slate-900 mb-1">
             Comparative Benchmark Visualization
           </h3>
@@ -492,7 +492,7 @@ const AspirantCompare = () => {
       {/* Save Comparison Modal */}
       {saveModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-900">Save This Comparison</h3>
               <button

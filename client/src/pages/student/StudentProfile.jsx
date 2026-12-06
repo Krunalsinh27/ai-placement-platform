@@ -176,7 +176,7 @@ const StudentProfile = () => {
         {/* Left Column: Profile Avatar & Resume Card */}
         <div className="space-y-6">
           {/* Student Overview Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs text-center">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-xs text-center">
             <div className="w-20 h-20 rounded-full bg-brand-100 text-brand-700 font-extrabold text-2xl flex items-center justify-center mx-auto shadow-inner">
               {user?.name?.charAt(0).toUpperCase() || 'S'}
             </div>
@@ -189,7 +189,7 @@ const StudentProfile = () => {
           </div>
 
           {/* Resume Upload & Download Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-xs space-y-4">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
               <FileText className="w-4 h-4 text-brand-600" />
               <span>Placement Resume</span>
@@ -264,7 +264,7 @@ const StudentProfile = () => {
           </div>
 
           {/* Resume AI Link Card */}
-          <div className="bg-gradient-to-br from-brand-50/70 via-white to-brand-50/40 rounded-2xl border border-brand-100 p-5 shadow-xs space-y-3">
+          <div className="bg-brand-50/70 rounded-xl border border-brand-100 p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-xs shrink-0">
                 <Sparkles className="w-4 h-4" />
@@ -295,7 +295,7 @@ const StudentProfile = () => {
 
         {/* Right Column: Editable Profile Details */}
         <div className="md:col-span-2">
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
+          <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-xs">
             <form onSubmit={handleProfileSubmit} className="space-y-4">
               <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
                 Academic & Contact Information
@@ -456,7 +456,7 @@ const StudentProfile = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-md shadow-brand-600/20 disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-sm disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

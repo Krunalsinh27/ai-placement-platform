@@ -158,7 +158,7 @@ const PublicCollegeDetail = () => {
       </header>
 
       {/* College Profile Banner */}
-      <section className="bg-gradient-to-b from-brand-900 via-slate-900 to-slate-950 text-white py-12 px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-900 text-white py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-semibold font-mono">
@@ -228,7 +228,7 @@ const PublicCollegeDetail = () => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
         {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-500">Total Enrolled Cohort</p>
               <h3 className="text-2xl font-bold text-slate-900 mt-1">
@@ -240,7 +240,7 @@ const PublicCollegeDetail = () => {
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-500">Placed Students (Unique)</p>
               <h3 className="text-2xl font-bold text-emerald-600 mt-1">
@@ -252,7 +252,7 @@ const PublicCollegeDetail = () => {
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-500">Placement Rate</p>
               <h3 className="text-2xl font-bold text-slate-900 mt-1">
@@ -264,7 +264,7 @@ const PublicCollegeDetail = () => {
             </div>
           </div>
 
-          <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-500">Average Compensation</p>
               <h3 className="text-xl font-bold text-slate-900 mt-1">
@@ -283,7 +283,7 @@ const PublicCollegeDetail = () => {
         {/* Charts & Distributions */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Branch Breakdown */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+          <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-brand-600" />
               <h2 className="text-sm font-bold text-slate-900">Branch Placement Distribution</h2>
@@ -343,7 +343,7 @@ const PublicCollegeDetail = () => {
           </div>
 
           {/* Year-over-Year Progression */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+          <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-brand-600" />
               <h2 className="text-sm font-bold text-slate-900">Graduating Batch Year Trends</h2>

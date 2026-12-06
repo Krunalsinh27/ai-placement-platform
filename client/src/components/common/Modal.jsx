@@ -32,7 +32,7 @@ const Modal = ({
       {/* Modal Positioning wrapper */}
       <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
         <div
-          className={`relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full ${maxWidth} border border-slate-200/80`}
+          className={`relative transform overflow-hidden rounded-xl bg-white text-left shadow-2xl transition-all sm:my-8 w-full ${maxWidth} border border-slate-200/80`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}

@@ -223,7 +223,7 @@ const TailorModal = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[92vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2.5">
@@ -258,7 +258,7 @@ const TailorModal = ({
         {step === 'configure' && (
           <div className="p-6 space-y-6 overflow-y-auto flex-1">
             {/* Mode Picker Tabs */}
-            <div className="flex items-center gap-2 p-1 bg-slate-100 rounded-2xl w-fit">
+            <div className="flex items-center gap-2 p-1 bg-slate-100 rounded-xl w-fit">
               <button
                 type="button"
                 onClick={() => setTargetMode('drive')}
@@ -297,7 +297,7 @@ const TailorModal = ({
                     Loading available campus drives...
                   </div>
                 ) : drives.length === 0 ? (
-                  <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+                  <div className="p-5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
                     No active drives found. You can switch to "Paste Custom Job Description" above.
                   </div>
                 ) : (
@@ -308,7 +308,7 @@ const TailorModal = ({
                         <div
                           key={d._id}
                           onClick={() => setSelectedDriveId(d._id)}
-                          className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                          className={`p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
                             isSelected
                               ? 'border-brand-600 bg-brand-50/50 shadow-xs'
                               : 'border-slate-200 hover:border-slate-300 bg-white'
@@ -358,13 +358,13 @@ const TailorModal = ({
                   value={customJdText}
                   onChange={(e) => setCustomJdText(e.target.value)}
                   placeholder="Paste the target job description or requirements here... (e.g. roles, responsibilities, required skills, preferred qualifications)"
-                  className="w-full p-3.5 border border-slate-300 rounded-2xl text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  className="w-full p-3.5 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
             )}
 
             {/* Honesty & Anti-Hallucination Guarantees Callout */}
-            <div className="p-4 rounded-2xl bg-brand-50/70 border border-brand-100 text-xs text-brand-900 space-y-1">
+            <div className="p-4 rounded-xl bg-brand-50/70 border border-brand-100 text-xs text-brand-900 space-y-1">
               <div className="font-bold flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-brand-600" />
                 Truthful & Grounded Tailoring Guarantees
@@ -382,7 +382,7 @@ const TailorModal = ({
         {step === 'review' && tailorResult && (
           <div className="flex-1 overflow-hidden flex flex-col">
             {/* Target Role & Match Score Banner */}
-            <div className="px-5 py-3 bg-gradient-to-r from-brand-50 to-brand-50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="px-5 py-3 bg-brand-50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700">
                   Target Posting
@@ -477,7 +477,7 @@ const TailorModal = ({
                       return (
                         <div
                           key={prop.id}
-                          className={`rounded-2xl border p-4 transition ${
+                          className={`rounded-xl border p-4 transition ${
                             isAccepted
                               ? 'border-emerald-300 bg-emerald-50/20 shadow-xs'
                               : 'border-slate-200 bg-slate-50/50 opacity-70'

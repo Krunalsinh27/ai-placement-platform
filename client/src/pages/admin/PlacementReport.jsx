@@ -145,7 +145,7 @@ const PlacementReport = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       {/* Header & Export Actions */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="p-1.5 rounded-lg bg-brand-50 text-brand-600">
@@ -253,7 +253,7 @@ const PlacementReport = () => {
 
       {/* Loading & Error States */}
       {loading && (
-        <div className="flex flex-col items-center justify-center p-16 bg-white rounded-2xl border border-slate-100 shadow-sm">
+        <div className="flex flex-col items-center justify-center p-16 bg-white rounded-xl border border-slate-100 shadow-sm">
           <Loader2 className="w-8 h-8 text-brand-600 animate-spin mb-3" />
           <p className="text-sm font-semibold text-slate-700">Generating placement report...</p>
           <p className="text-xs text-slate-400 mt-1">Aggregating records and running pipeline metrics</p>
@@ -261,7 +261,7 @@ const PlacementReport = () => {
       )}
 
       {!loading && error && (
-        <div className="p-6 bg-rose-50 border border-rose-200 rounded-2xl text-rose-800 flex items-start gap-3">
+        <div className="p-6 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-600" />
           <div>
             <h3 className="text-sm font-bold">Failed to load placement report</h3>
@@ -277,7 +277,7 @@ const PlacementReport = () => {
       )}
 
       {!loading && !error && summary.totalStudents === 0 && (
-        <div className="p-12 text-center bg-white rounded-2xl border border-slate-100 shadow-sm">
+        <div className="p-12 text-center bg-white rounded-xl border border-slate-100 shadow-sm">
           <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <h3 className="text-base font-bold text-slate-800">No Student Records Found</h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
@@ -427,7 +427,7 @@ const PlacementReport = () => {
           {/* Visual Charts Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Chart 1: Department-wise Placement % */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+            <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
@@ -470,7 +470,7 @@ const PlacementReport = () => {
             </div>
 
             {/* Chart 2: Monthly Offer Trend */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+            <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
@@ -528,7 +528,7 @@ const PlacementReport = () => {
             </div>
 
             {/* Chart 3: Package Distribution */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm lg:col-span-2">
+            <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm lg:col-span-2">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
@@ -572,7 +572,7 @@ const PlacementReport = () => {
           </div>
 
           {/* Department-wise Table */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
             <div className="p-5 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-900">Department Performance Roster</h3>
               <p className="text-xs text-slate-500">
@@ -634,7 +634,7 @@ const PlacementReport = () => {
           </div>
 
           {/* Company-wise Table */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
@@ -696,7 +696,7 @@ const PlacementReport = () => {
           </div>
 
           {/* Drive-wise Table */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-slate-900">

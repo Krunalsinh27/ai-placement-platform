@@ -1434,7 +1434,7 @@ const DrivePipeline = () => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-3">
-        <div className="w-10 h-10 border-4 border-sky-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
         <span className="text-sm font-semibold text-slate-500">Loading drive recruitment pipeline...</span>
       </div>
     );
@@ -1442,13 +1442,13 @@ const DrivePipeline = () => {
 
   if (!drive) {
     return (
-      <div className="text-center py-16 bg-white rounded-3xl border border-slate-200">
+      <div className="text-center py-16 bg-white rounded-xl border border-slate-200">
         <AlertTriangle className="w-12 h-12 text-amber-500 mx-auto mb-3" />
         <h2 className="text-lg font-bold text-slate-800">Drive Not Found</h2>
         <p className="text-sm text-slate-500 mt-1 mb-4">The requested campus recruitment drive does not exist.</p>
         <Link
           to="/recruiter/dashboard"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to Dashboard</span>
@@ -1490,7 +1490,7 @@ const DrivePipeline = () => {
   return (
     <div className="space-y-6">
       {/* Top Breadcrumb & Drive Header Banner */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 space-y-5">
+      <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
@@ -1568,19 +1568,19 @@ const DrivePipeline = () => {
 
         {/* Pipeline Key Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100">
-          <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Total Applied</span>
             <span className="text-xl font-black text-slate-900">{driveData.metrics?.totalApplied || 0}</span>
           </div>
-          <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Verified Candidates</span>
             <span className="text-xl font-black text-sky-600">{driveData.metrics?.validApplicants || 0}</span>
           </div>
-          <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Rounds Configured</span>
             <span className="text-xl font-black text-brand-600">{rounds.length}</span>
           </div>
-          <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Offers Extended</span>
             <span className="text-xl font-black text-emerald-600">
               {driveData.metrics?.totalOffers || 0}{' '}
@@ -1594,7 +1594,7 @@ const DrivePipeline = () => {
 
       {/* Warning banner if applications not closed */}
       {!drive.applicationsClosed && (
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="text-xs">
             <span className="font-bold">Applications are still open for this drive.</span> Candidate registrations will close
@@ -1608,7 +1608,7 @@ const DrivePipeline = () => {
       {showAiRanked ? (
         <RankedApplicantsView driveId={id} driveRole={drive?.role} />
       ) : rounds.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
+        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center space-y-3">
           <Layers className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-800">Recruitment Rounds Not Initialized</h3>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -1624,8 +1624,8 @@ const DrivePipeline = () => {
                 <button
                   key={r._id}
                   onClick={() => setActiveTab(idx)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all ${isSelected
-                      ? 'bg-sky-600 text-white shadow-md shadow-sky-600/20'
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${isSelected
+                      ? 'bg-brand-600 text-white shadow-sm'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                     }`}
                 >
@@ -1669,8 +1669,8 @@ const DrivePipeline = () => {
             {/* Final Tab: Offers & Selection */}
             <button
               onClick={() => setActiveTab('offers')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all ${activeTab === 'offers'
-                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${activeTab === 'offers'
+                  ? 'bg-emerald-600 text-white shadow-sm'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                 }`}
             >
@@ -1690,8 +1690,8 @@ const DrivePipeline = () => {
                 setActiveTab('college_analytics');
                 setAnalyticsPage(1);
               }}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all ${activeTab === 'college_analytics'
-                  ? 'bg-brand-600 text-white shadow-md shadow-brand-600/20'
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${activeTab === 'college_analytics'
+                  ? 'bg-brand-600 text-white shadow-sm'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                 }`}
             >
@@ -1713,7 +1713,7 @@ const DrivePipeline = () => {
             <div className="space-y-4">
               {/* PROMINENT MISSING TEST WINDOW WARNING BANNER */}
               {isMissingTestWindow(currentRound) && (
-                <div className="p-4 rounded-3xl bg-amber-50 border border-amber-200/90 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200/90 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
                   <div className="flex items-start gap-3">
                     <div className="p-2 rounded-xl bg-amber-100 text-amber-700 shrink-0 mt-0.5">
                       <AlertTriangle className="w-5 h-5" />
@@ -1760,7 +1760,7 @@ const DrivePipeline = () => {
 
               {/* COMPLETED - RESULTS PENDING BANNER */}
               {isRoundCompleted && !currentRound.resultsPublished && (
-                <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                       <CheckCircle2 className="w-5 h-5" />
@@ -1785,7 +1785,7 @@ const DrivePipeline = () => {
               )}
 
               {/* Round Summary Card & Action Bar */}
-              <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -1949,13 +1949,13 @@ const DrivePipeline = () => {
 
               {/* View Mode Switcher for Interview Rounds */}
               {isInterviewRound && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-xs">
                   <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
                     <button
                       onClick={() => setRoundViewMode('conduct')}
                       className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         roundViewMode === 'conduct'
-                          ? 'bg-sky-600 text-white shadow-xs'
+                          ? 'bg-brand-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -1966,7 +1966,7 @@ const DrivePipeline = () => {
                       onClick={() => setRoundViewMode('roster')}
                       className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         roundViewMode === 'roster'
-                          ? 'bg-sky-600 text-white shadow-xs'
+                          ? 'bg-brand-600 text-white shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -2008,31 +2008,31 @@ const DrivePipeline = () => {
                 <div className="space-y-4">
                   {/* Summary metrics for interview conduct */}
                   <div className="grid grid-cols-2 sm:grid-cols-7 gap-2.5 text-center">
-                    <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">Enrolled</span>
                       <span className="text-lg font-black text-slate-800">{currentRound.participants?.length || 0}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">Panels</span>
                       <span className="text-lg font-black text-brand-600">{panels.length}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">Scheduled Slots</span>
                       <span className="text-lg font-black text-sky-600">{slots.length}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200/70 shadow-xs">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/70 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-amber-700 block">In Progress</span>
                       <span className="text-lg font-black text-amber-800">{slots.filter((s) => s.status === 'in_progress').length}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200/70 shadow-xs">
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200/70 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-emerald-700 block">Completed</span>
                       <span className="text-lg font-black text-emerald-800">{slots.filter((s) => s.status === 'completed').length}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200/70 shadow-xs">
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200/70 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-rose-700 block">No Show</span>
                       <span className="text-lg font-black text-rose-800">{slots.filter((s) => s.status === 'no_show').length}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-purple-50 border border-purple-200/70 shadow-xs">
+                    <div className="p-3 rounded-xl bg-purple-50 border border-purple-200/70 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-purple-700 block">Avg. Score</span>
                       <span className="text-lg font-black text-purple-800">
                         {(() => {
@@ -2047,7 +2047,7 @@ const DrivePipeline = () => {
 
                   {/* Empty State: No Panels Configured */}
                   {panels.length === 0 && (
-                    <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-8 text-center space-y-3">
+                    <div className="bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center space-y-3">
                       <Users className="w-10 h-10 text-slate-300 mx-auto" />
                       <h3 className="text-sm font-bold text-slate-800">No Interview Panels Configured</h3>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -2055,7 +2055,7 @@ const DrivePipeline = () => {
                       </p>
                       <button
                         onClick={handleOpenCreatePanel}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Create First Panel</span>
@@ -2065,7 +2065,7 @@ const DrivePipeline = () => {
 
                   {/* Empty State: Panels exist but slots not yet auto-scheduled */}
                   {panels.length > 0 && slots.length === 0 && (
-                    <div className="bg-sky-50 rounded-3xl border border-sky-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="bg-sky-50 rounded-xl border border-sky-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <Sparkles className="w-4 h-4 text-sky-600" />
@@ -2086,7 +2086,7 @@ const DrivePipeline = () => {
                           });
                           setAutoScheduleModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-md shadow-sky-600/20 shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shrink-0 cursor-pointer"
                       >
                         <Clock className="w-4 h-4" />
                         <span>Auto-Schedule Slots Now</span>
@@ -2096,10 +2096,10 @@ const DrivePipeline = () => {
 
                   {/* ACTIVE VIDEO / INTERVIEW MEETING ROOM SPOTLIGHT */}
                   {activeVideoSlot && !['completed', 'no_show', 'cancelled'].includes(activeVideoSlot.status) && (
-                    <div className="bg-slate-900 text-white rounded-3xl p-5 border border-slate-800 shadow-xl space-y-4">
+                    <div className="bg-slate-900 text-white rounded-xl p-5 border border-slate-800 shadow-xl space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-black shrink-0 mt-0.5">
+                          <div className="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-black shrink-0 mt-0.5">
                             <Video className="w-5 h-5" />
                           </div>
                           <div>
@@ -2136,7 +2136,7 @@ const DrivePipeline = () => {
                                     handleUpdateSlotStatus(activeVideoSlot._id, 'in_progress');
                                   }
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-600 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
                                 <span>Start interview</span>
@@ -2155,7 +2155,7 @@ const DrivePipeline = () => {
                           )}
                           <button
                             onClick={() => handleOpenEvaluation(activeVideoSlot)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow-md shadow-brand-600/30 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
                           >
                             <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
                             <span>{activeVideoSlot.evaluation ? 'Edit Evaluation' : 'Evaluate'}</span>
@@ -2186,7 +2186,7 @@ const DrivePipeline = () => {
 
                       {/* Venue Info or External Meeting Controls (NO IFRAME) */}
                       {currentRound.mode === 'offline' || currentRound.deliveryMode === 'offline_campus' ? (
-                        <div className="p-6 text-center rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+                        <div className="p-6 text-center rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
                           <MapPin className="w-8 h-8 text-sky-400 mx-auto" />
                           <h4 className="font-bold text-sm text-slate-200">In-Person Interview Session</h4>
                           <p className="text-xs text-slate-300 max-w-md mx-auto">
@@ -2207,7 +2207,7 @@ const DrivePipeline = () => {
                           </div>
                         </div>
                       ) : (
-                        <div className="p-6 text-center rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3">
+                        <div className="p-6 text-center rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
                           <Video className="w-8 h-8 text-sky-400 mx-auto mb-1" />
                           <h4 className="font-bold text-sm text-slate-200">Virtual Meeting Room Link</h4>
                           <p className="text-xs font-mono text-slate-400 max-w-md mx-auto truncate">
@@ -2222,7 +2222,7 @@ const DrivePipeline = () => {
                                     handleUpdateSlotStatus(activeVideoSlot._id, 'in_progress');
                                   }
                                 }}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-600 text-white text-xs font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
                                 <span>Start interview (new tab)</span>
@@ -2267,7 +2267,7 @@ const DrivePipeline = () => {
                               onClick={() => setSelectedPanelFilter(p._id)}
                               className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                                 selectedPanelFilter === p._id
-                                  ? 'bg-sky-600 text-white'
+                                  ? 'bg-brand-600 text-white'
                                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                               }`}
                             >
@@ -2282,7 +2282,7 @@ const DrivePipeline = () => {
                         const activePanelObj = panels.find((p) => p._id === selectedPanelFilter);
                         if (!activePanelObj) return null;
                         return (
-                          <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                          <div className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
                                 <h4 className="text-sm font-bold text-slate-900">{activePanelObj.name}</h4>
@@ -2331,7 +2331,7 @@ const DrivePipeline = () => {
                   )}
 
                   {/* Slots Search & Status Filter */}
-                  <div className="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="bg-white rounded-xl border border-slate-200/80 p-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div className="flex items-center gap-2 w-full sm:w-auto">
                       <div className="relative w-full sm:w-64">
                         <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -2340,7 +2340,7 @@ const DrivePipeline = () => {
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder="Search candidate name or roll..."
-                          className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 bg-slate-50"
+                          className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50"
                         />
                       </div>
 
@@ -2373,7 +2373,7 @@ const DrivePipeline = () => {
                   </div>
 
                   {/* Interview Slots Queue Table */}
-                  <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+                  <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
                         <thead className="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200/80 tracking-wider">
@@ -2493,7 +2493,7 @@ const DrivePipeline = () => {
                                                   }
                                                   setActiveVideoSlot(s);
                                                 }}
-                                                className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold cursor-pointer transition-colors shadow-xs inline-flex items-center gap-1"
+                                                className="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-600 text-white text-[11px] font-bold cursor-pointer transition-colors shadow-xs inline-flex items-center gap-1"
                                                 title="Opens meeting link in a new tab and marks slot as in-progress"
                                               >
                                                 <ExternalLink className="w-3 h-3" />
@@ -2557,9 +2557,9 @@ const DrivePipeline = () => {
                 /* BRANCH 1B: PLATFORM APTITUDE TEST MONITOR & RESULTS */
                 <div className="space-y-4">
                   {/* Top Action & Question Bank Banner */}
-                  <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-2xl bg-brand-50 border border-brand-200/60 text-brand-700 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200/60 text-brand-700 flex items-center justify-center shrink-0">
                         <BookOpen className="w-5 h-5" />
                       </div>
                       <div>
@@ -2656,14 +2656,14 @@ const DrivePipeline = () => {
                     const visibleCount = testReadiness?.visibleStudentCount ?? (currentRound.participants?.length || 0);
 
                     return (
-                      <div className={`p-5 rounded-3xl border transition-all ${
+                      <div className={`p-5 rounded-xl border transition-all ${
                         isReady
                           ? 'bg-emerald-50/60 border-emerald-200'
                           : 'bg-amber-50/60 border-amber-200'
                       }`}>
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
                           <div className="flex items-center gap-3">
-                            <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 font-bold shadow-xs ${
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold shadow-xs ${
                               isReady ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'
                             }`}>
                               {isReady ? <CheckCircle2 className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
@@ -2732,7 +2732,7 @@ const DrivePipeline = () => {
                           {checks.map((check) => (
                             <div
                               key={check.key}
-                              className={`p-3 rounded-2xl border text-xs flex items-start gap-2.5 shadow-2xs transition-all ${
+                              className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 shadow-2xs transition-all ${
                                 check.ok
                                   ? 'bg-white/95 border-emerald-200 text-slate-800'
                                   : 'bg-white/95 border-amber-200 text-slate-800'
@@ -2769,36 +2769,36 @@ const DrivePipeline = () => {
 
                   {/* Summary Metric Cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-center">
-                    <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                    <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">Enrolled</span>
                       <span className="text-lg font-black text-slate-800">
                         {testSummary?.totalEnrolled ?? currentRound.participants?.length ?? 0}
                       </span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 shadow-xs">
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-emerald-700 block">Submitted</span>
                       <span className="text-lg font-black">{testSummary?.submittedCount ?? 0}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-800 shadow-xs">
+                    <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-sky-700 block">In Progress</span>
                       <span className="text-lg font-black">{testSummary?.inProgressCount ?? 0}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 shadow-xs">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-amber-700 block">Not Started</span>
                       <span className="text-lg font-black">{testSummary?.notStartedCount ?? 0}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 shadow-xs">
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-rose-700 block">Absent</span>
                       <span className="text-lg font-black">{testSummary?.absentCount ?? 0}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-brand-50 border border-brand-200 text-brand-900 shadow-xs">
+                    <div className="p-3 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-brand-700 block">Average Score</span>
                       <span className="text-lg font-black">{testSummary?.averageScore ?? 0}%</span>
                     </div>
                   </div>
 
                   {/* Test Results Table */}
-                  <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+                  <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
                     <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <Users className="w-4 h-4 text-brand-600" />
@@ -2934,7 +2934,7 @@ const DrivePipeline = () => {
                       key={b._id}
                       onClick={() => setBatchFilter(b._id)}
                       className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${batchFilter === b._id
-                          ? 'bg-sky-600 text-white'
+                          ? 'bg-brand-600 text-white'
                           : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
                         }`}
                     >
@@ -2954,7 +2954,7 @@ const DrivePipeline = () => {
               )}
 
               {/* Filter & Search Bar */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <div className="relative w-full sm:w-64">
                     <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -2963,7 +2963,7 @@ const DrivePipeline = () => {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search candidate or roll no..."
-                      className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 bg-slate-50"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50"
                     />
                   </div>
 
@@ -3018,7 +3018,7 @@ const DrivePipeline = () => {
               </div>
 
               {/* Participants Interactive Table */}
-              <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+              <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200/80 tracking-wider">
@@ -3031,7 +3031,7 @@ const DrivePipeline = () => {
                               selectedIds.length === filteredParticipants.length
                             }
                             onChange={() => toggleSelectAll(filteredParticipants)}
-                            className="rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                            className="rounded border-slate-300 text-sky-600 focus:ring-brand-500"
                           />
                         </th>
                         <th className="py-3 px-4">Candidate</th>
@@ -3068,7 +3068,7 @@ const DrivePipeline = () => {
                                   type="checkbox"
                                   checked={isSelected}
                                   onChange={() => toggleSelectOne(p._id)}
-                                  className="rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                                  className="rounded border-slate-300 text-sky-600 focus:ring-brand-500"
                                 />
                               </td>
 
@@ -3198,7 +3198,7 @@ const DrivePipeline = () => {
                     <button
                       onClick={handleSaveResults}
                       disabled={isSavingResults}
-                      className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm shadow-sky-600/20 transition-all disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shadow-sky-600/20 transition-all disabled:opacity-50"
                     >
                       {isSavingResults ? 'Saving Results...' : 'Save Evaluation Results'}
                     </button>
@@ -3214,7 +3214,7 @@ const DrivePipeline = () => {
           {activeTab === 'offers' && (
             <div className="space-y-6">
               {/* Offers Header Card */}
-              <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs uppercase">
@@ -3238,7 +3238,7 @@ const DrivePipeline = () => {
                     }));
                     setOfferModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition-all self-start sm:self-auto"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-all self-start sm:self-auto"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Extend Bulk Offers</span>
@@ -3246,7 +3246,7 @@ const DrivePipeline = () => {
               </div>
 
               {/* Extended Offers Table */}
-              <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+              <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
                 <div className="p-4 border-b border-slate-100 flex items-center justify-between">
                   <h3 className="font-bold text-slate-900 text-sm">Extended Offers Log</h3>
                   <span className="text-xs text-slate-500">
@@ -3315,7 +3315,7 @@ const DrivePipeline = () => {
           {activeTab === 'college_analytics' && (
             <div className="space-y-6">
               {/* Analytics Header Card */}
-              <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 font-bold text-xs uppercase">
@@ -3346,7 +3346,7 @@ const DrivePipeline = () => {
 
               {/* KPI Summary Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-1">
+                <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-1">
                   <div className="flex items-center justify-between text-slate-400">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Applications</span>
                     <FileText className="w-4 h-4 text-sky-600" />
@@ -3357,7 +3357,7 @@ const DrivePipeline = () => {
                   <p className="text-[11px] text-slate-500">Gross submissions across all campuses</p>
                 </div>
 
-                <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-1">
+                <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-1">
                   <div className="flex items-center justify-between text-slate-400">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Unique Applicants</span>
                     <Users className="w-4 h-4 text-brand-600" />
@@ -3368,7 +3368,7 @@ const DrivePipeline = () => {
                   <p className="text-[11px] text-slate-500">Individual student candidates</p>
                 </div>
 
-                <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-1">
+                <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-1">
                   <div className="flex items-center justify-between text-slate-400">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Campuses</span>
                     <Building2 className="w-4 h-4 text-amber-600" />
@@ -3382,7 +3382,7 @@ const DrivePipeline = () => {
                   <p className="text-[11px] text-slate-500">Active participating vs invited</p>
                 </div>
 
-                <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-1">
+                <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs space-y-1">
                   <div className="flex items-center justify-between text-slate-400">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Selections</span>
                     <Award className="w-4 h-4 text-emerald-600" />
@@ -3396,37 +3396,37 @@ const DrivePipeline = () => {
 
               {/* Status Breakdown Bar */}
               {collegeAnalyticsData?.summary?.statuses && (
-                <div className="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-xs">
+                <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-bold text-slate-700">Funnel Status Distribution</span>
                     <span className="text-[11px] text-slate-400">Across all institutions</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                    <div className="p-2.5 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-between">
+                    <div className="p-2.5 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-between">
                       <span className="text-xs font-semibold text-sky-800">Applied</span>
                       <span className="font-mono font-black text-sm text-sky-700">
                         {collegeAnalyticsData.summary.statuses.applied || 0}
                       </span>
                     </div>
-                    <div className="p-2.5 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-between">
+                    <div className="p-2.5 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-between">
                       <span className="text-xs font-semibold text-brand-800">Shortlisted</span>
                       <span className="font-mono font-black text-sm text-brand-700">
                         {collegeAnalyticsData.summary.statuses.shortlisted || 0}
                       </span>
                     </div>
-                    <div className="p-2.5 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-between">
+                    <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-between">
                       <span className="text-xs font-semibold text-amber-800">Interview</span>
                       <span className="font-mono font-black text-sm text-amber-700">
                         {collegeAnalyticsData.summary.statuses.interview || 0}
                       </span>
                     </div>
-                    <div className="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-between">
+                    <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-between">
                       <span className="text-xs font-semibold text-emerald-800">Selected</span>
                       <span className="font-mono font-black text-sm text-emerald-700">
                         {collegeAnalyticsData.summary.statuses.selected || 0}
                       </span>
                     </div>
-                    <div className="p-2.5 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-between">
+                    <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-between">
                       <span className="text-xs font-semibold text-rose-800">Rejected</span>
                       <span className="font-mono font-black text-sm text-rose-700">
                         {collegeAnalyticsData.summary.statuses.rejected || 0}
@@ -3449,12 +3449,12 @@ const DrivePipeline = () => {
                 </div>
 
                 {loadingCollegeAnalytics && !collegeAnalyticsData ? (
-                  <div className="p-12 text-center bg-white rounded-3xl border border-slate-200/80">
+                  <div className="p-12 text-center bg-white rounded-xl border border-slate-200/80">
                     <RotateCw className="w-6 h-6 animate-spin text-brand-600 mx-auto mb-2" />
                     <p className="text-xs text-slate-500 font-medium">Computing college-wise analytics...</p>
                   </div>
                 ) : !collegeAnalyticsData?.colleges || collegeAnalyticsData.colleges.length === 0 ? (
-                  <div className="p-8 text-center bg-white rounded-3xl border border-slate-200/80 text-slate-500 text-xs">
+                  <div className="p-8 text-center bg-white rounded-xl border border-slate-200/80 text-slate-500 text-xs">
                     No participating colleges found for this drive.
                   </div>
                 ) : (
@@ -3464,7 +3464,7 @@ const DrivePipeline = () => {
                       return (
                         <div
                           key={col.collegeId}
-                          className={`bg-white rounded-3xl border p-5 shadow-xs transition-all space-y-3 flex flex-col justify-between ${
+                          className={`bg-white rounded-xl border p-5 shadow-xs transition-all space-y-3 flex flex-col justify-between ${
                             isFilterActive
                               ? 'border-brand-500 ring-2 ring-brand-500/20'
                               : 'border-slate-200/80 hover:border-slate-300'
@@ -3584,7 +3584,7 @@ const DrivePipeline = () => {
               </div>
 
               {/* Applicant Explorer Section */}
-              <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden space-y-0">
+              <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden space-y-0">
                 {/* Explorer Header & Filters */}
                 <div className="p-6 border-b border-slate-100 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -3854,7 +3854,7 @@ const DrivePipeline = () => {
       {/* AUTO SPLIT BATCHES MODAL */}
       {autoSplitModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Split className="w-5 h-5 text-sky-600" />
@@ -3883,7 +3883,7 @@ const DrivePipeline = () => {
                   required
                   value={splitForm.capacity}
                   onChange={(e) => setSplitForm({ ...splitForm, capacity: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
@@ -3894,7 +3894,7 @@ const DrivePipeline = () => {
                   required
                   value={splitForm.startTime}
                   onChange={(e) => setSplitForm({ ...splitForm, startTime: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
@@ -3908,7 +3908,7 @@ const DrivePipeline = () => {
                     required
                     value={splitForm.slotDurationMinutes}
                     onChange={(e) => setSplitForm({ ...splitForm, slotDurationMinutes: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
 
@@ -3917,7 +3917,7 @@ const DrivePipeline = () => {
                   <select
                     value={splitForm.mode}
                     onChange={(e) => setSplitForm({ ...splitForm, mode: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   >
                     <option value="offline">Offline (Venue)</option>
                     <option value="online">Online (Virtual)</option>
@@ -3935,7 +3935,7 @@ const DrivePipeline = () => {
                   value={splitForm.venueOrLink}
                   onChange={(e) => setSplitForm({ ...splitForm, venueOrLink: e.target.value })}
                   placeholder={splitForm.mode === 'offline' ? 'Computer Lab 3, 2nd Floor' : 'https://meet.google.com/xyz'}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
@@ -3950,7 +3950,7 @@ const DrivePipeline = () => {
                 <button
                   type="submit"
                   disabled={isSplitting}
-                  className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-600 text-white font-bold disabled:opacity-50"
                 >
                   {isSplitting ? 'Splitting...' : 'Generate Batches'}
                 </button>
@@ -3963,7 +3963,7 @@ const DrivePipeline = () => {
       {/* CSV IMPORT MODAL */}
       {csvModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-xl max-w-xl w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <FileSpreadsheet className="w-5 h-5 text-brand-600" />
@@ -4018,7 +4018,7 @@ const DrivePipeline = () => {
               {/* Validation Report Alert */}
               {csvReport && (
                 <div
-                  className={`p-3.5 rounded-2xl text-xs space-y-2 ${csvReport.failedCount > 0
+                  className={`p-3.5 rounded-xl text-xs space-y-2 ${csvReport.failedCount > 0
                       ? 'bg-amber-50 text-amber-900 border border-amber-200'
                       : 'bg-emerald-50 text-emerald-900 border border-emerald-200'
                     }`}
@@ -4064,7 +4064,7 @@ const DrivePipeline = () => {
       {/* MOVE BATCH MODAL */}
       {moveBatchModalOpen && selectedParticipant && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 text-xs">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 text-xs">
             <h3 className="text-base font-bold text-slate-900">Transfer Participant to Batch</h3>
             <p className="text-slate-500">
               Moving <span className="font-bold text-slate-800">{selectedParticipant.student?.user?.name}</span> (
@@ -4098,7 +4098,7 @@ const DrivePipeline = () => {
                 type="button"
                 onClick={handleMoveBatch}
                 disabled={isMoving}
-                className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold"
+                className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-600 text-white font-bold"
               >
                 {isMoving ? 'Moving...' : 'Confirm Move'}
               </button>
@@ -4110,7 +4110,7 @@ const DrivePipeline = () => {
       {/* PUBLISH RESULTS CONFIRMATION MODAL */}
       {publishModalOpen && currentRound && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center gap-2 text-emerald-600">
               <Send className="w-5 h-5" />
               <h3 className="text-base font-bold text-slate-900">Publish Round Results & Advance Candidates</h3>
@@ -4121,7 +4121,7 @@ const DrivePipeline = () => {
               <span className="font-bold text-slate-900">{currentRound.name}</span>?
             </p>
 
-            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-1.5">
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1.5">
               <div className="flex justify-between">
                 <span className="text-slate-500">Candidates Cleared (Moving to next round):</span>
                 <span className="font-bold text-emerald-600">
@@ -4159,7 +4159,7 @@ const DrivePipeline = () => {
                 type="button"
                 onClick={handlePublishResults}
                 disabled={isPublishing}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/20 disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm disabled:opacity-50"
               >
                 {isPublishing ? 'Publishing...' : 'Confirm & Publish'}
               </button>
@@ -4171,7 +4171,7 @@ const DrivePipeline = () => {
       {/* EXTEND BULK OFFERS MODAL */}
       {offerModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center gap-2 text-emerald-600">
               <Sparkles className="w-5 h-5" />
               <h3 className="text-base font-bold text-slate-900">Extend Bulk Employment Offers</h3>
@@ -4287,7 +4287,7 @@ const DrivePipeline = () => {
       {/* ROUND SETTINGS MODAL */}
       {roundSettingsModalOpen && currentRound && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Settings className="w-5 h-5 text-brand-600" />
@@ -4349,7 +4349,7 @@ const DrivePipeline = () => {
                     type="button"
                     disabled={settingsForm.type !== 'aptitude' && settingsForm.type !== 'coding'}
                     onClick={() => setSettingsForm({ ...settingsForm, deliveryMode: 'platform_test', mode: 'online' })}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       settingsForm.deliveryMode === 'platform_test'
                         ? 'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-500/20'
                         : settingsForm.type !== 'aptitude' && settingsForm.type !== 'coding'
@@ -4367,7 +4367,7 @@ const DrivePipeline = () => {
                   <button
                     type="button"
                     onClick={() => setSettingsForm({ ...settingsForm, deliveryMode: 'online_external', mode: 'online' })}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       settingsForm.deliveryMode === 'online_external'
                         ? 'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-500/20'
                         : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
@@ -4380,7 +4380,7 @@ const DrivePipeline = () => {
                   <button
                     type="button"
                     onClick={() => setSettingsForm({ ...settingsForm, deliveryMode: 'offline_campus', mode: 'offline' })}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       settingsForm.deliveryMode === 'offline_campus'
                         ? 'border-brand-600 bg-brand-50/70 text-brand-900 ring-2 ring-brand-500/20'
                         : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
@@ -4394,9 +4394,9 @@ const DrivePipeline = () => {
 
               {/* MODE SPECIFIC FIELDS: PLATFORM TEST */}
               {settingsForm.deliveryMode === 'platform_test' && (
-                <div className="space-y-3.5 p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+                <div className="space-y-3.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
                   {/* Setup Timing Rule Hint */}
-                  <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold block">Important Timing Rule:</span>
@@ -4598,7 +4598,7 @@ const DrivePipeline = () => {
                   })()}
 
                   {/* Question Bank Manager Card */}
-                  <div className="p-3.5 rounded-2xl bg-brand-50/50 border border-brand-200/80 flex items-center justify-between shadow-2xs">
+                  <div className="p-3.5 rounded-xl bg-brand-50/50 border border-brand-200/80 flex items-center justify-between shadow-2xs">
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
                         <BookOpen className="w-5 h-5" />
@@ -4624,7 +4624,7 @@ const DrivePipeline = () => {
                   </div>
 
                   {/* Test Setting Toggles */}
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
                     <span className="font-bold text-slate-900 block text-xs">Assessment Options:</span>
 
                     <label className="flex items-center justify-between gap-3 cursor-pointer">
@@ -4683,7 +4683,7 @@ const DrivePipeline = () => {
 
               {/* MODE SPECIFIC FIELDS: ONLINE EXTERNAL */}
               {settingsForm.deliveryMode === 'online_external' && (
-                <div className="space-y-3.5 p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+                <div className="space-y-3.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="font-bold text-slate-700 block mb-1">Scheduled Date</label>
@@ -4747,7 +4747,7 @@ const DrivePipeline = () => {
 
               {/* MODE SPECIFIC FIELDS: OFFLINE CAMPUS */}
               {settingsForm.deliveryMode === 'offline_campus' && (
-                <div className="space-y-3.5 p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+                <div className="space-y-3.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200/80">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="font-bold text-slate-700 block mb-1">Scheduled Date</label>
@@ -4846,7 +4846,7 @@ const DrivePipeline = () => {
       {/* CONFIRMATION DIALOG FOR SCHEDULE NOTIFICATIONS */}
       {notifyConfirmOpen && currentRound && (
         <div className="fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-brand-600" />
               <h3 className="font-black text-slate-900 text-base">Notify Students of Schedule Update?</h3>
@@ -4854,7 +4854,7 @@ const DrivePipeline = () => {
             <p className="text-xs text-slate-600">
               You updated the schedule parameters for <strong>{currentRound.name}</strong>. Would you like to dispatch updated schedule emails and in-app notifications with old and new values to all <strong>{currentRound.participants?.length || 0}</strong> enrolled students?
             </p>
-            <div className="p-3 bg-amber-50 rounded-2xl border border-amber-200 text-[11px] text-amber-800">
+            <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-[11px] text-amber-800">
               Emails include the modified mode, timing, venue/link, and IST details. If nothing has actually changed, duplicate emails are skipped.
             </div>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-2">
@@ -4892,7 +4892,7 @@ const DrivePipeline = () => {
       {/* CONFIRMATION DIALOG FOR MISSING TEST WINDOW */}
       {missingWindowConfirm.open && currentRound && (
         <div className="fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600" />
               <h3 className="font-black text-slate-900 text-base">Test Window Not Scheduled</h3>
@@ -4900,7 +4900,7 @@ const DrivePipeline = () => {
             <p className="text-xs text-slate-600 leading-relaxed">
               The test window (start and end time) for <strong>{currentRound.name}</strong> has not been set yet, meaning enrolled students cannot access or start this online platform test.
             </p>
-            <div className="p-3 bg-amber-50 rounded-2xl border border-amber-200 text-[11px] text-amber-800">
+            <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-[11px] text-amber-800">
               {missingWindowConfirm.targetAction === 'announcement'
                 ? 'Are you sure you want to send an announcement to students without a scheduled test window?'
                 : 'Are you sure you want to publish results and advance candidates when the test window was never set?'}
@@ -4936,7 +4936,7 @@ const DrivePipeline = () => {
       {/* SHORTLIST BY CUTOFF MODAL */}
       {shortlistModalOpen && currentRound && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-brand-600" />
@@ -4971,7 +4971,7 @@ const DrivePipeline = () => {
 
               {/* Live Preview Counts */}
               {cutoffInput !== '' && !isNaN(Number(cutoffInput)) && (
-                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2">
+                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                     Outcome Preview
                   </span>
@@ -5040,7 +5040,7 @@ const DrivePipeline = () => {
       {/* 1. INTERVIEW PANEL SETUP MODAL */}
       {panelModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] flex flex-col">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-sky-600" />
@@ -5065,7 +5065,7 @@ const DrivePipeline = () => {
                   placeholder="e.g. Panel 1 - Systems & Core Java"
                   value={panelForm.name}
                   onChange={(e) => setPanelForm({ ...panelForm, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
@@ -5079,7 +5079,7 @@ const DrivePipeline = () => {
                     required
                     value={panelForm.capacity}
                     onChange={(e) => setPanelForm({ ...panelForm, capacity: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -5107,7 +5107,7 @@ const DrivePipeline = () => {
                         setPanelForm({ ...panelForm, venueOrLink: e.target.value });
                       }
                     }}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   <p className="text-[10px] text-slate-400 mt-1">
                     {currentRound?.deliveryMode === 'offline_campus' || currentRound?.mode === 'offline'
@@ -5139,14 +5139,14 @@ const DrivePipeline = () => {
                       placeholder="Interviewer Name"
                       value={iv.name}
                       onChange={(e) => updateInterviewerRow(idx, 'name', e.target.value)}
-                      className="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none text-xs"
+                      className="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none text-xs"
                     />
                     <input
                       type="email"
                       placeholder="Email (optional)"
                       value={iv.email}
                       onChange={(e) => updateInterviewerRow(idx, 'email', e.target.value)}
-                      className="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none text-xs"
+                      className="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none text-xs"
                     />
                     {panelForm.interviewers.length > 1 && (
                       <button
@@ -5173,7 +5173,7 @@ const DrivePipeline = () => {
                 <button
                   type="submit"
                   disabled={isSavingPanel}
-                  className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold disabled:opacity-50 cursor-pointer shadow-xs"
+                  className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-600 text-white font-bold disabled:opacity-50 cursor-pointer shadow-xs"
                 >
                   {isSavingPanel ? 'Saving Panel...' : editingPanelId ? 'Update Panel' : 'Create Panel'}
                 </button>
@@ -5186,7 +5186,7 @@ const DrivePipeline = () => {
       {/* 2. AUTO-SCHEDULE SLOTS MODAL */}
       {autoScheduleModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5 text-brand-600" />
@@ -5249,7 +5249,7 @@ const DrivePipeline = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-amber-50 rounded-2xl border border-amber-200/80 text-amber-900 text-[11px] flex items-start gap-2">
+              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200/80 text-amber-900 text-[11px] flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <span>
                   The scheduler automatically verifies each candidate against other ongoing drives and checks that no panel is double-booked.
@@ -5280,7 +5280,7 @@ const DrivePipeline = () => {
       {/* 3. EVALUATION MODAL */}
       {evaluationModalOpen && activeSlotForEval && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] flex flex-col">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
@@ -5295,7 +5295,7 @@ const DrivePipeline = () => {
             </div>
 
             {/* Candidate Header Summary */}
-            <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between">
+            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-between">
               <div>
                 <h4 className="font-black text-slate-900 text-sm">
                   {activeSlotForEval.student?.user?.name || 'Candidate'}
@@ -5327,7 +5327,7 @@ const DrivePipeline = () => {
                       onClick={() => setEvalForm({ ...evalForm, technical: val })}
                       className={`flex-1 py-1.5 rounded-xl font-bold border transition-all cursor-pointer ${
                         evalForm.technical === val
-                          ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
+                          ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
                           : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
                       }`}
                     >
@@ -5351,7 +5351,7 @@ const DrivePipeline = () => {
                       onClick={() => setEvalForm({ ...evalForm, problemSolving: val })}
                       className={`flex-1 py-1.5 rounded-xl font-bold border transition-all cursor-pointer ${
                         evalForm.problemSolving === val
-                          ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
+                          ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
                           : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
                       }`}
                     >
@@ -5375,7 +5375,7 @@ const DrivePipeline = () => {
                       onClick={() => setEvalForm({ ...evalForm, communication: val })}
                       className={`flex-1 py-1.5 rounded-xl font-bold border transition-all cursor-pointer ${
                         evalForm.communication === val
-                          ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
+                          ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
                           : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
                       }`}
                     >
@@ -5386,7 +5386,7 @@ const DrivePipeline = () => {
               </div>
 
               {/* Real-time Computed Score Banner */}
-              <div className="p-3 bg-brand-50 rounded-2xl border border-brand-200 flex items-center justify-between">
+              <div className="p-3 bg-brand-50 rounded-xl border border-brand-200 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-bold uppercase text-brand-700 block">Calculated Aggregate Score</span>
                   <span className="text-xs text-brand-600 font-medium">Out of 100 percentage points</span>
@@ -5412,7 +5412,7 @@ const DrivePipeline = () => {
                         key={rec.key}
                         type="button"
                         onClick={() => setEvalForm({ ...evalForm, recommendation: rec.key })}
-                        className={`p-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                        className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
                             : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
@@ -5436,7 +5436,7 @@ const DrivePipeline = () => {
                   placeholder="Strengths, technical observations, areas for improvement..."
                   value={evalForm.comments}
                   onChange={(e) => setEvalForm({ ...evalForm, comments: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs"
+                  className="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs"
                 />
               </div>
 
@@ -5446,7 +5446,7 @@ const DrivePipeline = () => {
                   type="checkbox"
                   checked={evalForm.sharedWithStudent}
                   onChange={(e) => setEvalForm({ ...evalForm, sharedWithStudent: e.target.checked })}
-                  className="rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                  className="rounded border-slate-300 text-sky-600 focus:ring-brand-500"
                 />
                 <span className="text-[11px] font-semibold text-slate-700">
                   Share evaluation scores and feedback with candidate on their dashboard
@@ -5476,10 +5476,10 @@ const DrivePipeline = () => {
       {/* Round Announcement Modal */}
       {announcementModalOpen && currentRound && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in duration-200">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
                   <Megaphone className="w-4 h-4" />
                 </div>
                 <div>
@@ -5506,7 +5506,7 @@ const DrivePipeline = () => {
             ) : (
               <div>
                 {/* Recipient Count Indicator */}
-                <div className="p-3 bg-purple-50/70 border border-purple-100 rounded-2xl flex items-center justify-between mb-4">
+                <div className="p-3 bg-purple-50/70 border border-purple-100 rounded-xl flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <Users className="w-4 h-4 text-purple-600" />
                     <span className="text-xs font-semibold text-purple-900">
@@ -5571,7 +5571,7 @@ const DrivePipeline = () => {
                   </form>
                 ) : (
                   <div className="space-y-4 text-xs">
-                    <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200 space-y-2">
+                    <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
                       <div className="flex items-center gap-2 font-bold text-amber-900 text-sm">
                         <AlertCircle className="w-4 h-4 text-amber-600" />
                         <span>Confirm Announcement Broadcast</span>
@@ -5585,7 +5585,7 @@ const DrivePipeline = () => {
                       </p>
                     </div>
 
-                    <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
+                    <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-slate-400 block">Subject</span>
                         <span className="font-bold text-slate-900">{announcementForm.subject}</span>
@@ -5635,7 +5635,7 @@ const DrivePipeline = () => {
       {/* QUESTION BANK MANAGER MODAL */}
       {questionBankModalOpen && currentRound && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+          <div className="bg-white rounded-xl max-w-4xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 shrink-0">
               <div className="flex items-center gap-2.5">
@@ -5695,8 +5695,8 @@ const DrivePipeline = () => {
               {loadingQuestions ? (
                 <div className="text-center py-12 text-slate-400">Loading question bank...</div>
               ) : questionsList.length === 0 ? (
-                <div className="text-center py-16 bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
+                <div className="text-center py-16 bg-slate-50 rounded-xl border border-dashed border-slate-200 space-y-3">
+                  <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
                     <BookOpen className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
@@ -5708,7 +5708,7 @@ const DrivePipeline = () => {
                 </div>
               ) : (
                 questionsList.map((q, idx) => (
-                  <div key={q._id} className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3 text-xs">
+                  <div key={q._id} className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-3 text-xs">
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
@@ -5803,7 +5803,7 @@ const DrivePipeline = () => {
       {/* ADD / EDIT QUESTION MODAL */}
       {questionFormModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto space-y-4">
+          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-black text-slate-900 text-base">
                 {editingQuestionId ? 'Edit Question' : 'Add New Question'}
@@ -5923,7 +5923,7 @@ const DrivePipeline = () => {
       {/* QUESTION CSV IMPORT MODAL */}
       {questionCsvModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto space-y-4">
+          <div className="bg-white rounded-xl max-w-2xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <Upload className="w-5 h-5 text-brand-600" />
@@ -5942,7 +5942,7 @@ const DrivePipeline = () => {
             </div>
 
             <form onSubmit={handleImportQuestionsCsv} className="space-y-4 text-xs">
-              <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-slate-800">CSV Column Structure:</span>
                   <button
@@ -6002,7 +6002,7 @@ const DrivePipeline = () => {
 
               {/* Validation Report if present */}
               {questionCsvReport && (
-                <div className="p-4 rounded-2xl border space-y-2.5 text-xs bg-slate-50 border-slate-200">
+                <div className="p-4 rounded-xl border space-y-2.5 text-xs bg-slate-50 border-slate-200">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-slate-900">Import Validation Report:</span>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">

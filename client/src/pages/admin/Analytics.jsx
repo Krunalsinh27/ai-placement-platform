@@ -114,7 +114,7 @@ const Analytics = () => {
         </div>
 
         {/* Tab Controls */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200">
+        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
@@ -169,7 +169,7 @@ const Analytics = () => {
         <div className="space-y-6">
           {/* Risk Metrics Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white p-4.5 rounded-2xl border border-rose-100 shadow-2xs">
+            <div className="bg-white p-4.5 rounded-xl border border-rose-100 shadow-2xs">
               <div className="flex items-center justify-between text-xs text-rose-600 font-semibold mb-1">
                 <span>High Risk Cohort</span>
                 <ShieldAlert className="w-4 h-4 text-rose-500" />
@@ -182,7 +182,7 @@ const Analytics = () => {
               </p>
             </div>
 
-            <div className="bg-white p-4.5 rounded-2xl border border-amber-100 shadow-2xs">
+            <div className="bg-white p-4.5 rounded-xl border border-amber-100 shadow-2xs">
               <div className="flex items-center justify-between text-xs text-amber-600 font-semibold mb-1">
                 <span>Medium Risk</span>
                 <AlertTriangle className="w-4 h-4 text-amber-500" />
@@ -195,7 +195,7 @@ const Analytics = () => {
               </p>
             </div>
 
-            <div className="bg-white p-4.5 rounded-2xl border border-emerald-100 shadow-2xs">
+            <div className="bg-white p-4.5 rounded-xl border border-emerald-100 shadow-2xs">
               <div className="flex items-center justify-between text-xs text-emerald-600 font-semibold mb-1">
                 <span>On Track / Low Risk</span>
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -208,7 +208,7 @@ const Analytics = () => {
               </p>
             </div>
 
-            <div className="bg-white p-4.5 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="bg-white p-4.5 rounded-xl border border-slate-200 shadow-2xs">
               <div className="flex items-center justify-between text-xs text-slate-600 font-semibold mb-1">
                 <span>Total Enrolled</span>
                 <Users className="w-4 h-4 text-slate-500" />
@@ -223,7 +223,7 @@ const Analytics = () => {
           </div>
 
           {/* Table Filters & Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2 text-xs text-slate-600 font-semibold">
                 <Filter className="w-3.5 h-3.5 text-slate-400" />
@@ -271,7 +271,7 @@ const Analytics = () => {
           </div>
 
           {/* Transparent At-Risk Table */}
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
             <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">
@@ -402,7 +402,7 @@ const Analytics = () => {
       {activeTab === 'weeklySummary' && (
         <div className="space-y-6">
           {/* Header Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200">
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-violet-600" />
@@ -437,7 +437,7 @@ const Analytics = () => {
           </div>
 
           {summaryLoading ? (
-            <div className="flex flex-col items-center justify-center py-20 space-y-3 bg-white rounded-2xl border border-slate-200">
+            <div className="flex flex-col items-center justify-center py-20 space-y-3 bg-white rounded-xl border border-slate-200">
               <div className="w-10 h-10 border-4 border-violet-600 border-t-transparent rounded-full animate-spin" />
               <p className="text-xs text-slate-500">
                 Grounding database metrics and preparing executive placement brief...
@@ -446,7 +446,7 @@ const Analytics = () => {
           ) : weeklySummaryData?.summary ? (
             <div className="space-y-6">
               {/* Executive Summary Card */}
-              <div className="bg-gradient-to-br from-brand-900 via-brand-900 to-slate-900 text-white p-6 rounded-3xl shadow-lg space-y-3">
+              <div className="bg-brand-900 text-white p-6 rounded-xl shadow-lg space-y-3">
                 <div className="flex items-center justify-between text-xs text-violet-300">
                   <span className="font-semibold uppercase tracking-wider">
                     Executive Briefing
@@ -461,7 +461,7 @@ const Analytics = () => {
               {/* Key Insights Grid */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {/* Highlights */}
-                <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-2xs space-y-3">
+                <div className="bg-white p-5 rounded-xl border border-emerald-100 shadow-2xs space-y-3">
                   <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     <span>Key Highlights</span>
@@ -477,7 +477,7 @@ const Analytics = () => {
                 </div>
 
                 {/* Areas of Concern */}
-                <div className="bg-white p-5 rounded-2xl border border-amber-100 shadow-2xs space-y-3">
+                <div className="bg-white p-5 rounded-xl border border-amber-100 shadow-2xs space-y-3">
                   <div className="flex items-center gap-2 text-amber-700 font-bold text-xs uppercase tracking-wider">
                     <AlertTriangle className="w-4 h-4 text-amber-600" />
                     <span>Areas of Concern</span>
@@ -493,7 +493,7 @@ const Analytics = () => {
                 </div>
 
                 {/* Recommended Interventions */}
-                <div className="bg-white p-5 rounded-2xl border border-brand-100 shadow-2xs space-y-3">
+                <div className="bg-white p-5 rounded-xl border border-brand-100 shadow-2xs space-y-3">
                   <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                     <Sparkles className="w-4 h-4 text-brand-600" />
                     <span>Recommended Interventions</span>
@@ -511,7 +511,7 @@ const Analytics = () => {
 
               {/* Grounded Underlying Metrics Grid */}
               {weeklySummaryData.metrics && (
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-4">
                   <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                     Live Verified Database Metrics Grounding
                   </h3>
@@ -575,7 +575,7 @@ const Analytics = () => {
               )}
             </div>
           ) : (
-            <div className="py-16 text-center text-slate-500 text-xs bg-white rounded-2xl border border-slate-200">
+            <div className="py-16 text-center text-slate-500 text-xs bg-white rounded-xl border border-slate-200">
               No placement summary generated yet. Click "Re-generate Brief" to synthesize insights.
             </div>
           )}

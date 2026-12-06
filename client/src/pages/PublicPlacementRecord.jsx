@@ -270,7 +270,7 @@ const PublicPlacementRecord = () => {
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/30">
+            <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
@@ -296,7 +296,7 @@ const PublicPlacementRecord = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-brand-900 via-slate-900 to-slate-950 text-white py-12 px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-900 text-white py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-brand-200 text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -315,7 +315,7 @@ const PublicPlacementRecord = () => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
         {/* Aspirant Personalized Section (when logged in as an Aspirant) */}
         {isAspirant && isNonPcmStream && (
-          <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+          <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
               <span className="font-bold">Academic Eligibility Notice: </span>
@@ -325,7 +325,7 @@ const PublicPlacementRecord = () => {
         )}
 
         {isAspirant && !hasPreferences && (
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-brand-50 to-brand-100/60 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-5 rounded-xl bg-brand-50 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shrink-0 shadow-sm shadow-brand-600/30">
                 <Sparkles className="w-5 h-5" />
@@ -352,7 +352,7 @@ const PublicPlacementRecord = () => {
         {isAspirant && hasPreferences && (
           <div className="space-y-4">
             {/* Section Header & Toggles */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white rounded-2xl border border-brand-100 shadow-xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white rounded-xl border border-brand-100 shadow-xs">
               <div>
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-xs">
@@ -411,7 +411,7 @@ const PublicPlacementRecord = () => {
 
             {/* Nationwide Fallback Notice if no matching colleges in home state */}
             {showNationwideFallback && (
-              <div className="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
+              <div className="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
                   No colleges in <strong>{preferences.state}</strong> have enough data for your branches yet. Showing the best matches nationwide instead.
@@ -421,7 +421,7 @@ const PublicPlacementRecord = () => {
 
             {/* In Your State Spotlight for colleges with too little branch data */}
             {inStateWithoutData.length > 0 && (
-              <div className="p-4 rounded-2xl bg-brand-50/60 border border-brand-200/80 space-y-2.5">
+              <div className="p-4 rounded-xl bg-brand-50/60 border border-brand-200/80 space-y-2.5">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-brand-900 uppercase tracking-wider">
                   <MapPin className="w-3.5 h-3.5 text-brand-600" />
                   <span>In Your State ({preferences.state})</span>
@@ -463,12 +463,12 @@ const PublicPlacementRecord = () => {
 
             {/* Recommendations Cards Grid */}
             {recLoading ? (
-              <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400">
+              <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-slate-400">
                 <div className="w-7 h-7 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                 <p className="text-xs font-semibold">Calculating personalized branch recommendations...</p>
               </div>
             ) : visibleRecommendations.length === 0 ? (
-              <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-xs">
+              <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-slate-500 text-xs">
                 <Building2 className="w-7 h-7 mx-auto mb-1.5 text-slate-300" />
                 <p className="font-semibold text-slate-700">No matching colleges in this filter view</p>
                 <p className="text-slate-400 mt-0.5">
@@ -482,7 +482,7 @@ const PublicPlacementRecord = () => {
                   return (
                     <div
                       key={`rec-${c._id}`}
-                      className={`bg-white rounded-2xl border transition-all flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
+                      className={`bg-white rounded-xl border transition-all flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
                         c.isHomeState
                           ? 'border-amber-300 ring-1 ring-amber-200/60'
                           : 'border-slate-200/90'
@@ -628,7 +628,7 @@ const PublicPlacementRecord = () => {
         )}
 
         {/* Search, Filter & Sort Controls */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-3">
           <div className="flex flex-col sm:flex-row gap-3">
             {/* Search Input */}
             <form onSubmit={handleSearchSubmit} className="relative flex-1">
@@ -696,7 +696,7 @@ const PublicPlacementRecord = () => {
         </div>
 
         {/* Colleges Grid / Table */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -872,7 +872,7 @@ const PublicPlacementRecord = () => {
       {/* Floating Compare Action Bar */}
       {selectedForCompare.length > 0 && (
         <div className="fixed bottom-6 inset-x-0 z-40 flex justify-center px-4">
-          <div className="bg-slate-900 text-white py-3 px-5 rounded-2xl shadow-xl flex items-center gap-4 border border-slate-700">
+          <div className="bg-slate-900 text-white py-3 px-5 rounded-xl shadow-xl flex items-center gap-4 border border-slate-700">
             <div className="flex items-center gap-2">
               <GitCompare className="w-4 h-4 text-brand-400" />
               <span className="text-xs font-semibold">
@@ -919,7 +919,7 @@ const PublicPlacementRecord = () => {
       {/* Comparison Modal */}
       {compareModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+          <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
             <div className="sticky top-0 bg-white p-4 border-b border-slate-200 flex items-center justify-between z-10">
               <div className="flex items-center gap-2">
                 <GitCompare className="w-5 h-5 text-brand-600" />
@@ -952,7 +952,7 @@ const PublicPlacementRecord = () => {
                     {comparisonData.map((c) => (
                       <div
                         key={c._id}
-                        className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                        className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"
                       >
                         <div>
                           <span className="text-[10px] font-bold font-mono uppercase text-brand-600">
@@ -1010,7 +1010,7 @@ const PublicPlacementRecord = () => {
                   </div>
 
                   {/* Grouped Comparison Chart */}
-                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                     <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                       Comparison Visualization
                     </h4>

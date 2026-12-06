@@ -307,7 +307,7 @@ const ManageRequirements = () => {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Post New Requirement</span>
@@ -316,7 +316,7 @@ const ManageRequirements = () => {
 
       {/* KPI Overview Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
             Total Requirements
           </span>
@@ -326,7 +326,7 @@ const ManageRequirements = () => {
           <span className="text-[11px] text-slate-400 block mt-1">Across all hiring drives</span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
             Published Active
           </span>
@@ -336,7 +336,7 @@ const ManageRequirements = () => {
           <span className="text-[11px] text-emerald-600/80 block mt-1">Visible to campus cells</span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
             Drafts Pending
           </span>
@@ -346,7 +346,7 @@ const ManageRequirements = () => {
           <span className="text-[11px] text-amber-600/80 block mt-1">Ready to publish</span>
         </div>
 
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
             Total Positions
           </span>
@@ -358,7 +358,7 @@ const ManageRequirements = () => {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -369,7 +369,7 @@ const ManageRequirements = () => {
             placeholder="Search by job title, location, or skill..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="block w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+            className="block w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:outline-none"
           />
         </div>
 
@@ -409,11 +409,11 @@ const ManageRequirements = () => {
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-44 bg-slate-200 rounded-2xl animate-pulse" />
+            <div key={i} className="h-44 bg-slate-200 rounded-xl animate-pulse" />
           ))}
         </div>
       ) : filteredRequirements.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+        <div className="bg-white rounded-xl border border-dashed border-slate-300 p-12 text-center">
           <Briefcase className="w-12 h-12 text-slate-300 mx-auto mb-3" />
           <h3 className="text-base font-bold text-slate-700">No Job Requirements Found</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
@@ -424,7 +424,7 @@ const ManageRequirements = () => {
           <button
             type="button"
             onClick={openCreateModal}
-            className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 transition-colors"
+            className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Post Requirement</span>
@@ -435,7 +435,7 @@ const ManageRequirements = () => {
           {paginatedRequirements.map((req) => (
             <div
               key={req._id}
-              className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all p-5 sm:p-6 space-y-4"
+              className="bg-white rounded-xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all p-5 sm:p-6 space-y-4"
             >
               {/* Card Top Row: Title, Status Badge, & Actions */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -494,7 +494,7 @@ const ManageRequirements = () => {
                   {req.status === 'published' && (
                     <Link
                       to="/recruiter/drive-requests"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-xs transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition-colors"
                       title="Propose Drive to Colleges"
                     >
                       <Send className="w-3.5 h-3.5" />
@@ -715,7 +715,7 @@ const ManageRequirements = () => {
               placeholder="e.g. Associate Software Engineer - Cloud Platforms"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>
 
@@ -733,7 +733,7 @@ const ManageRequirements = () => {
                 placeholder="e.g. 12.5"
                 value={formData.packageLpa}
                 onChange={(e) => setFormData({ ...formData, packageLpa: e.target.value })}
-                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -748,7 +748,7 @@ const ManageRequirements = () => {
                 placeholder="5"
                 value={formData.openings}
                 onChange={(e) => setFormData({ ...formData, openings: e.target.value })}
-                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -764,7 +764,7 @@ const ManageRequirements = () => {
                 placeholder="2026"
                 value={formData.batchYear}
                 onChange={(e) => setFormData({ ...formData, batchYear: e.target.value })}
-                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
           </div>
@@ -780,7 +780,7 @@ const ManageRequirements = () => {
                 placeholder="e.g. Bengaluru / Hyderabad / Remote"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -791,7 +791,7 @@ const ManageRequirements = () => {
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none bg-white"
+                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
               >
                 <option value="draft">Draft (Private, not yet broadcast)</option>
                 <option value="published">Published (Visible to Campus Placement Cells)</option>
@@ -814,7 +814,7 @@ const ManageRequirements = () => {
                 placeholder="e.g. 7.5"
                 value={formData.minCgpa}
                 onChange={(e) => setFormData({ ...formData, minCgpa: e.target.value })}
-                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -828,7 +828,7 @@ const ManageRequirements = () => {
                 placeholder="0"
                 value={formData.maxBacklogs}
                 onChange={(e) => setFormData({ ...formData, maxBacklogs: e.target.value })}
-                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
           </div>
@@ -879,7 +879,7 @@ const ManageRequirements = () => {
               placeholder="e.g. React, Node.js, Python, SQL, Docker, AWS"
               value={formData.skills}
               onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
-              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>
 
@@ -895,7 +895,7 @@ const ManageRequirements = () => {
               onChange={(e) =>
                 setFormData({ ...formData, selectionRounds: e.target.value })
               }
-              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>
 
@@ -912,7 +912,7 @@ const ManageRequirements = () => {
               onChange={(e) =>
                 setFormData({ ...formData, description: e.target.value })
               }
-              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+              className="block w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>
 
@@ -928,7 +928,7 @@ const ManageRequirements = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md shadow-sky-600/20 transition-all disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? (
                 <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />

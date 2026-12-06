@@ -159,7 +159,7 @@ const TpoResumeReviews = () => {
       </div>
 
       {/* Search & Filters */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row gap-3 items-center justify-between">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row gap-3 items-center justify-between">
         <form onSubmit={handleSearchSubmit} className="flex-1 w-full flex items-center gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -198,7 +198,7 @@ const TpoResumeReviews = () => {
       </div>
 
       {/* Resumes Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-slate-400 text-xs">
             <div className="w-6 h-6 border-2 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
@@ -315,7 +315,7 @@ const TpoResumeReviews = () => {
       {/* Review & Inspection Modal */}
       {selectedResumeId && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
+          <div className="bg-white rounded-xl max-w-5xl w-full max-h-[92vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
             {/* Modal Header */}
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div>
@@ -349,7 +349,7 @@ const TpoResumeReviews = () => {
                 {/* Left: Preview & Submissions */}
                 <div className="lg:col-span-7 space-y-6">
                   {/* Submitted Applications Box */}
-                  <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                       <Layers className="w-4 h-4 text-brand-600" />
                       Drive Submissions ({resumeDetail.submittedApplications?.length || 0})
@@ -386,7 +386,7 @@ const TpoResumeReviews = () => {
                   </div>
 
                   {/* Live A4 Preview */}
-                  <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+                  <div className="border border-slate-200 rounded-xl overflow-hidden shadow-xs">
                     <div className="p-2.5 bg-slate-100 border-b border-slate-200 text-[11px] font-semibold text-slate-700 flex justify-between items-center">
                       <span>Resume Preview (Read-Only)</span>
                       <span className="font-mono text-[10px] uppercase">{resumeDetail.resume?.templateId}</span>
@@ -405,7 +405,7 @@ const TpoResumeReviews = () => {
                 {/* Right: Feedback & Reviews */}
                 <div className="lg:col-span-5 space-y-6">
                   {/* Feedback Form */}
-                  <div className="p-4 bg-brand-50/60 rounded-2xl border border-brand-100 space-y-3">
+                  <div className="p-4 bg-brand-50/60 rounded-xl border border-brand-100 space-y-3">
                     <h4 className="text-xs font-bold text-brand-900 flex items-center gap-1.5 uppercase tracking-wider">
                       <MessageSquare className="w-4 h-4 text-brand-600" />
                       Post TPO Review

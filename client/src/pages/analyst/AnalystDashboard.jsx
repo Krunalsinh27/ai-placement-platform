@@ -233,7 +233,7 @@ const AnalystDashboard = () => {
       </div>
 
       {/* Universal Filter Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
             <Filter className="w-3.5 h-3.5 text-brand-600" />
@@ -331,7 +331,7 @@ const AnalystDashboard = () => {
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Approved Colleges */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Approved Institutions</p>
             <h3 className="text-2xl font-bold text-slate-900 mt-1">
@@ -347,7 +347,7 @@ const AnalystDashboard = () => {
         </div>
 
         {/* Total Students */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Total Enrolled Cohort</p>
             <div className="text-2xl font-bold text-slate-900 mt-1">
@@ -363,7 +363,7 @@ const AnalystDashboard = () => {
         </div>
 
         {/* Placed Students & Placement % */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Placed (Unique)</p>
             <div className="text-2xl font-bold text-emerald-600 mt-1">
@@ -379,7 +379,7 @@ const AnalystDashboard = () => {
         </div>
 
         {/* Compensation Metrics */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Package Benchmarks (LPA)</p>
             <div className="text-xl font-bold text-slate-900 mt-1">
@@ -406,7 +406,7 @@ const AnalystDashboard = () => {
       {/* Recharts Analytics Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Branch Placement Chart */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-slate-900">Placement by Academic Branch</h3>
@@ -450,7 +450,7 @@ const AnalystDashboard = () => {
         </div>
 
         {/* Year-over-Year Trend Chart */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-slate-900">Year-over-Year Trend</h3>
@@ -504,7 +504,7 @@ const AnalystDashboard = () => {
       {/* Top Recruiters Snapshot & Colleges Table */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Top Recruiters */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs lg:col-span-1">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs lg:col-span-1">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-slate-900">Top Recruiters</h3>
             <Link
@@ -542,7 +542,7 @@ const AnalystDashboard = () => {
         </div>
 
         {/* Institutions Summary Table */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs lg:col-span-2">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs lg:col-span-2">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900">Institutions Summary</h3>

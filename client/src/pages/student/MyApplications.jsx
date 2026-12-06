@@ -224,7 +224,7 @@ const MyApplications = () => {
 
       {/* UPCOMING INTERVIEW SLOTS (Task 29B) */}
       {interviewSlots.length > 0 && (
-        <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-3">
+        <div className="bg-white rounded-xl border border-brand-100 p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
@@ -256,9 +256,9 @@ const MyApplications = () => {
               return (
                 <div
                   key={slot._id}
-                  className={`p-4 rounded-2xl border transition-all space-y-3 ${
+                  className={`p-4 rounded-xl border transition-all space-y-3 ${
                     isSlotInProgress
-                      ? 'border-brand-400 bg-gradient-to-br from-brand-50/50 to-white shadow-md shadow-brand-500/10'
+                      ? 'border-brand-400 bg-brand-50/50 shadow-sm'
                       : 'border-slate-200/80 bg-white hover:border-brand-200'
                   }`}
                 >
@@ -356,7 +356,7 @@ const MyApplications = () => {
           <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : filteredApplications.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-12 text-center">
           <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
             <FileCheck2 className="w-6 h-6" />
           </div>
@@ -375,7 +375,7 @@ const MyApplications = () => {
           </Link>
         </div>
       ) : (
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-200/80">
@@ -468,7 +468,7 @@ const MyApplications = () => {
       {/* RECRUITMENT PIPELINE STEPPER MODAL */}
       {timelineModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
             {/* Modal Header */}
             <div className="p-5 sm:p-6 bg-slate-900 text-white flex items-center justify-between">
               <div>
@@ -503,10 +503,10 @@ const MyApplications = () => {
                 <>
                   {/* STEP 0: APPLICATION SUBMISSION */}
                   <div className="relative pl-8 pb-6 border-l-2 border-brand-600">
-                    <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-brand-600 text-white flex items-center justify-center text-[10px] font-bold shadow-md shadow-brand-600/30">
+                    <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-brand-600 text-white flex items-center justify-center text-[10px] font-bold shadow-sm">
                       ✓
                     </div>
-                    <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1">
+                    <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-900">Application Submitted</span>
                         <span className="text-[11px] text-slate-500">
@@ -536,7 +536,7 @@ const MyApplications = () => {
                         nodeBg = 'bg-rose-600 text-white';
                         borderCol = 'border-rose-400';
                       } else if (r.isEnrolled) {
-                        nodeBg = 'bg-sky-600 text-white';
+                        nodeBg = 'bg-brand-600 text-white';
                         borderCol = 'border-sky-500';
                       }
 
@@ -554,7 +554,7 @@ const MyApplications = () => {
 
                           {/* Round Details Box */}
                           <div
-                            className={`rounded-2xl p-4 border transition-all ${
+                            className={`rounded-xl p-4 border transition-all ${
                               isCleared
                                 ? 'bg-emerald-50/50 border-emerald-200'
                                 : isRejected
@@ -708,17 +708,17 @@ const MyApplications = () => {
                   {/* FINAL STEP: EMPLOYMENT OFFER (if extended) */}
                   {timelineData?.offer && (
                     <div className="relative pl-8">
-                      <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shadow-md shadow-amber-500/30">
+                      <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shadow-sm">
                         ★
                       </div>
 
                       <div
-                        className={`rounded-2xl p-5 border ${
+                        className={`rounded-xl p-5 border ${
                           timelineData.offer.status === 'accepted'
                             ? 'bg-emerald-50 border-emerald-300'
                             : timelineData.offer.status === 'declined'
                             ? 'bg-slate-100 border-slate-300'
-                            : 'bg-gradient-to-br from-amber-50 to-orange-50/60 border-amber-300'
+                            : 'bg-amber-50 border-amber-300'
                         }`}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-200/60">
@@ -786,7 +786,7 @@ const MyApplications = () => {
                               <button
                                 onClick={() => handleOfferResponse(timelineData.offer._id, 'accept')}
                                 disabled={respondingOffer}
-                                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition-all disabled:opacity-50 flex items-center gap-1.5"
+                                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-sm transition-all disabled:opacity-50 flex items-center gap-1.5"
                               >
                                 <Check className="w-4 h-4 stroke-[3]" />
                                 <span>{respondingOffer ? 'Processing...' : 'Accept & Confirm Placement'}</span>

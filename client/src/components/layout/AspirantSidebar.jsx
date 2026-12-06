@@ -55,14 +55,14 @@ const AspirantSidebar = ({ isOpen, onClose }) => {
 
       {/* Sidebar container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-200 ease-in-out border-r border-slate-800 lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-brand-900 text-brand-100 flex flex-col transition-transform duration-200 ease-in-out border-r border-brand-800 lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800 bg-slate-950/40">
+        <div className="h-16 flex items-center justify-between px-5 border-b border-brand-800 bg-black/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-600/30">
+            <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-sm">
               <GraduationCap className="w-4 h-4" />
             </div>
             <div>
@@ -76,7 +76,7 @@ const AspirantSidebar = ({ isOpen, onClose }) => {
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 lg:hidden cursor-pointer"
+            className="p-1 rounded-md text-brand-200 hover:text-white hover:bg-brand-800 lg:hidden cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -95,10 +95,10 @@ const AspirantSidebar = ({ isOpen, onClose }) => {
                 to={link.path}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30'
-                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+                      ? 'bg-white/10 text-white'
+                      : 'text-brand-200 hover:text-white hover:bg-brand-800/60'
                   }`
                 }
               >
@@ -110,15 +110,15 @@ const AspirantSidebar = ({ isOpen, onClose }) => {
         </div>
 
         {/* User Card & Sign Out */}
-        <div className="p-3 border-t border-slate-800/80 bg-slate-950/30">
-          <div className="flex items-center justify-between p-2 rounded-xl bg-slate-800/50 border border-slate-700/50">
+        <div className="p-3 border-t border-brand-800/80 bg-black/10">
+          <div className="flex items-center justify-between p-2 rounded-lg bg-brand-800/50 border border-brand-700/50">
             <div className="min-w-0 flex-1 mr-2">
               <p className="text-xs font-semibold text-white truncate">{user?.name || 'Prospective Student'}</p>
-              <p className="text-[10px] text-slate-400 truncate">{user?.email || '-'}</p>
+              <p className="text-[10px] text-brand-200 truncate">{user?.email || '-'}</p>
             </div>
             <button
               onClick={handleLogout}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-brand-200 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
