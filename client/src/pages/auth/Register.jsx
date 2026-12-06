@@ -684,7 +684,7 @@ const Register = () => {
         <div className="max-w-4xl mx-auto w-full space-y-8">
           {/* Header */}
           <div className="text-center space-y-2">
-            <div className="mx-auto w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-600/25">
+            <div className="mx-auto w-14 h-14 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-brand-600/25">
               <GraduationCap className="w-8 h-8" />
             </div>
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -711,18 +711,18 @@ const Register = () => {
                       setErrors({});
                       setAlreadyRegisteredError(null);
                     }}
-                    className="flex flex-col text-left p-6 bg-white rounded-2xl border-2 border-slate-200/90 hover:border-indigo-600 hover:shadow-lg transition-all duration-200 group cursor-pointer relative"
+                    className="flex flex-col text-left p-6 bg-white rounded-2xl border-2 border-slate-200/90 hover:border-brand-600 hover:shadow-lg transition-all duration-200 group cursor-pointer relative"
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-indigo-50 flex items-center justify-center text-slate-700 group-hover:text-indigo-600 transition-colors">
+                      <div className="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-brand-50 flex items-center justify-center text-slate-700 group-hover:text-brand-600 transition-colors">
                         <IconComponent className="w-6 h-6" />
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-indigo-100 group-hover:text-indigo-800 transition-colors">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-brand-100 group-hover:text-brand-800 transition-colors">
                         {r.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
                       {r.title}
                     </h3>
                     <span className="text-xs font-semibold text-slate-500 mb-2">
@@ -733,7 +733,7 @@ const Register = () => {
                       {r.desc}
                     </p>
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600">
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-600">
                       <span>Continue to form</span>
                       <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -747,7 +747,7 @@ const Register = () => {
           <div className="text-center pt-2">
             <p className="text-xs text-slate-500">
               Already have an account?{' '}
-              <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline">
+              <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-500 hover:underline">
                 Sign in here
               </Link>
             </p>
@@ -770,14 +770,14 @@ const Register = () => {
             setErrors({});
             setAlreadyRegisteredError(null);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 mb-4 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-600 mb-4 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Change role selection</span>
         </button>
 
         {/* Brand Icon & Heading */}
-        <div className="mx-auto w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-600/30">
+        <div className="mx-auto w-12 h-12 bg-brand-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-brand-600/30">
           {selectedRole === 'aspirant' && <Compass className="w-7 h-7" />}
           {selectedRole === 'student' && <GraduationCap className="w-7 h-7" />}
           {selectedRole === 'tpo' && <Shield className="w-7 h-7" />}
@@ -803,7 +803,7 @@ const Register = () => {
 
         {/* Selected Role Badge */}
         <div className="mt-3 text-center">
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
             <span>Role:</span>
             <span className="capitalize font-bold">
               {selectedRole === 'aspirant' ? 'Prospective Student (Aspirant)' : selectedRole}
@@ -855,7 +855,7 @@ const Register = () => {
                     value={aspirantForm.name}
                     onChange={handleAspirantChange}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
@@ -873,7 +873,7 @@ const Register = () => {
                     value={aspirantForm.email}
                     onChange={handleAspirantChange}
                     placeholder="your.email@gmail.com"
-                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
@@ -891,7 +891,7 @@ const Register = () => {
                     value={aspirantForm.password}
                     onChange={handleAspirantChange}
                     placeholder="Min 8 characters with letters & numbers"
-                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1">
@@ -909,7 +909,7 @@ const Register = () => {
                     name="state"
                     value={aspirantForm.state}
                     onChange={handleAspirantChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {INDIAN_STATES.map((st) => (
                       <option key={st} value={st}>
@@ -928,7 +928,7 @@ const Register = () => {
                     name="twelfthStream"
                     value={aspirantForm.twelfthStream}
                     onChange={handleAspirantChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {TWELFTH_STREAMS.map((s) => (
                       <option key={s} value={s}>
@@ -1002,7 +1002,7 @@ const Register = () => {
                     value={studentForm.name}
                     onChange={handleStudentChange}
                     placeholder="e.g. Rahul Sharma"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                 </div>
@@ -1017,7 +1017,7 @@ const Register = () => {
                     value={studentForm.email}
                     onChange={handleStudentChange}
                     placeholder="student@college.edu"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                 </div>
@@ -1034,7 +1034,7 @@ const Register = () => {
                     value={studentForm.password}
                     onChange={handleStudentChange}
                     placeholder="Min 8 characters with letters & numbers"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   <p className="text-[11px] text-slate-500 mt-1">
                     Must be at least 8 characters long, containing at least one letter and one number.
@@ -1050,7 +1050,7 @@ const Register = () => {
                     name="college"
                     value={studentForm.college}
                     onChange={handleStudentChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {colleges.map((c) => (
                       <option key={c._id} value={c._id}>
@@ -1073,7 +1073,7 @@ const Register = () => {
                     value={studentForm.enrollmentNo}
                     onChange={handleStudentChange}
                     placeholder="e.g. 0101CSE24001"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.enrollmentNo && <p className="text-xs text-rose-600 mt-1">{errors.enrollmentNo}</p>}
                 </div>
@@ -1086,7 +1086,7 @@ const Register = () => {
                     name="branch"
                     value={studentForm.branch}
                     onChange={handleStudentChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {BRANCH_OPTIONS.map((b) => (
                       <option key={b} value={b}>
@@ -1106,7 +1106,7 @@ const Register = () => {
                     value={studentForm.batchYear}
                     onChange={handleStudentChange}
                     placeholder="2026"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.batchYear && <p className="text-xs text-rose-600 mt-1">{errors.batchYear}</p>}
                 </div>
@@ -1124,7 +1124,7 @@ const Register = () => {
                     value={studentForm.cgpa}
                     onChange={handleStudentChange}
                     placeholder="8.50"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.cgpa && <p className="text-xs text-rose-600 mt-1">{errors.cgpa}</p>}
                 </div>
@@ -1139,7 +1139,7 @@ const Register = () => {
                     value={studentForm.backlogs}
                     onChange={handleStudentChange}
                     placeholder="0"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.backlogs && <p className="text-xs text-rose-600 mt-1">{errors.backlogs}</p>}
                 </div>
@@ -1154,7 +1154,7 @@ const Register = () => {
                     value={studentForm.phone}
                     onChange={handleStudentChange}
                     placeholder="9876543210"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.phone && <p className="text-xs text-rose-600 mt-1">{errors.phone}</p>}
                 </div>
@@ -1170,14 +1170,14 @@ const Register = () => {
                   value={studentForm.skills}
                   onChange={handleStudentChange}
                   placeholder="React, Node.js, Python, Java"
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Registering...' : 'Register as College Student'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1197,7 +1197,7 @@ const Register = () => {
                   onClick={() => setTpoMode('join')}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                     tpoMode === 'join'
-                      ? 'bg-white text-indigo-700 shadow-xs'
+                      ? 'bg-white text-brand-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -1208,7 +1208,7 @@ const Register = () => {
                   onClick={() => setTpoMode('new')}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                     tpoMode === 'new'
-                      ? 'bg-white text-indigo-700 shadow-xs'
+                      ? 'bg-white text-brand-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -1228,7 +1228,7 @@ const Register = () => {
                       value={tpoForm.name}
                       onChange={handleTpoChange}
                       placeholder="e.g. Prof. Rajesh Gupta"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                   </div>
@@ -1243,7 +1243,7 @@ const Register = () => {
                       value={tpoForm.email}
                       onChange={handleTpoChange}
                       placeholder="tpo@college.edu"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                   </div>
@@ -1258,7 +1258,7 @@ const Register = () => {
                       value={tpoForm.password}
                       onChange={handleTpoChange}
                       placeholder="Min 8 characters with letters & numbers"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     <p className="text-[11px] text-slate-500 mt-1">
                       Must be at least 8 characters long, containing at least one letter and one number.
@@ -1275,7 +1275,7 @@ const Register = () => {
                         name="college"
                         value={tpoForm.college}
                         onChange={handleTpoChange}
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                       >
                         {colleges.map((c) => (
                           <option key={c._id} value={c._id}>
@@ -1295,7 +1295,7 @@ const Register = () => {
                         value={tpoForm.phone}
                         onChange={handleTpoChange}
                         placeholder="+91-9876543210"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1303,7 +1303,7 @@ const Register = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{isSubmitting ? 'Submitting...' : 'Join as College TPO'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1326,7 +1326,7 @@ const Register = () => {
                         value={newCollegeForm.collegeName}
                         onChange={handleNewCollegeChange}
                         placeholder="e.g. National Institute of Technology Delhi"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.collegeName && <p className="text-xs text-rose-600 mt-1">{errors.collegeName}</p>}
                     </div>
@@ -1341,7 +1341,7 @@ const Register = () => {
                         value={newCollegeForm.collegeCode}
                         onChange={handleNewCollegeChange}
                         placeholder="e.g. NITD"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none uppercase"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none uppercase"
                       />
                       {errors.collegeCode && <p className="text-xs text-rose-600 mt-1">{errors.collegeCode}</p>}
                     </div>
@@ -1358,7 +1358,7 @@ const Register = () => {
                         value={newCollegeForm.city}
                         onChange={handleNewCollegeChange}
                         placeholder="New Delhi"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.city && <p className="text-xs text-rose-600 mt-1">{errors.city}</p>}
                     </div>
@@ -1371,7 +1371,7 @@ const Register = () => {
                         name="state"
                         value={newCollegeForm.state}
                         onChange={handleNewCollegeChange}
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                       >
                         {INDIAN_STATES.map((st) => (
                           <option key={st} value={st}>
@@ -1398,7 +1398,7 @@ const Register = () => {
                         value={newCollegeForm.tpoName}
                         onChange={handleNewCollegeChange}
                         placeholder="Officer Name"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.tpoName && <p className="text-xs text-rose-600 mt-1">{errors.tpoName}</p>}
                     </div>
@@ -1413,7 +1413,7 @@ const Register = () => {
                         value={newCollegeForm.tpoEmail}
                         onChange={handleNewCollegeChange}
                         placeholder="tpo@college.edu"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.tpoEmail && <p className="text-xs text-rose-600 mt-1">{errors.tpoEmail}</p>}
                     </div>
@@ -1430,7 +1430,7 @@ const Register = () => {
                         value={newCollegeForm.tpoPassword}
                         onChange={handleNewCollegeChange}
                         placeholder="Min 8 characters with letters & numbers"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       <p className="text-[11px] text-slate-500 mt-1">
                         Must be at least 8 characters long, containing at least one letter and one number.
@@ -1448,7 +1448,7 @@ const Register = () => {
                         value={newCollegeForm.tpoPhone}
                         onChange={handleNewCollegeChange}
                         placeholder="+91-9876543210"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.tpoPhone && <p className="text-xs text-rose-600 mt-1">{errors.tpoPhone}</p>}
                     </div>
@@ -1461,7 +1461,7 @@ const Register = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{isSubmitting ? 'Registering...' : 'Register College & TPO Account'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1482,7 +1482,7 @@ const Register = () => {
                   onClick={() => setRecruiterForm((prev) => ({ ...prev, companyMode: 'new' }))}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                     recruiterForm.companyMode === 'new'
-                      ? 'bg-white text-indigo-700 shadow-xs'
+                      ? 'bg-white text-brand-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -1493,7 +1493,7 @@ const Register = () => {
                   onClick={() => setRecruiterForm((prev) => ({ ...prev, companyMode: 'existing' }))}
                   className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                     recruiterForm.companyMode === 'existing'
-                      ? 'bg-white text-indigo-700 shadow-xs'
+                      ? 'bg-white text-brand-700 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -1513,7 +1513,7 @@ const Register = () => {
                       value={recruiterForm.name}
                       onChange={handleRecruiterChange}
                       placeholder="e.g. Elena Rostova"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                   </div>
@@ -1528,7 +1528,7 @@ const Register = () => {
                       value={recruiterForm.email}
                       onChange={handleRecruiterChange}
                       placeholder="recruiter@company.com"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                   </div>
@@ -1545,7 +1545,7 @@ const Register = () => {
                       value={recruiterForm.password}
                       onChange={handleRecruiterChange}
                       placeholder="Min 8 characters with letters & numbers"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     <p className="text-[11px] text-slate-500 mt-1">
                       Must be at least 8 characters long, containing at least one letter and one number.
@@ -1563,7 +1563,7 @@ const Register = () => {
                       value={recruiterForm.phone}
                       onChange={handleRecruiterChange}
                       placeholder="+1-555-0199"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1581,7 +1581,7 @@ const Register = () => {
                           value={recruiterForm.companyName}
                           onChange={handleRecruiterChange}
                           placeholder="e.g. Nexus AI Technologies"
-                          className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                          className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                         />
                         {errors.companyName && <p className="text-xs text-rose-600 mt-1">{errors.companyName}</p>}
                       </div>
@@ -1596,7 +1596,7 @@ const Register = () => {
                           value={recruiterForm.industry}
                           onChange={handleRecruiterChange}
                           placeholder="e.g. Technology & Cloud Solutions"
-                          className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                          className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                         />
                         {errors.industry && <p className="text-xs text-rose-600 mt-1">{errors.industry}</p>}
                       </div>
@@ -1612,7 +1612,7 @@ const Register = () => {
                         value={recruiterForm.website}
                         onChange={handleRecruiterChange}
                         placeholder="https://company.com"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                     </div>
                   </>
@@ -1625,7 +1625,7 @@ const Register = () => {
                       name="companyId"
                       value={recruiterForm.companyId}
                       onChange={handleRecruiterChange}
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                     >
                       {companies.map((c) => (
                         <option key={c._id} value={c._id}>
@@ -1640,7 +1640,7 @@ const Register = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>{isSubmitting ? 'Registering...' : 'Register as Recruiter'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1665,7 +1665,7 @@ const Register = () => {
                     value={analystForm.name}
                     onChange={handleAnalystChange}
                     placeholder="e.g. Dr. Shweta Rao"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                 </div>
@@ -1680,7 +1680,7 @@ const Register = () => {
                     value={analystForm.email}
                     onChange={handleAnalystChange}
                     placeholder="shweta.rao@research.org"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                 </div>
@@ -1697,7 +1697,7 @@ const Register = () => {
                     value={analystForm.organisation}
                     onChange={handleAnalystChange}
                     placeholder="e.g. National Higher Education Council"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.organisation && <p className="text-xs text-rose-600 mt-1">{errors.organisation}</p>}
                 </div>
@@ -1710,7 +1710,7 @@ const Register = () => {
                     name="organisationType"
                     value={analystForm.organisationType}
                     onChange={handleAnalystChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {ORGANISATION_TYPES.map((ot) => (
                       <option key={ot} value={ot}>
@@ -1731,7 +1731,7 @@ const Register = () => {
                   value={analystForm.purpose}
                   onChange={handleAnalystChange}
                   placeholder="e.g. Conducting comparative research on engineering graduate placement outcomes and NIRF accreditation benchmarks."
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
                 <p className="text-[11px] text-slate-400 mt-0.5">
                   This explanation is reviewed by platform administrators to determine account approval.
@@ -1750,7 +1750,7 @@ const Register = () => {
                     value={analystForm.designation}
                     onChange={handleAnalystChange}
                     placeholder="e.g. Senior Researcher"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
 
@@ -1764,7 +1764,7 @@ const Register = () => {
                     value={analystForm.password}
                     onChange={handleAnalystChange}
                     placeholder="Min 8 characters with letters & numbers"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   <p className="text-[11px] text-slate-500 mt-1">
                     Must be at least 8 characters long, containing at least one letter and one number.
@@ -1780,7 +1780,7 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Submitting...' : 'Register as Observer Analyst'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1792,7 +1792,7 @@ const Register = () => {
           <div className="mt-6 pt-4 border-t border-slate-100 text-center">
             <p className="text-xs text-slate-600">
               Already have an account?{' '}
-              <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline">
+              <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-500 hover:underline">
                 Sign in to your account
               </Link>
             </p>

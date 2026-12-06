@@ -14,7 +14,7 @@ export const TEMPLATES = [
     fontFamily:
       "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
     primaryColor: '#0f172a', // Slate 900
-    accentColor: '#4338ca', // Indigo 700
+    accentColor: '#146564', // Indigo 700
     secondaryColor: '#475569', // Slate 600
     lineColor: '#cbd5e1', // Slate 300
     margin: 36, // pt

@@ -52,7 +52,7 @@ const AiDashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-indigo-600" />
+            <Sparkles className="w-6 h-6 text-brand-600" />
             <span>AI Operations & Cost Telemetry</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -65,7 +65,7 @@ const AiDashboard = () => {
           <select
             value={timeWindow}
             onChange={(e) => setTimeWindow(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none cursor-pointer text-slate-700"
+            className="text-xs font-semibold px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:outline-none cursor-pointer text-slate-700"
           >
             <option value="1">Today (24h)</option>
             <option value="7">Last 7 Days</option>
@@ -76,7 +76,7 @@ const AiDashboard = () => {
             type="button"
             onClick={fetchAiMetrics}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition-colors cursor-pointer"
           >
             <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -86,7 +86,7 @@ const AiDashboard = () => {
 
       {loading && !data ? (
         <div className="flex flex-col items-center justify-center py-24 space-y-3">
-          <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
           <p className="text-xs text-slate-500">Aggregating telemetry logs and token costs...</p>
         </div>
       ) : data ? (
@@ -97,7 +97,7 @@ const AiDashboard = () => {
             <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
                 <span>Total Calls</span>
-                <Activity className="w-4 h-4 text-indigo-600" />
+                <Activity className="w-4 h-4 text-brand-600" />
               </div>
               <div className="text-2xl font-black text-slate-900">
                 {data.overview.totalCalls.toLocaleString()}
@@ -167,7 +167,7 @@ const AiDashboard = () => {
               </div>
               <div className="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
                 <span className="text-slate-500">Fallback Rate:</span>
-                <span className="font-semibold text-indigo-600">
+                <span className="font-semibold text-brand-600">
                   {data.overview.fallbackRate}%
                 </span>
               </div>
@@ -178,7 +178,7 @@ const AiDashboard = () => {
           <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Server className="w-4 h-4 text-indigo-600" />
+                <Server className="w-4 h-4 text-brand-600" />
                 <h3 className="text-sm font-bold text-slate-900">
                   Provider Circuit Breakers & Operational States
                 </h3>
@@ -318,7 +318,7 @@ const AiDashboard = () => {
           {/* Feature Flags Registry */}
           <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs space-y-3">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-indigo-600" />
+              <ShieldCheck className="w-4 h-4 text-brand-600" />
               <h3 className="text-sm font-bold text-slate-900">
                 Active AI Capability Feature Flags
               </h3>

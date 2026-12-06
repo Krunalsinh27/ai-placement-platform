@@ -43,7 +43,7 @@ if (import.meta.env.DEV) {
         <button
           type="button"
           onClick={() => onFill('tpo.pict@college.com', 'Admin@123')}
-          className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors"
+          className="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100 transition-colors"
           title="PICT Pune TPO"
         >
           <ShieldCheck className="w-3 h-3" />
@@ -202,58 +202,115 @@ const Login = () => {
     setErrors({});
   };
 
-  return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        {/* Brand Icon */}
-        <div className="mx-auto w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-indigo-600/30">
-          <GraduationCap className="w-8 h-8" />
-        </div>
-        <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Placement Portal
-        </h2>
-        <p className="mt-1 text-center text-sm text-slate-600">
-          Sign in to access your placement dashboard
-        </p>
-      </div>
+  const inputClass = (hasError) =>
+    `block w-full pl-10 pr-3 py-2.5 text-sm rounded-lg border bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+      hasError
+        ? 'border-rose-300 focus:ring-rose-500/30 focus:border-rose-500'
+        : 'border-slate-300 focus:ring-brand-500/30 focus:border-brand-600'
+    }`;
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 shadow-xl shadow-slate-200/50 rounded-2xl sm:px-10 border border-slate-200/80">
-          <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+  return (
+    <div className="min-h-screen bg-white lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      {/* Brand panel */}
+      <aside className="hidden lg:flex flex-col justify-between bg-brand-900 text-white px-12 py-12 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+        <div className="relative flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-brand-700">
+            <GraduationCap className="h-5 w-5" />
+          </span>
+          <span className="text-lg font-semibold tracking-tight">Placement Portal</span>
+        </div>
+
+        <div className="relative max-w-md">
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight">
+            One place for the whole campus hiring cycle.
+          </h1>
+          <ul className="mt-8 space-y-5 text-sm text-brand-100">
+            <li className="flex gap-3">
+              <User className="h-5 w-5 shrink-0 text-brand-300" />
+              <span>
+                <strong className="block font-semibold text-white">Students</strong>
+                Apply with one resume, take tests and track every round.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-brand-300" />
+              <span>
+                <strong className="block font-semibold text-white">Placement officers</strong>
+                Approve drives, run the pipeline and export reports.
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Building2 className="h-5 w-5 shrink-0 text-brand-300" />
+              <span>
+                <strong className="block font-semibold text-white">Recruiters</strong>
+                Post requirements, rank applicants and send offers.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <p className="relative text-xs text-brand-200/80">
+          &copy; {new Date().getFullYear()} Placement Portal
+        </p>
+      </aside>
+
+      {/* Form panel */}
+      <main className="flex min-h-screen flex-col justify-center px-6 py-12 sm:px-12 lg:min-h-0">
+        <div className="mx-auto w-full max-w-sm">
+          <div className="mb-8 flex items-center gap-2.5 lg:hidden">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+              <GraduationCap className="h-5 w-5" />
+            </span>
+            <span className="text-lg font-semibold tracking-tight text-slate-900">Placement Portal</span>
+          </div>
+
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Sign in</h2>
+          <p className="mt-1.5 text-sm text-slate-600">
+            Use the email address registered with your college or company.
+          </p>
+
+          <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
             {/* Email Field */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                Email Address
+              <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Email address
               </label>
-              <div className="relative rounded-xl shadow-xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <div className="relative">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input
+                  id="login-email"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="name@college.com"
-                  className={`block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-xl border ${
-                    errors.email
-                      ? 'border-rose-300 focus:ring-rose-500 focus:border-rose-500'
-                      : 'border-slate-300 focus:ring-indigo-500 focus:border-indigo-500'
-                  } focus:outline-none focus:ring-2`}
+                  className={inputClass(errors.email)}
                 />
               </div>
               {errors.email && (
-                <p className="mt-1 text-xs text-rose-600 font-medium">{errors.email}</p>
+                <p className="mt-1 text-xs font-medium text-rose-600">{errors.email}</p>
               )}
             </div>
 
             {/* Unverified Email Alert & Verify Now action */}
             {unverifiedEmail && (
-              <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex flex-col justify-between gap-2.5 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                   <div>
-                    <p className="font-bold">Email not verified yet</p>
+                    <p className="font-semibold">Email not verified yet</p>
                     <p className="text-[11px] text-amber-700">Please verify your email address to log in.</p>
                   </div>
                 </div>
@@ -261,32 +318,28 @@ const Login = () => {
                   type="button"
                   onClick={handleVerifyNow}
                   disabled={sendingVerifyNow}
-                  className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer self-start sm:self-auto"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-700 disabled:opacity-50 sm:self-auto"
                 >
-                  <span>{sendingVerifyNow ? 'Sending Code...' : 'Verify Now'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{sendingVerifyNow ? 'Sending code...' : 'Verify now'}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             )}
 
             {/* Unapproved Account Notice with What Happens Next */}
             {unapprovedNotice && (
-              <div className="p-4 bg-amber-50/90 border border-amber-300 rounded-2xl text-xs text-amber-950 space-y-2.5 shadow-xs">
+              <div className="space-y-2.5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
                 <div className="flex items-start gap-2.5">
-                  <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
                   <div className="flex-1">
-                    <p className="font-bold text-amber-950 text-sm leading-snug">
-                      Approval Waiting
-                    </p>
-                    <p className="mt-1 text-xs text-amber-800 leading-relaxed font-medium">
-                      {unapprovedNotice.message}
-                    </p>
+                    <p className="text-sm font-semibold leading-snug text-amber-950">Approval pending</p>
+                    <p className="mt-1 text-xs leading-relaxed text-amber-800">{unapprovedNotice.message}</p>
                   </div>
                 </div>
-                <div className="pt-2 border-t border-amber-200/80 bg-amber-100/60 -mx-4 -mb-4 px-4 py-2.5 rounded-b-2xl">
-                  <p className="text-[11px] font-semibold text-amber-900">
-                    <span className="font-bold uppercase tracking-wider text-amber-950 mr-1.5">What happens next:</span>
-                    <span className="font-medium text-amber-800">{unapprovedNotice.whatNext}</span>
+                <div className="-mx-4 -mb-4 rounded-b-lg border-t border-amber-200 bg-amber-100/60 px-4 py-2.5">
+                  <p className="text-[11px] font-medium text-amber-900">
+                    <span className="mr-1.5 font-semibold uppercase tracking-wider text-amber-950">What happens next:</span>
+                    <span className="text-amber-800">{unapprovedNotice.whatNext}</span>
                   </p>
                 </div>
               </div>
@@ -294,56 +347,52 @@ const Login = () => {
 
             {/* Password Field */}
             <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
+              <div className="mb-1.5 flex items-center justify-between">
+                <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">
                   Password
                 </label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-500 hover:underline"
+                  className="text-sm font-medium text-brand-700 hover:text-brand-800 hover:underline"
                 >
                   Forgot password?
                 </Link>
               </div>
-              <div className="relative rounded-xl shadow-xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <div className="relative">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
+                  id="login-password"
                   type="password"
                   name="password"
+                  autoComplete="current-password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="••••••••"
-                  className={`block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-xl border ${
-                    errors.password
-                      ? 'border-rose-300 focus:ring-rose-500 focus:border-rose-500'
-                      : 'border-slate-300 focus:ring-indigo-500 focus:border-indigo-500'
-                  } focus:outline-none focus:ring-2`}
+                  placeholder="Enter your password"
+                  className={inputClass(errors.password)}
                 />
               </div>
               {errors.password && (
-                <p className="mt-1 text-xs text-rose-600 font-medium">{errors.password}</p>
+                <p className="mt-1 text-xs font-medium text-rose-600">{errors.password}</p>
               )}
             </div>
 
             {/* Submit Button */}
-            <div>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl shadow-md text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all disabled:opacity-60 cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-            </div>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:ring-offset-2 disabled:opacity-60"
+            >
+              {isSubmitting ? (
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+              ) : (
+                <>
+                  <span>Sign in</span>
+                  <ArrowRight className="h-4 w-4" />
+                </>
+              )}
+            </button>
           </form>
 
           {/* Quick Credential Helpers (Development only, stripped in production build) */}
@@ -351,20 +400,14 @@ const Login = () => {
             <DevQuickCredentials onFill={fillCredentials} />
           )}
 
-          {/* Register Link */}
-          <div className="mt-6 text-center">
-            <p className="text-xs text-slate-600">
-              New here?{' '}
-              <Link
-                to="/register"
-                className="font-semibold text-indigo-600 hover:text-indigo-500 hover:underline"
-              >
-                Create an account
-              </Link>
-            </p>
-          </div>
+          <p className="mt-8 text-sm text-slate-600">
+            New here?{' '}
+            <Link to="/register" className="font-medium text-brand-700 hover:text-brand-800 hover:underline">
+              Create an account
+            </Link>
+          </p>
         </div>
-      </div>
+      </main>
     </div>
   );
 };

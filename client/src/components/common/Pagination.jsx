@@ -65,7 +65,7 @@ const Pagination = ({
                   onClick={() => onPageChange(page)}
                   className={`min-w-[2rem] h-8 px-2 text-xs font-semibold rounded-lg transition-colors ${
                     currentPage === page
-                      ? 'bg-indigo-600 text-white shadow-xs'
+                      ? 'bg-brand-600 text-white shadow-xs'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
                   }`}
                 >

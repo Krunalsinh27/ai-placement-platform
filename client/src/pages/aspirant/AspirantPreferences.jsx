@@ -108,7 +108,7 @@ const AspirantPreferences = () => {
   if (loading) {
     return (
       <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
-        <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+        <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
         <p className="text-xs font-semibold">Loading preferences...</p>
       </div>
     );
@@ -151,7 +151,7 @@ const AspirantPreferences = () => {
           <select
             value={formData.state}
             onChange={(e) => setFormData((prev) => ({ ...prev, state: e.target.value }))}
-            className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+            className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
           >
             <option value="">Select your home state...</option>
             {formData.state && !INDIAN_STATES_AND_UTS.includes(formData.state) && (
@@ -178,7 +178,7 @@ const AspirantPreferences = () => {
             onChange={(e) =>
               setFormData((prev) => ({ ...prev, twelfthStream: e.target.value }))
             }
-            className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+            className="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
           >
             <option value="" disabled>Select your 12th standard stream...</option>
             {formData.twelfthStream && !TWELFTH_STREAMS.includes(formData.twelfthStream) && (
@@ -210,12 +210,12 @@ const AspirantPreferences = () => {
                   onClick={() => handleBranchToggle(br)}
                   className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
                     selected
-                      ? 'bg-indigo-50 text-indigo-700 border-indigo-300 ring-1 ring-indigo-200'
+                      ? 'bg-brand-50 text-brand-700 border-brand-300 ring-1 ring-brand-200'
                       : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
                   <span>{br}</span>
-                  {selected && <CheckCircle2 className="w-4 h-4 text-indigo-600" />}
+                  {selected && <CheckCircle2 className="w-4 h-4 text-brand-600" />}
                 </button>
               );
             })}
@@ -237,9 +237,9 @@ const AspirantPreferences = () => {
             {formData.interestedBranches.length > 0 && (
               <Link
                 to="/aspirant/explore"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-xl border border-indigo-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold rounded-xl border border-brand-200 transition-colors cursor-pointer"
               >
-                <Compass className="w-3.5 h-3.5 text-indigo-600" />
+                <Compass className="w-3.5 h-3.5 text-brand-600" />
                 <span>See my recommendations</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -248,7 +248,7 @@ const AspirantPreferences = () => {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer shadow-xs"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving...' : 'Save Preferences'}</span>

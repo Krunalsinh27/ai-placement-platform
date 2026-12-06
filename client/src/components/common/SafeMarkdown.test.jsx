@@ -34,7 +34,7 @@ console.log(greeting);
     expect(html).toContain('text-slate-800');
     expect(html).toContain('text-slate-900');
     expect(html).toContain('bg-slate-200/70');
-    expect(html).toContain('text-indigo-700');
+    expect(html).toContain('text-brand-700');
   });
 
   it('renders dark variant with high-contrast text and strictly NO text-slate-800 or text-slate-900', () => {
@@ -45,7 +45,7 @@ console.log(greeting);
     expect(html).toContain('text-white');     // headings and bold
     expect(html).toContain('text-slate-200');   // lists and table data
     expect(html).toContain('bg-slate-800');    // inline code container
-    expect(html).toContain('text-indigo-300'); // inline code and link text
+    expect(html).toContain('text-brand-300'); // inline code and link text
     expect(html).toContain('text-slate-400');   // link url
 
     // Fenced code block in dark mode

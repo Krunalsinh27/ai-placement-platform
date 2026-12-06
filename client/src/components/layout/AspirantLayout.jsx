@@ -46,8 +46,8 @@ const AspirantLayout = () => {
           {/* Right Header Controls */}
           <div className="flex items-center gap-3 sm:gap-4">
             {/* Prospective Student Badge */}
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-              <GraduationCap className="w-3.5 h-3.5 text-indigo-600" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+              <GraduationCap className="w-3.5 h-3.5 text-brand-600" />
               <span>Prospective Student</span>
             </span>
 

@@ -152,7 +152,7 @@ const SuperadminCompanies = () => {
                           href={c.website}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-[10px] text-indigo-600 hover:underline inline-flex items-center gap-0.5 mt-0.5"
+                          className="text-[10px] text-brand-600 hover:underline inline-flex items-center gap-0.5 mt-0.5"
                         >
                           <span>{c.website}</span>
                           <ExternalLink className="w-2.5 h-2.5" />

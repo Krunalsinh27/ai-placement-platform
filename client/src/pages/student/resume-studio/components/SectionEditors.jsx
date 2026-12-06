@@ -92,7 +92,7 @@ const SectionEditors = ({
           className="flex items-center justify-between p-4 bg-slate-50/70 border-b border-slate-100 cursor-pointer hover:bg-slate-100/70 transition"
         >
           <div className="flex items-center gap-2.5">
-            <User className="w-4 h-4 text-indigo-600" />
+            <User className="w-4 h-4 text-brand-600" />
             <h3 className="font-semibold text-xs text-slate-900 uppercase tracking-wider">
               Personal Information
             </h3>
@@ -114,7 +114,7 @@ const SectionEditors = ({
                   value={resumeData.contact?.fullName || ''}
                   onChange={(e) => handleContactChange('fullName', e.target.value)}
                   placeholder="e.g. John Doe"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -124,7 +124,7 @@ const SectionEditors = ({
                   value={resumeData.contact?.email || ''}
                   onChange={(e) => handleContactChange('email', e.target.value)}
                   placeholder="e.g. john@example.com"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -134,7 +134,7 @@ const SectionEditors = ({
                   value={resumeData.contact?.phone || ''}
                   onChange={(e) => handleContactChange('phone', e.target.value)}
                   placeholder="e.g. +91 9876543210"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -144,7 +144,7 @@ const SectionEditors = ({
                   value={resumeData.contact?.location || ''}
                   onChange={(e) => handleContactChange('location', e.target.value)}
                   placeholder="e.g. Mumbai, India"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -159,7 +159,7 @@ const SectionEditors = ({
                         value="short"
                         checked={resumeData.contact?.linkedinDisplay !== 'full'}
                         onChange={() => handleContactChange('linkedinDisplay', 'short')}
-                        className="text-indigo-600 focus:ring-0 text-[10px]"
+                        className="text-brand-600 focus:ring-0 text-[10px]"
                       />
                       <span>Short (LinkedIn)</span>
                     </label>
@@ -170,7 +170,7 @@ const SectionEditors = ({
                         value="full"
                         checked={resumeData.contact?.linkedinDisplay === 'full'}
                         onChange={() => handleContactChange('linkedinDisplay', 'full')}
-                        className="text-indigo-600 focus:ring-0 text-[10px]"
+                        className="text-brand-600 focus:ring-0 text-[10px]"
                       />
                       <span>Full URL</span>
                     </label>
@@ -181,7 +181,7 @@ const SectionEditors = ({
                   value={resumeData.contact?.linkedin || ''}
                   onChange={(e) => handleContactChange('linkedin', e.target.value)}
                   placeholder="https://linkedin.com/in/username"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                   data-testid="input-linkedin"
                 />
               </div>
@@ -197,7 +197,7 @@ const SectionEditors = ({
                         value="short"
                         checked={resumeData.contact?.githubDisplay !== 'full'}
                         onChange={() => handleContactChange('githubDisplay', 'short')}
-                        className="text-indigo-600 focus:ring-0 text-[10px]"
+                        className="text-brand-600 focus:ring-0 text-[10px]"
                       />
                       <span>Short (GitHub)</span>
                     </label>
@@ -208,7 +208,7 @@ const SectionEditors = ({
                         value="full"
                         checked={resumeData.contact?.githubDisplay === 'full'}
                         onChange={() => handleContactChange('githubDisplay', 'full')}
-                        className="text-indigo-600 focus:ring-0 text-[10px]"
+                        className="text-brand-600 focus:ring-0 text-[10px]"
                       />
                       <span>Full URL</span>
                     </label>
@@ -219,7 +219,7 @@ const SectionEditors = ({
                   value={resumeData.contact?.github || ''}
                   onChange={(e) => handleContactChange('github', e.target.value)}
                   placeholder="https://github.com/username"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                   data-testid="input-github"
                 />
               </div>
@@ -231,7 +231,7 @@ const SectionEditors = ({
                 value={resumeData.contact?.portfolio || ''}
                 onChange={(e) => handleContactChange('portfolio', e.target.value)}
                 placeholder="portfolio.dev"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
               />
             </div>
           </div>
@@ -277,10 +277,10 @@ const SectionEditors = ({
                   </button>
                 </div>
 
-                <Icon className="w-4 h-4 text-indigo-600" />
+                <Icon className="w-4 h-4 text-brand-600" />
                 <span
                   onClick={() => toggleOpen(sectionKey)}
-                  className="font-semibold text-xs text-slate-900 cursor-pointer hover:text-indigo-600"
+                  className="font-semibold text-xs text-slate-900 cursor-pointer hover:text-brand-600"
                 >
                   {meta.label}
                 </span>
@@ -327,9 +327,9 @@ const SectionEditors = ({
                           type="button"
                           onClick={() => onRequestSuggestion({ type: 'summary', originalText: resumeData.summary })}
                           disabled={isSuggesting}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-600 hover:text-indigo-800 disabled:opacity-50 transition"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-600 hover:text-brand-800 disabled:opacity-50 transition"
                         >
-                          <Sparkles className="w-3 h-3 text-indigo-500" />
+                          <Sparkles className="w-3 h-3 text-brand-500" />
                           Polish with AI
                         </button>
                       )}
@@ -339,7 +339,7 @@ const SectionEditors = ({
                       value={resumeData.summary || ''}
                       onChange={(e) => onChange({ ...resumeData, summary: e.target.value })}
                       placeholder="Concise overview of your technical background, competencies, and career goals..."
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                     />
                   </div>
                 )}
@@ -454,10 +454,10 @@ const SectionEditors = ({
                                       })
                                     }
                                     disabled={isSuggesting}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition disabled:opacity-50"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 transition disabled:opacity-50"
                                     title="Polish this bullet with AI"
                                   >
-                                    <Sparkles className="w-2.5 h-2.5 text-indigo-500" />
+                                    <Sparkles className="w-2.5 h-2.5 text-brand-500" />
                                     Polish Bullet #{bIdx + 1}
                                   </button>
                                 );
@@ -476,7 +476,7 @@ const SectionEditors = ({
                         ];
                         onChange({ ...resumeData, experience: newExp });
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-600 hover:bg-indigo-50 font-medium text-xs transition"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-brand-200 text-brand-600 hover:bg-brand-50 font-medium text-xs transition"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Experience
@@ -587,10 +587,10 @@ const SectionEditors = ({
                                       })
                                     }
                                     disabled={isSuggesting}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition disabled:opacity-50"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 transition disabled:opacity-50"
                                     title="Polish this bullet with AI"
                                   >
-                                    <Sparkles className="w-2.5 h-2.5 text-indigo-500" />
+                                    <Sparkles className="w-2.5 h-2.5 text-brand-500" />
                                     Polish Bullet #{bIdx + 1}
                                   </button>
                                 );
@@ -609,7 +609,7 @@ const SectionEditors = ({
                         ];
                         onChange({ ...resumeData, projects: newProj });
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-600 hover:bg-indigo-50 font-medium text-xs transition"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-brand-200 text-brand-600 hover:bg-brand-50 font-medium text-xs transition"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Project
@@ -705,7 +705,7 @@ const SectionEditors = ({
                         ];
                         onChange({ ...resumeData, education: newEdu });
                       }}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-indigo-200 text-indigo-600 hover:bg-indigo-50 font-medium text-xs transition"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-brand-200 text-brand-600 hover:bg-brand-50 font-medium text-xs transition"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Education

@@ -536,7 +536,7 @@ Requirements:
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
         <div className="text-center space-y-3">
-          <div className="w-9 h-9 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-9 h-9 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs text-slate-500 font-medium">Loading Resume AI Insights...</p>
         </div>
       </div>
@@ -551,8 +551,8 @@ Requirements:
           {/* Left: Title & File details */}
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
-                <Sparkles className="w-5 h-5 text-indigo-600" />
+              <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                <Sparkles className="w-5 h-5 text-brand-600" />
               </div>
               <div>
                 <h1 className="text-xl font-bold text-slate-900 leading-tight">
@@ -576,7 +576,7 @@ Requirements:
                   <button
                     type="button"
                     onClick={() => openResumeInNewTab('me', 'My Resume')}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:text-brand-800 cursor-pointer"
                   >
                     <span>View PDF</span>
                     <ExternalLink className="w-3 h-3" />
@@ -585,7 +585,7 @@ Requirements:
                   <button
                     type="button"
                     onClick={() => downloadResumePdf('me', resumeFilename || student?.resumeOriginalName || 'Resume.pdf')}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:text-brand-800 cursor-pointer"
                   >
                     <span>Download</span>
                     <Download className="w-3 h-3" />
@@ -636,7 +636,7 @@ Requirements:
 
             {/* Daily Quota Counter */}
             <div className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-              <strong className="text-indigo-600 font-bold">{dailyUsage.remaining}</strong> of{' '}
+              <strong className="text-brand-600 font-bold">{dailyUsage.remaining}</strong> of{' '}
               {dailyUsage.cap} analyses left today
             </div>
 
@@ -645,7 +645,7 @@ Requirements:
               type="button"
               onClick={handleParseResume}
               disabled={parsing || !hasResume}
-              className="inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
             >
               {parsing ? (
                 <>
@@ -753,7 +753,7 @@ Requirements:
                 <button
                   type="button"
                   onClick={handleUseSampleJd}
-                  className="text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer"
+                  className="text-brand-600 hover:text-brand-800 font-bold underline cursor-pointer"
                 >
                   Try Sample JD
                 </button>
@@ -769,7 +769,7 @@ Requirements:
               onChange={(e) => setJdInput(e.target.value.slice(0, 6000))}
               placeholder="Paste the target job description here (e.g. required skills, responsibilities, role details)..."
               rows={4}
-              className="w-full text-xs font-mono p-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all placeholder:text-slate-400"
+              className="w-full text-xs font-mono p-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all placeholder:text-slate-400"
             />
           </div>
         )}
@@ -790,7 +790,7 @@ Requirements:
               <select
                 value={selectedTargetDriveId}
                 onChange={(e) => setSelectedTargetDriveId(e.target.value)}
-                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all cursor-pointer"
+                className="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all cursor-pointer"
               >
                 <option value="">-- Choose an open placement drive --</option>
                 {drives.map((d) => (
@@ -808,7 +808,7 @@ Requirements:
           <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
             <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             <span>
-              Target analysis quota: <strong className="text-indigo-600 font-bold">{dailyUsage.analyze?.remaining ?? dailyUsage.analyzeRemaining ?? 10}</strong> of {dailyUsage.analyze?.cap ?? dailyUsage.analyzeCap ?? 10} remaining today.
+              Target analysis quota: <strong className="text-brand-600 font-bold">{dailyUsage.analyze?.remaining ?? dailyUsage.analyzeRemaining ?? 10}</strong> of {dailyUsage.analyze?.cap ?? dailyUsage.analyzeCap ?? 10} remaining today.
             </span>
           </div>
 
@@ -832,7 +832,7 @@ Requirements:
                   className="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   title="Force re-extraction of the job description bypassing cache"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 text-indigo-600 ${analyzingTarget ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 text-brand-600 ${analyzingTarget ? 'animate-spin' : ''}`} />
                   <span>Refresh JD</span>
                 </button>
               </div>
@@ -842,7 +842,7 @@ Requirements:
               type="button"
               onClick={() => handleAnalyzeTarget({ force: false })}
               disabled={analyzingTarget || profile?.status !== 'parsed'}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {analyzingTarget ? (
                 <>
@@ -851,7 +851,7 @@ Requirements:
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-200" />
+                  <Sparkles className="w-3.5 h-3.5 text-brand-200" />
                   <span>Analyze Target Job</span>
                 </>
               )}
@@ -893,7 +893,7 @@ Requirements:
                           targetAnalysis.atsScore >= 75
                             ? '#10b981'
                             : targetAnalysis.atsScore >= 50
-                            ? '#6366f1'
+                            ? '#1f9b94'
                             : '#f43f5e'
                         }
                         strokeWidth="9"
@@ -923,7 +923,7 @@ Requirements:
                     Score of your uploaded resume
                   </span>
                   <div className="flex flex-wrap items-center justify-center gap-1.5 mt-1.5">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-50 text-brand-700 border border-brand-200">
                       Target: {targetAnalysis.target?.title || 'Job Description'}
                     </span>
                     <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600">
@@ -1028,7 +1028,7 @@ Requirements:
                     </div>
                     <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-indigo-500 rounded-full transition-all duration-500"
+                        className="h-full bg-brand-500 rounded-full transition-all duration-500"
                         style={{
                           width: `${Math.min(100, ((targetAnalysis.breakdown?.structure || 0) / 15) * 100)}%`,
                         }}
@@ -1229,7 +1229,7 @@ Requirements:
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-slate-100 pb-2">
                   <div>
                     <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                      <Sparkles className="w-3.5 h-3.5 text-brand-600" />
                       <span>Suggested Bullet Rewrites</span>
                     </h3>
                     <p className="text-[11px] text-slate-500">
@@ -1265,15 +1265,15 @@ Requirements:
                         </div>
 
                         {/* Suggested */}
-                        <div className="p-2.5 bg-indigo-50/60 rounded-lg border border-indigo-200/80 text-xs relative group">
+                        <div className="p-2.5 bg-brand-50/60 rounded-lg border border-brand-200/80 text-xs relative group">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700">
                               Suggested Rewrite
                             </span>
                             <button
                               type="button"
                               onClick={() => handleCopyRewrite(rw.suggested, idx)}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold text-indigo-700 bg-white border border-indigo-200 hover:bg-indigo-100 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold text-brand-700 bg-white border border-brand-200 hover:bg-brand-100 transition-colors cursor-pointer"
                               title="Copy to clipboard"
                             >
                               {copiedIndex === idx ? (
@@ -1283,7 +1283,7 @@ Requirements:
                                 </>
                               ) : (
                                 <>
-                                  <Copy className="w-3 h-3 text-indigo-600" />
+                                  <Copy className="w-3 h-3 text-brand-600" />
                                   <span>Copy</span>
                                 </>
                               )}
@@ -1296,8 +1296,8 @@ Requirements:
                       </div>
 
                       {rw.why && (
-                        <div className="text-[11px] text-indigo-800 bg-indigo-50/80 px-2.5 py-1 rounded-md border border-indigo-100/80 flex items-center gap-1.5">
-                          <Info className="w-3 h-3 text-indigo-600 shrink-0" />
+                        <div className="text-[11px] text-brand-800 bg-brand-50/80 px-2.5 py-1 rounded-md border border-brand-100/80 flex items-center gap-1.5">
+                          <Info className="w-3 h-3 text-brand-600 shrink-0" />
                           <span><strong>Why this helps:</strong> {rw.why}</span>
                         </div>
                       )}
@@ -1312,7 +1312,7 @@ Requirements:
               <div className="space-y-3">
                 <div className="border-b border-slate-100 pb-2">
                   <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                    <ListOrdered className="w-3.5 h-3.5 text-indigo-600" />
+                    <ListOrdered className="w-3.5 h-3.5 text-brand-600" />
                     <span>Recommended Skill Learning Order</span>
                   </h3>
                   <p className="text-[11px] text-slate-500">
@@ -1327,7 +1327,7 @@ Requirements:
                       className="p-3 bg-white rounded-xl border border-slate-200/80 shadow-2xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-brand-100 text-brand-700 text-[11px] font-extrabold flex items-center justify-center shrink-0">
                           {idx + 1}
                         </span>
                         <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded-full truncate">
@@ -1442,7 +1442,7 @@ Requirements:
 
                               {/* Evidence: Used in N projects */}
                               {((sk.projectCount ?? projectCountMap[sk.name.toLowerCase().trim()]) > 0) && (
-                                <span className="text-[9px] font-medium px-1.5 py-0.2 bg-indigo-100 text-indigo-800 rounded">
+                                <span className="text-[9px] font-medium px-1.5 py-0.2 bg-brand-100 text-brand-800 rounded">
                                   used in {sk.projectCount ?? projectCountMap[sk.name.toLowerCase().trim()]} project{(sk.projectCount ?? projectCountMap[sk.name.toLowerCase().trim()]) > 1 ? 's' : ''}
                                 </span>
                               )}
@@ -1472,7 +1472,7 @@ Requirements:
                 value={newSkillInput}
                 onChange={(e) => setNewSkillInput(e.target.value)}
                 placeholder="Add skill (e.g. Docker, TypeScript, Microservices)..."
-                className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
               <button
                 type="submit"
@@ -1513,7 +1513,7 @@ Requirements:
 
             {/* Professional Summary */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-2">
-              <div className="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <FileText className="w-3.5 h-3.5" />
                 <span>Professional Summary</span>
               </div>
@@ -1528,7 +1528,7 @@ Requirements:
 
             {/* Education */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <GraduationCap className="w-4 h-4" />
                 <span>Education</span>
               </div>
@@ -1550,7 +1550,7 @@ Requirements:
 
             {/* Work Experience */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <Briefcase className="w-3.5 h-3.5" />
                 <span>Experience</span>
               </div>
@@ -1585,7 +1585,7 @@ Requirements:
 
             {/* Projects */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <Layers className="w-3.5 h-3.5" />
                 <span>Projects</span>
               </div>
@@ -1625,7 +1625,7 @@ Requirements:
 
             {/* Certifications */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-indigo-700 font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-brand-700 font-bold text-xs uppercase tracking-wider">
                 <Award className="w-3.5 h-3.5" />
                 <span>Certifications</span>
               </div>
@@ -1636,9 +1636,9 @@ Requirements:
                   {profile.certifications.map((cert, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-800 border border-brand-200"
                     >
-                      <Award className="w-3 h-3 text-indigo-600" />
+                      <Award className="w-3 h-3 text-brand-600" />
                       <span>{typeof cert === 'object' ? cert.title || cert.name : cert}</span>
                     </span>
                   ))}
@@ -1666,7 +1666,7 @@ Requirements:
               </div>
               <Link
                 to="/student/drives"
-                className="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5"
+                className="text-[11px] font-bold text-brand-600 hover:text-brand-800 flex items-center gap-0.5"
               >
                 <span>All Drives</span>
                 <ArrowRight className="w-3 h-3" />
@@ -1675,7 +1675,7 @@ Requirements:
 
             {loadingDrives ? (
               <div className="py-8 text-center text-xs text-slate-400">
-                <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                <div className="w-5 h-5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                 <span>Evaluating open drive alignment...</span>
               </div>
             ) : drives.length === 0 ? (
@@ -1717,7 +1717,7 @@ Requirements:
                               score >= 80
                                 ? 'bg-emerald-100 text-emerald-800'
                                 : score >= 60
-                                ? 'bg-indigo-100 text-indigo-800'
+                                ? 'bg-brand-100 text-brand-800'
                                 : score >= 40
                                 ? 'bg-amber-100 text-amber-800'
                                 : 'bg-slate-100 text-slate-600'
@@ -1767,7 +1767,7 @@ Requirements:
                             type="button"
                             onClick={() => handleApplyToDrive(drive._id)}
                             disabled={isApplying || drive.applicationsClosed}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold cursor-pointer disabled:opacity-50"
                           >
                             {isApplying ? 'Applying...' : 'Apply Now'}
                           </button>
@@ -1813,11 +1813,11 @@ Requirements:
                   {skillsToLearnNext.map(({ name, count }) => (
                     <span
                       key={name}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-800 border border-brand-200"
                     >
-                      <Sparkles className="w-3 h-3 text-indigo-500" />
+                      <Sparkles className="w-3 h-3 text-brand-500" />
                       <span>{name}</span>
-                      <span className="text-[10px] text-indigo-500 font-normal">
+                      <span className="text-[10px] text-brand-500 font-normal">
                         ({count} {count === 1 ? 'drive' : 'drives'})
                       </span>
                     </span>

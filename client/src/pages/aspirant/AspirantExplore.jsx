@@ -245,23 +245,23 @@ const AspirantExplore = () => {
       {/* 1. RECOMMENDED FOR YOU SECTION                                        */}
       {/* ===================================================================== */}
       {!hasPreferences ? (
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 to-indigo-100/60 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-brand-50 to-brand-100/60 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-sm shadow-indigo-600/30">
+            <div className="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shrink-0 shadow-sm shadow-brand-600/30">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-indigo-950">
+              <h3 className="text-sm font-bold text-brand-900">
                 Unlock Personalized College Recommendations
               </h3>
-              <p className="text-xs text-indigo-800/90 mt-0.5 max-w-xl">
+              <p className="text-xs text-brand-800/90 mt-0.5 max-w-xl">
                 Set your target disciplines, home state, and 12th stream to get customized rankings and verified placement highlights for your preferred branches.
               </p>
             </div>
           </div>
           <Link
             to="/aspirant/preferences"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shrink-0 transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shrink-0 transition-colors shadow-xs"
           >
             <span>Set Preferences</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -270,10 +270,10 @@ const AspirantExplore = () => {
       ) : (
         <div className="space-y-4">
           {/* Section Header & Toggles */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white rounded-2xl border border-indigo-100 shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-white rounded-2xl border border-brand-100 shadow-xs">
             <div>
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
+                <div className="w-6 h-6 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-xs">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
                 <h2 className="text-base font-bold text-slate-900 tracking-tight">
@@ -282,7 +282,7 @@ const AspirantExplore = () => {
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
                 Ranked by placement rate and compensation in your target branches:{' '}
-                <span className="font-semibold text-indigo-700">
+                <span className="font-semibold text-brand-700">
                   {preferences.interestedBranches.join(', ')}
                 </span>
                 {preferences.state && (
@@ -313,14 +313,14 @@ const AspirantExplore = () => {
 
               <label className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border cursor-pointer select-none transition-colors ${
                 showOnlyMyBranches
-                  ? 'bg-indigo-50 text-indigo-900 border-indigo-300 font-semibold'
+                  ? 'bg-brand-50 text-brand-900 border-brand-300 font-semibold'
                   : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
               }`}>
                 <input
                   type="checkbox"
                   checked={showOnlyMyBranches}
                   onChange={(e) => setShowOnlyMyBranches(e.target.checked)}
-                  className="rounded text-indigo-600 focus:ring-indigo-500 w-3.5 h-3.5"
+                  className="rounded text-brand-600 focus:ring-brand-500 w-3.5 h-3.5"
                 />
                 <span>Show only my branches</span>
               </label>
@@ -339,20 +339,20 @@ const AspirantExplore = () => {
 
           {/* In Your State Spotlight for colleges with too little branch data */}
           {inStateWithoutData.length > 0 && (
-            <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-950 uppercase tracking-wider">
-                <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+            <div className="p-4 rounded-2xl bg-brand-50/60 border border-brand-200/80 space-y-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-brand-900 uppercase tracking-wider">
+                <MapPin className="w-3.5 h-3.5 text-brand-600" />
                 <span>In Your State ({preferences.state})</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {inStateWithoutData.map((c) => (
                   <div
                     key={`instate-${c._id}`}
-                    className="bg-white p-3.5 rounded-xl border border-indigo-200 shadow-xs flex items-center justify-between gap-3"
+                    className="bg-white p-3.5 rounded-xl border border-brand-200 shadow-xs flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <span className="text-[10px] font-bold text-indigo-600 font-mono">
+                        <span className="text-[10px] font-bold text-brand-600 font-mono">
                           {c.code}
                         </span>
                         <span className="text-[10px] font-semibold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">
@@ -368,7 +368,7 @@ const AspirantExplore = () => {
                     </div>
                     <Link
                       to={`/placements/${c.code}`}
-                      className="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold inline-flex items-center gap-1 transition-colors"
+                      className="shrink-0 px-2.5 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold inline-flex items-center gap-1 transition-colors"
                     >
                       <span>View</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -382,7 +382,7 @@ const AspirantExplore = () => {
           {/* Recommendations Cards Grid */}
           {recLoading ? (
             <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400">
-              <div className="w-7 h-7 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+              <div className="w-7 h-7 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
               <p className="text-xs font-semibold">Calculating personalized branch recommendations...</p>
             </div>
           ) : visibleRecommendations.length === 0 ? (
@@ -411,7 +411,7 @@ const AspirantExplore = () => {
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap mb-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 font-mono">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 font-mono">
                               {c.code}
                             </span>
                             {c.isHomeState && (
@@ -455,7 +455,7 @@ const AspirantExplore = () => {
                             Your Target Disciplines
                           </span>
                           {c.hasSufficientData ? (
-                            <span className="text-xs font-bold text-indigo-600">
+                            <span className="text-xs font-bold text-brand-600">
                               Avg {c.avgBranchPlacementRate}% placed
                             </span>
                           ) : (
@@ -522,7 +522,7 @@ const AspirantExplore = () => {
                     <div className="px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs">
                       <Link
                         to={`/placements/${c.code}`}
-                        className="font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1"
+                        className="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1"
                       >
                         <span>Full Placement Details</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -568,7 +568,7 @@ const AspirantExplore = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by college name, code, city, or state..."
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -576,7 +576,7 @@ const AspirantExplore = () => {
               <select
                 value={stateFilter}
                 onChange={(e) => setStateFilter(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white font-medium"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white font-medium"
               >
                 <option value="">All States</option>
                 {INDIAN_STATES_AND_UTS.map((st) => {
@@ -594,7 +594,7 @@ const AspirantExplore = () => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white font-medium"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white font-medium"
               >
                 <option value="placementPercentage">Sort by Placement Rate</option>
                 <option value="averagePackage">Sort by Avg Package</option>
@@ -605,7 +605,7 @@ const AspirantExplore = () => {
 
             <button
               type="submit"
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
             >
               Search
             </button>
@@ -615,7 +615,7 @@ const AspirantExplore = () => {
         {/* Colleges Grid */}
         {loading ? (
           <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
-            <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs font-semibold">Loading college records...</p>
           </div>
         ) : colleges.length === 0 ? (
@@ -633,7 +633,7 @@ const AspirantExplore = () => {
                   <button
                     type="button"
                     onClick={() => setStateFilter('')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Clear filter
                   </button>
@@ -662,7 +662,7 @@ const AspirantExplore = () => {
                   <div className="p-5 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 font-mono">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 font-mono">
                           {c.code}
                         </span>
                         <h3 className="text-sm font-bold text-slate-900 truncate" title={c.name}>
@@ -724,7 +724,7 @@ const AspirantExplore = () => {
                       </div>
                       <div className="p-2 rounded-xl bg-slate-50 text-center">
                         <span className="text-[10px] text-slate-400 block">Avg Package</span>
-                        <span className="font-bold text-indigo-600">
+                        <span className="font-bold text-brand-600">
                           {typeof c.averagePackage === 'number'
                             ? `${c.averagePackage} LPA`
                             : renderMetric(c.averagePackage)}
@@ -745,7 +745,7 @@ const AspirantExplore = () => {
                   <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
                     <Link
                       to={`/placements/${c.code}`}
-                      className="font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1"
+                      className="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1"
                     >
                       <span>Full Placement Details</span>
                       <ChevronRight className="w-3.5 h-3.5" />

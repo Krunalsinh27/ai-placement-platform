@@ -248,7 +248,7 @@ export default function StudentInterviewRoom() {
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center animate-spin text-indigo-600 mb-4">
+        <div className="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center animate-spin text-brand-600 mb-4">
           <RefreshCw className="w-6 h-6" />
         </div>
         <h3 className="text-base font-bold text-slate-800">Entering Interview Room...</h3>
@@ -267,7 +267,7 @@ export default function StudentInterviewRoom() {
         </p>
         <Link
           to="/student/dashboard"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-md hover:bg-indigo-500"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-md hover:bg-brand-500"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to Dashboard</span>
@@ -325,7 +325,7 @@ export default function StudentInterviewRoom() {
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600">
+              <span className="text-[10px] font-black uppercase tracking-wider text-brand-600">
                 Candidate Interview Room
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
@@ -346,7 +346,7 @@ export default function StudentInterviewRoom() {
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 shadow-xs cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-indigo-600' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-brand-600' : ''}`} />
             <span>Sync</span>
           </button>
         </div>
@@ -388,7 +388,7 @@ export default function StudentInterviewRoom() {
               isCalledNow
                 ? 'bg-sky-50 border-sky-400 text-sky-900 ring-2 ring-sky-400/30 animate-pulse'
                 : effectiveCanJoin && !isCompleted
-                ? 'bg-indigo-50/70 border-indigo-300 text-indigo-900'
+                ? 'bg-brand-50/70 border-brand-300 text-brand-900'
                 : isCompleted
                 ? 'bg-emerald-50/50 border-emerald-200 text-emerald-800'
                 : 'bg-slate-50 border-slate-200 text-slate-400'
@@ -414,7 +414,7 @@ export default function StudentInterviewRoom() {
           <div
             className={`p-3.5 rounded-2xl border transition-all ${
               isCalledNow
-                ? 'bg-indigo-50 border-indigo-400 text-indigo-900 ring-2 ring-indigo-400/20'
+                ? 'bg-brand-50 border-brand-400 text-brand-900 ring-2 ring-brand-400/20'
                 : isCompleted
                 ? 'bg-emerald-50/50 border-emerald-200 text-emerald-800'
                 : 'bg-slate-50 border-slate-200 text-slate-400'
@@ -466,7 +466,7 @@ export default function StudentInterviewRoom() {
 
       {/* PROMINENT CALLED-IN / ACTION BANNER */}
       {isCalledNow && (
-        <div className="rounded-3xl bg-gradient-to-r from-sky-600 via-indigo-600 to-sky-700 p-6 text-white shadow-xl shadow-sky-900/10 animate-pulse">
+        <div className="rounded-3xl bg-gradient-to-r from-sky-600 via-brand-600 to-sky-700 p-6 text-white shadow-xl shadow-sky-900/10 animate-pulse">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
               <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl border border-white/30 shrink-0">
@@ -491,7 +491,7 @@ export default function StudentInterviewRoom() {
                 href={slot.meetingLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white text-indigo-700 text-sm font-black hover:bg-slate-50 transition-all shadow-md shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white text-brand-700 text-sm font-black hover:bg-slate-50 transition-all shadow-md shrink-0 cursor-pointer"
               >
                 <Video className="w-4 h-4" />
                 <span>Enter Meeting Room Now</span>
@@ -594,9 +594,9 @@ export default function StudentInterviewRoom() {
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Assessment Delivery</span>
                   <h3 className="text-xl font-black text-slate-900">{round.name} (Online Test)</h3>
                 </div>
-                <div className="p-3 bg-indigo-50 border border-indigo-200/80 rounded-2xl text-center sm:text-right">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">Duration</span>
-                  <span className="text-lg font-mono font-black text-indigo-900">{round.durationMinutes || 60} min</span>
+                <div className="p-3 bg-brand-50 border border-brand-200/80 rounded-2xl text-center sm:text-right">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 block">Duration</span>
+                  <span className="text-lg font-mono font-black text-brand-900">{round.durationMinutes || 60} min</span>
                 </div>
               </div>
 
@@ -637,7 +637,7 @@ export default function StudentInterviewRoom() {
                   type="button"
                   disabled={!isTestWindowOpen}
                   onClick={() => navigate(`/student/test/${round._id}`)}
-                  className="w-full py-3.5 rounded-2xl font-black text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed bg-indigo-600 hover:bg-indigo-700 text-white disabled:bg-slate-100 disabled:text-slate-400 disabled:border disabled:border-slate-200"
+                  className="w-full py-3.5 rounded-2xl font-black text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed bg-brand-600 hover:bg-brand-700 text-white disabled:bg-slate-100 disabled:text-slate-400 disabled:border disabled:border-slate-200"
                 >
                   <Play className="w-4 h-4" />
                   <span>
@@ -663,7 +663,7 @@ export default function StudentInterviewRoom() {
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Queue Position</span>
                   <div className="flex items-baseline gap-2">
                     <span className="text-3xl font-black text-slate-900">Queue #{slot.queueNumber}</span>
-                    <span className="text-xs font-bold text-indigo-600">({panel.name})</span>
+                    <span className="text-xs font-bold text-brand-600">({panel.name})</span>
                   </div>
                 </div>
 
@@ -672,14 +672,14 @@ export default function StudentInterviewRoom() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                     {isCalledNow ? 'Status' : 'Countdown to Slot'}
                   </span>
-                  <span className="text-xl font-mono font-black text-indigo-700">{timeRemaining}</span>
+                  <span className="text-xl font-mono font-black text-brand-700">{timeRemaining}</span>
                 </div>
               </div>
 
               {/* Candidates Ahead Alert */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-indigo-50/30 border border-slate-200/80 flex items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-brand-50/30 border border-slate-200/80 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-100/80 text-indigo-700 flex items-center justify-center font-black text-sm shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-700 flex items-center justify-center font-black text-sm shrink-0">
                     {candidatesAhead}
                   </div>
                   <div>
@@ -709,7 +709,7 @@ export default function StudentInterviewRoom() {
               <div className="pt-2 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Video className="w-4 h-4 text-indigo-600" />
+                    <Video className="w-4 h-4 text-brand-600" />
                     <h3 className="font-bold text-sm text-slate-900">
                       {isOffline ? 'In-Person Interview Venue' : 'Online Interview Meeting'}
                     </h3>
@@ -730,7 +730,7 @@ export default function StudentInterviewRoom() {
                 {isOffline ? (
                   <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+                      <MapPin className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                       <div className="space-y-1">
                         <div className="font-bold text-sm text-slate-900">
                           {round.venueOrLink || panel.venueOrLink || 'Campus Placement Center'}
@@ -744,21 +744,21 @@ export default function StudentInterviewRoom() {
                     <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-700 flex items-center justify-between gap-2">
                       <div>
                         <span className="font-semibold text-slate-500 block text-[10px] uppercase">Official Report-By Time</span>
-                        <span className="font-bold text-indigo-700 text-sm">{reportByTimeStr}</span>
+                        <span className="font-bold text-brand-700 text-sm">{reportByTimeStr}</span>
                       </div>
                       <span className="text-[11px] text-slate-500">(Scheduled slot: {formatISTTime(slot.startTime)} IST)</span>
                     </div>
 
-                    <div className="p-3.5 bg-indigo-50/60 rounded-xl border border-indigo-100 text-xs text-indigo-900 space-y-1">
+                    <div className="p-3.5 bg-brand-50/60 rounded-xl border border-brand-100 text-xs text-brand-900 space-y-1">
                       <span className="font-bold block">What to carry:</span>
-                      <p className="text-[11px] text-indigo-800">
+                      <p className="text-[11px] text-brand-800">
                         Please carry 2 printed copies of your updated resume, college ID card, government photo ID, and wear formal attire.
                       </p>
                     </div>
                   </div>
                 ) : (
                   /* Online external meeting section (NO IFRAME) */
-                  <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/20 border border-slate-200 space-y-4">
+                  <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-brand-50/20 border border-slate-200 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-0.5">
                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
@@ -791,7 +791,7 @@ export default function StudentInterviewRoom() {
                             href={slot.meetingLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
+                            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-black shadow-lg shadow-brand-600/25 transition-all cursor-pointer"
                           >
                             <Video className="w-4 h-4" />
                             <span>Join Meeting (Opens in New Tab)</span>
@@ -831,7 +831,7 @@ export default function StudentInterviewRoom() {
             <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-indigo-600" />
+                  <ShieldCheck className="w-5 h-5 text-brand-600" />
                   <div>
                     <h3 className="font-bold text-sm text-slate-900">Pre-Interview Hardware Verification</h3>
                     <p className="text-[11px] text-slate-500">Test your webcam and audio clarity before joining the panel</p>
@@ -841,7 +841,7 @@ export default function StudentInterviewRoom() {
                 {!isTestingMedia ? (
                   <button
                     onClick={startMediaTest}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors cursor-pointer border border-indigo-200/70"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition-colors cursor-pointer border border-brand-200/70"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     <span>Test Camera & Mic</span>
@@ -892,7 +892,7 @@ export default function StudentInterviewRoom() {
                         {/* Animated audio bar */}
                         <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700 p-0.5">
                           <div
-                            className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500 rounded-full transition-all duration-75"
+                            className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-brand-500 rounded-full transition-all duration-75"
                             style={{ width: `${micVolume}%` }}
                           />
                         </div>
@@ -916,13 +916,13 @@ export default function StudentInterviewRoom() {
 
           {/* COMPLETED EVALUATION FEEDBACK (IF AVAILABLE & SHARED) */}
           {evaluation && (
-            <div className="bg-white rounded-3xl border border-indigo-200 p-6 shadow-xs space-y-4">
+            <div className="bg-white rounded-3xl border border-brand-200 p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
                   <h3 className="font-bold text-sm text-slate-900">Interviewer Feedback & Score</h3>
                 </div>
-                <span className="text-sm font-black text-indigo-600">{evaluation.score}% Score</span>
+                <span className="text-sm font-black text-brand-600">{evaluation.score}% Score</span>
               </div>
 
               <div className="grid grid-cols-3 gap-3 text-center">
@@ -947,7 +947,7 @@ export default function StudentInterviewRoom() {
               </div>
 
               {evaluation.comments && (
-                <div className="p-4 bg-indigo-50/50 rounded-2xl border border-indigo-100 text-xs text-indigo-950 italic">
+                <div className="p-4 bg-brand-50/50 rounded-2xl border border-brand-100 text-xs text-brand-900 italic">
                   "{evaluation.comments}"
                 </div>
               )}
@@ -962,11 +962,11 @@ export default function StudentInterviewRoom() {
             <h3 className="font-bold text-xs uppercase tracking-wider text-slate-400">Scheduled Time (IST)</h3>
             <div className="space-y-2.5 text-xs text-slate-700">
               <div className="flex items-center gap-2.5 font-semibold text-slate-900">
-                <Calendar className="w-4 h-4 text-indigo-600" />
+                <Calendar className="w-4 h-4 text-brand-600" />
                 <span>{formatISTDateTime(slot.startTime).split(',')[0]}</span>
               </div>
               <div className="flex items-center gap-2.5 font-semibold text-slate-900">
-                <Clock className="w-4 h-4 text-indigo-600" />
+                <Clock className="w-4 h-4 text-brand-600" />
                 <span>
                   {formatISTTime(slot.startTime)} - {formatISTTime(slot.endTime)} IST
                 </span>
@@ -1009,7 +1009,7 @@ export default function StudentInterviewRoom() {
           {round.instructions && (
             <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                <Info className="w-4 h-4 text-indigo-500" />
+                <Info className="w-4 h-4 text-brand-500" />
                 <span>Round Instructions</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed italic bg-slate-50 p-3 rounded-xl border border-slate-100">
@@ -1021,7 +1021,7 @@ export default function StudentInterviewRoom() {
           {/* Company Brief Card */}
           <div className="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center font-bold text-indigo-600">
+              <div className="w-9 h-9 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center font-bold text-brand-600">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>

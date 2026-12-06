@@ -229,7 +229,7 @@ const ManagePlacements = () => {
               setBranchFilter(e.target.value);
               setPage(1);
             }}
-            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
           >
             {BRANCH_OPTIONS.map((b) => (
               <option key={b} value={b}>
@@ -245,7 +245,7 @@ const ManagePlacements = () => {
               setCompanyFilter(e.target.value);
               setPage(1);
             }}
-            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
           >
             <option value="ALL">All Companies</option>
             {companies.map((c) => (
@@ -264,7 +264,7 @@ const ManagePlacements = () => {
               setPage(1);
             }}
             placeholder="Batch Year..."
-            className="w-28 px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            className="w-28 px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
           />
 
           {/* Export Excel Button */}
@@ -282,7 +282,7 @@ const ManagePlacements = () => {
           <button
             onClick={handleExportPdf}
             disabled={exportingPdf}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition-colors disabled:opacity-60 cursor-pointer"
             title="Download PDF Summary Report"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ const ManagePlacements = () => {
         </div>
 
         <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold">
             <Award className="w-5 h-5" />
           </div>
           <div>

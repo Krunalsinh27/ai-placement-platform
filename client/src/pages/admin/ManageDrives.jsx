@@ -226,7 +226,7 @@ const ManageDrives = () => {
       header: 'Company & Role',
       accessor: (row) => (
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 font-bold flex items-center justify-center shrink-0">
             {row.company?.name?.charAt(0) || 'C'}
           </div>
           <div>
@@ -303,14 +303,14 @@ const ManageDrives = () => {
           </Link>
           <Link
             to={`/admin/applications?driveId=${row._id}`}
-            className="p-1.5 rounded-lg text-indigo-600 hover:bg-indigo-50 border border-indigo-200 transition-colors"
+            className="p-1.5 rounded-lg text-brand-600 hover:bg-brand-50 border border-brand-200 transition-colors"
             title="View Applicants"
           >
             <Users className="w-3.5 h-3.5" />
           </Link>
           <button
             onClick={() => handleOpenEditModal(row)}
-            className="p-1.5 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 border border-slate-200 transition-colors"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-brand-600 hover:bg-brand-50 border border-slate-200 transition-colors"
             title="Edit Drive"
           >
             <Pencil className="w-3.5 h-3.5" />
@@ -348,7 +348,7 @@ const ManageDrives = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            className="text-xs py-2 pl-3 pr-8 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="open">Open</option>
@@ -363,14 +363,14 @@ const ManageDrives = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search drive or company..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             />
           </div>
 
           {/* Add Drive Button */}
           <button
             onClick={handleOpenAddModal}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Create Drive</span>
@@ -413,7 +413,7 @@ const ManageDrives = () => {
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
               >
                 <option value="">Select a company</option>
                 {companies.map((c) => (
@@ -435,7 +435,7 @@ const ManageDrives = () => {
                 onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                 placeholder="e.g. Software Engineer"
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -452,7 +452,7 @@ const ManageDrives = () => {
                 onChange={(e) => setFormData({ ...formData, packageLpa: e.target.value })}
                 placeholder="e.g. 14.5"
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -467,7 +467,7 @@ const ManageDrives = () => {
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                 placeholder="e.g. Bengaluru / Pune"
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -484,7 +484,7 @@ const ManageDrives = () => {
                 value={formData.minCgpa}
                 onChange={(e) => setFormData({ ...formData, minCgpa: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -499,7 +499,7 @@ const ManageDrives = () => {
                 value={formData.maxBacklogs}
                 onChange={(e) => setFormData({ ...formData, maxBacklogs: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -513,7 +513,7 @@ const ManageDrives = () => {
                 value={formData.lastDateToApply}
                 onChange={(e) => setFormData({ ...formData, lastDateToApply: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
 
@@ -527,7 +527,7 @@ const ManageDrives = () => {
                 value={formData.driveDate}
                 onChange={(e) => setFormData({ ...formData, driveDate: e.target.value })}
                 required
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
             </div>
           </div>
@@ -543,7 +543,7 @@ const ManageDrives = () => {
                 value={formData.requiredSkills}
                 onChange={(e) => setFormData({ ...formData, requiredSkills: e.target.value })}
                 placeholder="e.g. React, Node.js, MongoDB"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
               <span className="text-[10px] text-slate-400">Comma-separated key skills</span>
             </div>
@@ -556,7 +556,7 @@ const ManageDrives = () => {
                 value={formData.preferredSkills}
                 onChange={(e) => setFormData({ ...formData, preferredSkills: e.target.value })}
                 placeholder="e.g. Docker, TypeScript, AWS"
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
               <span className="text-[10px] text-slate-400">Comma-separated bonus skills</span>
             </div>
@@ -577,7 +577,7 @@ const ManageDrives = () => {
                     onClick={() => handleToggleBranch(branch)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                       selected
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                        ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
                         : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -596,7 +596,7 @@ const ManageDrives = () => {
             <select
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
             >
               <option value="open">Open for applications</option>
               <option value="closed">Closed</option>
@@ -615,7 +615,7 @@ const ManageDrives = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors disabled:opacity-60 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white transition-colors disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? 'Saving...' : selectedDrive ? 'Update Drive' : 'Publish Drive'}
             </button>

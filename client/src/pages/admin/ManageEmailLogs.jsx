@@ -122,7 +122,7 @@ const ManageEmailLogs = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold">
               <Mail className="w-4 h-4" />
             </div>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Email Delivery Logs</h1>
@@ -137,7 +137,7 @@ const ManageEmailLogs = () => {
           disabled={loading}
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
         >
-          <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-indigo-600' : ''}`} />
+          <RotateCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-brand-600' : ''}`} />
           <span>Refresh</span>
         </button>
       </div>
@@ -151,7 +151,7 @@ const ManageEmailLogs = () => {
           }}
           className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
             statusFilter === 'all'
-              ? 'bg-indigo-50 border-indigo-200 shadow-xs ring-1 ring-indigo-500/20'
+              ? 'bg-brand-50 border-brand-200 shadow-xs ring-1 ring-brand-500/20'
               : 'bg-white border-slate-200 hover:bg-slate-50'
           }`}
         >
@@ -215,7 +215,7 @@ const ManageEmailLogs = () => {
               placeholder="Search by recipient email or subject..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
           <button
@@ -234,7 +234,7 @@ const ManageEmailLogs = () => {
               setTypeFilter(e.target.value);
               setPage(1);
             }}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+            className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
           >
             {EMAIL_TYPES.map((t) => (
               <option key={t.value} value={t.value}>
@@ -264,7 +264,7 @@ const ManageEmailLogs = () => {
                 <tr>
                   <td colSpan="6" className="py-12 text-center text-slate-400">
                     <div className="inline-flex items-center gap-2">
-                      <div className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
                       <span>Loading delivery records...</span>
                     </div>
                   </td>
@@ -352,7 +352,7 @@ const ManageEmailLogs = () => {
                           <button
                             onClick={() => handleResend(log._id, log.recipientEmail)}
                             disabled={resendingId === log._id}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold border border-indigo-200 transition-colors disabled:opacity-50 cursor-pointer text-xs"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold border border-brand-200 transition-colors disabled:opacity-50 cursor-pointer text-xs"
                             title="Retry sending this email immediately"
                           >
                             <RefreshCw

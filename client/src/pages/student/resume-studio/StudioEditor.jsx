@@ -367,7 +367,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-3" data-testid="editor-loading">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-600" />
         <p className="text-xs text-slate-500 font-medium">Loading Resume Builder...</p>
       </div>
     );
@@ -420,7 +420,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
           <button
             onClick={handleRestoreResume}
             disabled={isRestoring}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-xs transition flex items-center gap-1.5"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold shadow-xs transition flex items-center gap-1.5"
             data-testid="editor-restore-button"
           >
             {isRestoring ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
@@ -477,7 +477,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
           {(error.includes('Server error') || error.includes('Network error') || error.includes('retrieved')) && (
             <button
               onClick={() => fetchDoc()}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-xs transition"
+              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold shadow-xs transition"
               data-testid="editor-error-retry-button"
             >
               Try Again
@@ -510,7 +510,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Resume Title"
-              className="text-base font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none transition px-1 py-0.5 truncate max-w-[240px] sm:max-w-md"
+              className="text-base font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-brand-500 focus:outline-none transition px-1 py-0.5 truncate max-w-[240px] sm:max-w-md"
             />
           </div>
         </div>
@@ -537,7 +537,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
           <div className="flex items-center gap-1.5 text-xs text-slate-500 px-2 select-none" data-testid="save-status">
             {isSaving ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-600" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-600" />
                 <span className="text-slate-600 font-medium">Saving...</span>
               </>
             ) : isDirty ? (
@@ -571,7 +571,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
                   ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
                   : reviews[0]?.status === 'approved'
                   ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                  : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
+                  : 'bg-brand-50 text-brand-700 border-brand-200 hover:bg-brand-100'
               }`}
               title="View feedback from your placement officer"
             >
@@ -590,7 +590,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition"
               title="Switch to Step-by-Step Wizard mode"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <Sparkles className="w-3.5 h-3.5 text-brand-600" />
               <span className="hidden sm:inline">Wizard</span>
             </button>
           )}
@@ -623,7 +623,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
           <button
             onClick={handleExportPdf}
             disabled={isExporting}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-xs disabled:opacity-50 transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold shadow-xs disabled:opacity-50 transition"
           >
             {isExporting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -692,7 +692,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
           <div className="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] shadow-2xl flex flex-col overflow-hidden border border-slate-200">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-indigo-600" />
+                <MessageSquare className="w-4 h-4 text-brand-600" />
                 <h3 className="text-sm font-bold text-slate-900">TPO Resume Feedback</h3>
               </div>
               <button
@@ -757,7 +757,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
       {/* Floating AI Generating Indicator */}
       {isSuggesting && (
         <div className="fixed bottom-6 right-6 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-pulse border border-slate-700">
-          <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+          <Loader2 className="w-4 h-4 animate-spin text-brand-400" />
           <span>Generating grounded AI suggestion...</span>
         </div>
       )}
@@ -769,7 +769,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
             {/* Header */}
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-xl bg-indigo-100 text-indigo-700">
+                <div className="p-1.5 rounded-xl bg-brand-100 text-brand-700">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
@@ -793,8 +793,8 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
             {/* Body */}
             <div className="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
               {activeSuggestion.explanation && (
-                <div className="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100 text-indigo-900 text-xs flex items-start gap-2">
-                  <Sparkles className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                <div className="p-3 bg-brand-50/60 rounded-xl border border-brand-100 text-brand-900 text-xs flex items-start gap-2">
+                  <Sparkles className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold">Why this change: </span>
                     {activeSuggestion.explanation}
@@ -855,7 +855,7 @@ const StudioEditor = ({ initialResume, initialLoading, initialError } = {}) => {
               <button
                 type="button"
                 onClick={handleAcceptSuggestion}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-xs shadow-sm transition flex items-center gap-1.5"
+                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl font-semibold text-xs shadow-sm transition flex items-center gap-1.5"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 Accept & Apply

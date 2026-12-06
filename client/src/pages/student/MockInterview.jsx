@@ -370,10 +370,10 @@ const MockInterview = () => {
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-16">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden border border-indigo-900/40">
+      <div className="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 rounded-2xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden border border-brand-900/40">
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-medium border border-indigo-500/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-medium border border-brand-500/30">
               <Bot className="w-3.5 h-3.5" />
               <span>AI Technical & Behavioral Placement Simulator</span>
             </div>
@@ -385,7 +385,7 @@ const MockInterview = () => {
 
           {/* Daily Quota Indicator */}
           <div className="bg-slate-800/80 backdrop-blur border border-slate-700/80 rounded-xl p-4 flex items-center gap-4 min-w-[210px] shadow-sm">
-            <div className="w-10 h-10 rounded-lg bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+            <div className="w-10 h-10 rounded-lg bg-brand-600/30 border border-brand-500/40 flex items-center justify-center text-brand-400">
               <Target className="w-5 h-5" />
             </div>
             <div>
@@ -406,7 +406,7 @@ const MockInterview = () => {
             onClick={() => setActiveTab('interview')}
             className={`pb-4 text-sm font-semibold transition-colors flex items-center gap-2 border-b-2 ${
               activeTab === 'interview'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-brand-600 text-brand-600'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
@@ -417,7 +417,7 @@ const MockInterview = () => {
             onClick={() => setActiveTab('history')}
             className={`pb-4 text-sm font-semibold transition-colors flex items-center gap-2 border-b-2 ${
               activeTab === 'history'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-brand-600 text-brand-600'
                 : 'border-transparent text-slate-500 hover:text-slate-700'
             }`}
           >
@@ -472,7 +472,7 @@ const MockInterview = () => {
                       onClick={() => setTargetRole(role)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                         targetRole === role
-                          ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
+                          ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30'
                           : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
@@ -486,7 +486,7 @@ const MockInterview = () => {
                     value={targetRole}
                     onChange={(e) => setTargetRole(e.target.value)}
                     placeholder="Or enter a custom role (e.g. Cloud Security Analyst, Machine Learning Intern)"
-                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -507,7 +507,7 @@ const MockInterview = () => {
                       const d = drives.find((item) => item._id === e.target.value);
                       if (d?.role) setTargetRole(d.role);
                     }}
-                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white text-slate-800"
+                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white text-slate-800"
                   >
                     <option value="">-- No Drive Linked (General Preparation) --</option>
                     {drives.map((d) => (
@@ -529,7 +529,7 @@ const MockInterview = () => {
                   <select
                     value={interviewType}
                     onChange={(e) => setInterviewType(e.target.value)}
-                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     <option value="mixed">Mixed (Technical + CS + Behavioral)</option>
                     <option value="technical">Technical & System Architecture</option>
@@ -546,7 +546,7 @@ const MockInterview = () => {
                   <select
                     value={difficulty}
                     onChange={(e) => setDifficulty(e.target.value)}
-                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     <option value="beginner">Beginner (Foundational / Fresher)</option>
                     <option value="intermediate">Intermediate (Standard Campus Tier)</option>
@@ -562,7 +562,7 @@ const MockInterview = () => {
                   <select
                     value={questionCount}
                     onChange={(e) => setQuestionCount(e.target.value)}
-                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white"
+                    className="w-full text-sm border border-slate-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     <option value="3">3 Questions (Quick 10-min Sprint)</option>
                     <option value="5">5 Questions (Standard Simulation)</option>
@@ -581,7 +581,7 @@ const MockInterview = () => {
                 <button
                   onClick={handleStartInterview}
                   disabled={isStarting || quota.remaining <= 0}
-                  className="w-full sm:w-auto px-8 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-semibold rounded-xl transition-all shadow-md shadow-indigo-600/30 flex items-center justify-center gap-2 text-sm"
+                  className="w-full sm:w-auto px-8 py-3 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white font-semibold rounded-xl transition-all shadow-md shadow-brand-600/30 flex items-center justify-center gap-2 text-sm"
                 >
                   {isStarting ? (
                     <>
@@ -607,7 +607,7 @@ const MockInterview = () => {
               {/* Progress & Header Bar */}
               <div className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                  <div className="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-sm">
                     {currentQuestionIdx + 1}
                   </div>
                   <div>
@@ -624,7 +624,7 @@ const MockInterview = () => {
                 <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
                   <div className="w-32 bg-slate-100 rounded-full h-2 overflow-hidden">
                     <div
-                      className="bg-indigo-600 h-2 transition-all duration-300"
+                      className="bg-brand-600 h-2 transition-all duration-300"
                       style={{
                         width: `${((currentQuestionIdx + 1) / currentSession.questions.length) * 100}%`,
                       }}
@@ -641,7 +641,7 @@ const MockInterview = () => {
               {/* Question Card */}
               <div className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200">
                     {currentSession.questions[currentQuestionIdx]?.category || 'Technical'}
                   </span>
                   {currentSession.questions[currentQuestionIdx]?.competency && (
@@ -680,7 +680,7 @@ const MockInterview = () => {
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
                         isListening
                           ? 'bg-rose-500 text-white animate-pulse shadow-sm shadow-rose-500/30'
-                          : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200'
+                          : 'bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200'
                       }`}
                     >
                       {isListening ? (
@@ -703,7 +703,7 @@ const MockInterview = () => {
                   value={studentAnswer}
                   onChange={(e) => setStudentAnswer(e.target.value)}
                   placeholder="Type your structured answer here, or click 'Voice Input' to dictate in real time..."
-                  className="w-full text-sm border border-slate-300 rounded-xl p-4 focus:ring-2 focus:ring-indigo-500 focus:outline-none leading-relaxed text-slate-800 resize-y"
+                  className="w-full text-sm border border-slate-300 rounded-xl p-4 focus:ring-2 focus:ring-brand-500 focus:outline-none leading-relaxed text-slate-800 resize-y"
                 />
 
                 <div className="flex items-center justify-between text-xs text-slate-400">
@@ -715,7 +715,7 @@ const MockInterview = () => {
                   <button
                     onClick={handleSubmitAnswer}
                     disabled={isSubmitting || !studentAnswer.trim()}
-                    className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-sm font-semibold rounded-xl transition-all shadow-sm shadow-indigo-600/30 flex items-center gap-2"
+                    className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white text-sm font-semibold rounded-xl transition-all shadow-sm shadow-brand-600/30 flex items-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
@@ -741,7 +741,7 @@ const MockInterview = () => {
             <div className="space-y-6">
               {/* Question Recap */}
               <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 space-y-2">
-                <div className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-brand-400 uppercase tracking-wider">
                   Evaluated Question {currentQuestionIdx + 1}
                 </div>
                 <div className="text-base font-medium">
@@ -753,7 +753,7 @@ const MockInterview = () => {
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div className="bg-white rounded-xl border border-slate-200 p-4 text-center space-y-1 shadow-sm">
                   <div className="text-xs text-slate-500 font-medium">Overall</div>
-                  <div className="text-2xl font-bold text-indigo-600">
+                  <div className="text-2xl font-bold text-brand-600">
                     {latestEvaluation.score?.overall || 0}%
                   </div>
                 </div>
@@ -787,7 +787,7 @@ const MockInterview = () => {
               {latestEvaluation.starEvaluation && (
                 <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
                   <div className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                    <Target className="w-4 h-4 text-indigo-600" />
+                    <Target className="w-4 h-4 text-brand-600" />
                     <span>STAR Methodology Alignment</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
@@ -842,7 +842,7 @@ const MockInterview = () => {
                   className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-indigo-600" />
+                    <BookOpen className="w-4 h-4 text-brand-600" />
                     <span className="text-sm font-semibold text-slate-900">
                       View Benchmark Sample Answer
                     </span>
@@ -855,7 +855,7 @@ const MockInterview = () => {
                 </button>
 
                 {showSampleAnswer && (
-                  <div className="p-6 pt-2 bg-indigo-50/40 border-t border-slate-100 text-sm text-slate-800 leading-relaxed">
+                  <div className="p-6 pt-2 bg-brand-50/40 border-t border-slate-100 text-sm text-slate-800 leading-relaxed">
                     <SafeMarkdown content={latestEvaluation.sampleAnswer} />
                   </div>
                 )}
@@ -865,7 +865,7 @@ const MockInterview = () => {
               <div className="flex items-center justify-end gap-3 pt-2">
                 <button
                   onClick={handleNextQuestion}
-                  className="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-indigo-600/30 flex items-center gap-2 text-sm"
+                  className="px-8 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl transition-all shadow-md shadow-brand-600/30 flex items-center gap-2 text-sm"
                 >
                   <span>
                     {currentQuestionIdx + 1 < currentSession.questions.length
@@ -899,11 +899,11 @@ const MockInterview = () => {
                     </p>
                   </div>
 
-                  <div className="bg-indigo-50/80 border border-indigo-100 rounded-2xl px-6 py-4 text-center">
-                    <div className="text-xs font-semibold text-indigo-700 uppercase tracking-wider">
+                  <div className="bg-brand-50/80 border border-brand-100 rounded-2xl px-6 py-4 text-center">
+                    <div className="text-xs font-semibold text-brand-700 uppercase tracking-wider">
                       Overall Score
                     </div>
-                    <div className="text-3xl font-extrabold text-indigo-600">
+                    <div className="text-3xl font-extrabold text-brand-600">
                       {currentSession.scores?.overall || 0}%
                     </div>
                   </div>
@@ -989,8 +989,8 @@ const MockInterview = () => {
                 currentSession.feedback.improvementPlan.length > 0 && (
                   <div className="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
                     <div className="space-y-1">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">
-                        <Calendar className="w-3.5 h-3.5 text-indigo-600" />
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold">
+                        <Calendar className="w-3.5 h-3.5 text-brand-600" />
                         <span>Targeted Action Roadmap</span>
                       </div>
                       <h3 className="text-lg font-bold text-slate-900">
@@ -1009,7 +1009,7 @@ const MockInterview = () => {
                           onClick={() => setSelectedReportDay(p.day)}
                           className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
                             selectedReportDay === p.day
-                              ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
+                              ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30'
                               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                           }`}
                         >
@@ -1027,7 +1027,7 @@ const MockInterview = () => {
                       return (
                         <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 space-y-4">
                           <div>
-                            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
+                            <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">
                               Day {activeDayObj.day} Focus
                             </span>
                             <h4 className="text-base font-bold text-slate-900 mt-0.5">
@@ -1048,7 +1048,7 @@ const MockInterview = () => {
                                   key={tIdx}
                                   className="p-3 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 flex items-start gap-3 shadow-xs"
                                 >
-                                  <div className="w-5 h-5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                                  <div className="w-5 h-5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
                                     {tIdx + 1}
                                   </div>
                                   <span className="leading-relaxed">{task}</span>
@@ -1115,8 +1115,8 @@ const MockInterview = () => {
                               <span className="font-semibold text-slate-700 block mb-1">Your Answer:</span>
                               <p className="text-slate-800 whitespace-pre-wrap">{ans.answer}</p>
                             </div>
-                            <div className="p-3 bg-indigo-50/40 rounded-xl border border-indigo-100">
-                              <span className="font-semibold text-indigo-900 block mb-1">Assessor Feedback:</span>
+                            <div className="p-3 bg-brand-50/40 rounded-xl border border-brand-100">
+                              <span className="font-semibold text-brand-900 block mb-1">Assessor Feedback:</span>
                               <p className="text-slate-800">{ans.feedback}</p>
                             </div>
                             {ans.sampleAnswer && (
@@ -1140,7 +1140,7 @@ const MockInterview = () => {
                     setStage('setup');
                     setCurrentSession(null);
                   }}
-                  className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition-all shadow-sm shadow-indigo-600/30 flex items-center gap-2"
+                  className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs transition-all shadow-sm shadow-brand-600/30 flex items-center gap-2"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Start New Practice Session</span>
@@ -1173,7 +1173,7 @@ const MockInterview = () => {
 
           {loadingHistory ? (
             <div className="py-16 text-center text-slate-400 space-y-3">
-              <Loader2 className="w-8 h-8 animate-spin mx-auto text-indigo-500" />
+              <Loader2 className="w-8 h-8 animate-spin mx-auto text-brand-500" />
               <p className="text-xs">Loading past interview records...</p>
             </div>
           ) : historySessions.length === 0 ? (
@@ -1188,7 +1188,7 @@ const MockInterview = () => {
                   setActiveTab('interview');
                   setStage('setup');
                 }}
-                className="mt-2 px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold"
+                className="mt-2 px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold"
               >
                 Start Your First Session
               </button>

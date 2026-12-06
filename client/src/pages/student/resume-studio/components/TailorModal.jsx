@@ -264,7 +264,7 @@ const TailorModal = ({
                 onClick={() => setTargetMode('drive')}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition ${
                   targetMode === 'drive'
-                    ? 'bg-white text-indigo-700 shadow-xs'
+                    ? 'bg-white text-brand-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -276,7 +276,7 @@ const TailorModal = ({
                 onClick={() => setTargetMode('paste')}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition ${
                   targetMode === 'paste'
-                    ? 'bg-white text-indigo-700 shadow-xs'
+                    ? 'bg-white text-brand-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -293,7 +293,7 @@ const TailorModal = ({
                 </label>
                 {loadingDrives ? (
                   <div className="flex items-center gap-2 p-4 text-xs text-slate-500">
-                    <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+                    <Loader2 className="w-4 h-4 animate-spin text-brand-600" />
                     Loading available campus drives...
                   </div>
                 ) : drives.length === 0 ? (
@@ -310,7 +310,7 @@ const TailorModal = ({
                           onClick={() => setSelectedDriveId(d._id)}
                           className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-3 ${
                             isSelected
-                              ? 'border-indigo-600 bg-indigo-50/50 shadow-xs'
+                              ? 'border-brand-600 bg-brand-50/50 shadow-xs'
                               : 'border-slate-200 hover:border-slate-300 bg-white'
                           }`}
                         >
@@ -333,7 +333,7 @@ const TailorModal = ({
                           <div
                             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                               isSelected
-                                ? 'border-indigo-600 bg-indigo-600 text-white'
+                                ? 'border-brand-600 bg-brand-600 text-white'
                                 : 'border-slate-300'
                             }`}
                           >
@@ -358,18 +358,18 @@ const TailorModal = ({
                   value={customJdText}
                   onChange={(e) => setCustomJdText(e.target.value)}
                   placeholder="Paste the target job description or requirements here... (e.g. roles, responsibilities, required skills, preferred qualifications)"
-                  className="w-full p-3.5 border border-slate-300 rounded-2xl text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full p-3.5 border border-slate-300 rounded-2xl text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
             )}
 
             {/* Honesty & Anti-Hallucination Guarantees Callout */}
-            <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-900 space-y-1">
+            <div className="p-4 rounded-2xl bg-brand-50/70 border border-brand-100 text-xs text-brand-900 space-y-1">
               <div className="font-bold flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+                <CheckCircle2 className="w-4 h-4 text-brand-600" />
                 Truthful & Grounded Tailoring Guarantees
               </div>
-              <p className="text-[11px] text-indigo-800 leading-relaxed">
+              <p className="text-[11px] text-brand-800 leading-relaxed">
                 The tailoring engine strictly never invents companies, dates, degrees, or tools. It reorders skills and projects to match target requirements, replaces passive verbs with active verbs, and inserts quantifiable metric placeholders for you to fill with your real numbers.
               </p>
             </div>
@@ -382,7 +382,7 @@ const TailorModal = ({
         {step === 'review' && tailorResult && (
           <div className="flex-1 overflow-hidden flex flex-col">
             {/* Target Role & Match Score Banner */}
-            <div className="px-5 py-3 bg-gradient-to-r from-purple-50 to-indigo-50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="px-5 py-3 bg-gradient-to-r from-brand-50 to-brand-50 border-b border-purple-100 flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700">
                   Target Posting

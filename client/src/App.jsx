@@ -90,13 +90,13 @@ const RootRedirect = () => {
     if (isWakingUp) {
       return (
         <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-6 text-white text-center">
-          <div className="w-16 h-16 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-6" />
+          <div className="w-16 h-16 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-6" />
           <h2 className="text-2xl font-bold tracking-tight mb-2">Server is starting, please wait...</h2>
           <p className="text-sm text-slate-400 max-w-md mb-4">
             The server is initializing services. Reconnecting automatically...
           </p>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-700/50 text-xs text-indigo-300">
-            <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-900/80 border border-brand-700/50 text-xs text-brand-300">
+            <span className="w-2 h-2 rounded-full bg-brand-400 animate-ping" />
             Connecting to server
           </div>
         </div>
@@ -134,7 +134,7 @@ const RootRedirect = () => {
 
 const RouteSuspenseFallback = () => (
   <div className="min-h-[50vh] flex items-center justify-center p-6" role="status" aria-label="Loading page">
-    <div className="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+    <div className="w-8 h-8 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
   </div>
 );
 

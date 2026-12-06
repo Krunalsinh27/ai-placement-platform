@@ -105,7 +105,7 @@ const PublicCollegeDetail = () => {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
           <p className="text-slate-600 text-sm font-medium">Loading placement records...</p>
         </div>
       </div>
@@ -123,7 +123,7 @@ const PublicCollegeDetail = () => {
           </p>
           <Link
             to="/placements"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-xl text-xs font-semibold"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Colleges</span>
@@ -142,7 +142,7 @@ const PublicCollegeDetail = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           <Link
             to="/placements"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-brand-600 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Colleges</span>
@@ -150,7 +150,7 @@ const PublicCollegeDetail = () => {
 
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
           >
             <span>Portal Sign In</span>
           </Link>
@@ -158,10 +158,10 @@ const PublicCollegeDetail = () => {
       </header>
 
       {/* College Profile Banner */}
-      <section className="bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 text-white py-12 px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-b from-brand-900 via-slate-900 to-slate-950 text-white py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-300 text-xs font-semibold font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-semibold font-mono">
               <span>{college.code}</span>
               {college.accreditation && <span>• {college.accreditation}</span>}
             </div>
@@ -235,7 +235,7 @@ const PublicCollegeDetail = () => {
                 {renderMetric(overview.students)}
               </h3>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
@@ -285,7 +285,7 @@ const PublicCollegeDetail = () => {
           {/* Branch Breakdown */}
           <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-indigo-600" />
+              <Layers className="w-4 h-4 text-brand-600" />
               <h2 className="text-sm font-bold text-slate-900">Branch Placement Distribution</h2>
             </div>
 
@@ -311,7 +311,7 @@ const PublicCollegeDetail = () => {
                     }}
                   />
                   <Bar dataKey="Students" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Placed" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Placed" fill="#167e7b" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -345,7 +345,7 @@ const PublicCollegeDetail = () => {
           {/* Year-over-Year Progression */}
           <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-indigo-600" />
+              <Calendar className="w-4 h-4 text-brand-600" />
               <h2 className="text-sm font-bold text-slate-900">Graduating Batch Year Trends</h2>
             </div>
 

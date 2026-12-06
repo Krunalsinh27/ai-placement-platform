@@ -602,8 +602,8 @@ const AssistantChat = ({ role: propRole = null }) => {
       return (
         <div className="mt-4 p-4 rounded-xl bg-slate-900 border border-slate-700 text-white shadow-lg">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-400" /> Department Breakdown
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-300 flex items-center gap-1.5">
+              <TrendingUp className="w-3.5 h-3.5 text-brand-400" /> Department Breakdown
             </span>
           </div>
           <div className="h-56 w-full">
@@ -617,7 +617,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                   itemStyle={{ color: '#f8fafc', fontSize: '12px' }}
                 />
                 <Bar dataKey="total" fill="#64748b" name="Total Students" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="placed" fill="#6366f1" name="Placed" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="placed" fill="#1f9b94" name="Placed" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -627,7 +627,7 @@ const AssistantChat = ({ role: propRole = null }) => {
 
     if ((tool === 'driveFunnel' || tool === 'myDriveFunnel') && typeof data === 'object') {
       const stages = [
-        { label: 'Applied', val: data.applied ?? 0, bg: 'bg-indigo-950/80 text-indigo-300 border-indigo-800/60' },
+        { label: 'Applied', val: data.applied ?? 0, bg: 'bg-brand-900/80 text-brand-300 border-brand-800/60' },
         { label: 'Shortlisted', val: data.shortlisted ?? 0, bg: 'bg-sky-950/80 text-sky-300 border-sky-800/60' },
         { label: 'Interview', val: data.interview ?? 0, bg: 'bg-amber-950/80 text-amber-300 border-amber-800/60' },
         { label: 'Selected', val: data.accepted ?? data.selected ?? 0, bg: 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60' },
@@ -635,8 +635,8 @@ const AssistantChat = ({ role: propRole = null }) => {
 
       return (
         <div className="mt-4 p-4 rounded-xl bg-slate-900 border border-slate-700 text-white shadow-lg">
-          <span className="text-xs font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5 mb-3">
-            <Layers className="w-3.5 h-3.5 text-indigo-400" /> Recruitment Funnel
+          <span className="text-xs font-semibold uppercase tracking-wider text-brand-300 flex items-center gap-1.5 mb-3">
+            <Layers className="w-3.5 h-3.5 text-brand-400" /> Recruitment Funnel
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {stages.map((stg) => (
@@ -665,18 +665,18 @@ const AssistantChat = ({ role: propRole = null }) => {
       label: 'Recruiter Hiring & Pipeline Assistant',
     },
     tpo: {
-      badge: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30',
-      heroGrad: 'from-indigo-600 to-blue-700',
+      badge: 'bg-brand-500/10 text-brand-300 border-brand-500/30',
+      heroGrad: 'from-brand-600 to-blue-700',
       label: 'University TPO Placement Intelligence',
     },
     superadmin: {
       badge: 'bg-purple-500/10 text-purple-300 border-purple-500/30',
-      heroGrad: 'from-purple-600 to-indigo-700',
+      heroGrad: 'from-brand-600 to-brand-700',
       label: 'Superadmin Multi-Campus Assistant',
     },
   }[activeRole] || {
-    badge: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30',
-    heroGrad: 'from-indigo-600 to-blue-700',
+    badge: 'bg-brand-500/10 text-brand-300 border-brand-500/30',
+    heroGrad: 'from-brand-600 to-blue-700',
     label: 'AI Placement Assistant',
   };
 
@@ -700,7 +700,7 @@ const AssistantChat = ({ role: propRole = null }) => {
         <div className="p-3 border-b border-slate-800 flex items-center justify-between flex-shrink-0">
           <button
             onClick={handleNewChat}
-            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-md active:scale-95"
+            className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-all shadow-md active:scale-95"
           >
             <Plus className="w-4 h-4" /> New Chat
           </button>
@@ -715,7 +715,7 @@ const AssistantChat = ({ role: propRole = null }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search conversations..."
-              className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors"
               aria-label="Search conversation history"
             />
             {searchQuery && (
@@ -741,7 +741,7 @@ const AssistantChat = ({ role: propRole = null }) => {
             conversationGroups.map((group) => (
               <div key={group.key} className="space-y-1">
                 <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 select-none flex items-center gap-1.5">
-                  {group.key === 'pinned' && <Pin className="w-3 h-3 text-indigo-400 inline" />}
+                  {group.key === 'pinned' && <Pin className="w-3 h-3 text-brand-400 inline" />}
                   <span>{group.label}</span>
                 </div>
                 {group.items.map((c) => {
@@ -756,9 +756,9 @@ const AssistantChat = ({ role: propRole = null }) => {
                       onClick={() => !isEditing && selectConversation(c.conversationId)}
                       className={`group relative flex items-center justify-between p-2 rounded-xl cursor-pointer text-xs transition-all ${
                         isActive
-                          ? 'bg-indigo-600/20 text-indigo-200 font-medium border border-indigo-500/30'
+                          ? 'bg-brand-600/20 text-brand-200 font-medium border border-brand-500/30'
                           : 'text-slate-300 hover:bg-slate-800/60 border border-transparent'
-                      } ${c.isNewTitle ? 'animate-pulse bg-indigo-500/10' : ''}`}
+                      } ${c.isNewTitle ? 'animate-pulse bg-brand-500/10' : ''}`}
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' && !isEditing) {
@@ -768,7 +768,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                     >
                       <div className="flex items-center gap-2 truncate flex-1 mr-1 min-w-0">
                         {c.pinned ? (
-                          <Pin className="w-3.5 h-3.5 flex-shrink-0 text-indigo-400" />
+                          <Pin className="w-3.5 h-3.5 flex-shrink-0 text-brand-400" />
                         ) : (
                           <MessageSquare className="w-3.5 h-3.5 flex-shrink-0 text-slate-400" />
                         )}
@@ -791,7 +791,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                             onBlur={() => handleSaveRename(c.conversationId)}
                             onClick={(e) => e.stopPropagation()}
                             maxLength={60}
-                            className="flex-1 bg-slate-950 border border-indigo-500 rounded px-1.5 py-0.5 text-xs text-white focus:outline-none"
+                            className="flex-1 bg-slate-950 border border-brand-500 rounded px-1.5 py-0.5 text-xs text-white focus:outline-none"
                           />
                         ) : (
                           <span
@@ -833,12 +833,12 @@ const AssistantChat = ({ role: propRole = null }) => {
                               >
                                 {c.pinned ? (
                                   <>
-                                    <PinOff className="w-3.5 h-3.5 text-indigo-400" />
+                                    <PinOff className="w-3.5 h-3.5 text-brand-400" />
                                     <span>Unpin</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Pin className="w-3.5 h-3.5 text-indigo-400" />
+                                    <Pin className="w-3.5 h-3.5 text-brand-400" />
                                     <span>Pin</span>
                                   </>
                                 )}
@@ -896,7 +896,7 @@ const AssistantChat = ({ role: propRole = null }) => {
             >
               <MessageSquare className="w-4 h-4" />
             </button>
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-500 flex items-center justify-center text-white shadow-md">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -927,7 +927,7 @@ const AssistantChat = ({ role: propRole = null }) => {
               setShowScrollToLatest(false);
               messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="absolute bottom-24 right-6 z-20 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-2xl border border-indigo-400/30 active:scale-95 transition-all"
+            className="absolute bottom-24 right-6 z-20 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shadow-2xl border border-brand-400/30 active:scale-95 transition-all"
             aria-label="Scroll to latest message"
           >
             <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
@@ -943,7 +943,7 @@ const AssistantChat = ({ role: propRole = null }) => {
         >
           {messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center max-w-2xl mx-auto text-center py-10">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 shadow-xl">
+              <div className="w-16 h-16 rounded-2xl bg-brand-600/10 border border-brand-500/20 flex items-center justify-center text-brand-400 mb-4 shadow-xl">
                 <Sparkles className="w-8 h-8" />
               </div>
               <h1 className="text-xl md:text-2xl font-bold text-slate-100 mb-2">
@@ -959,9 +959,9 @@ const AssistantChat = ({ role: propRole = null }) => {
                   <button
                     key={idx}
                     onClick={() => handleSubmit(sug.question)}
-                    className="p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 text-slate-300 text-xs transition-all hover:border-indigo-500/50 group flex items-start gap-2.5 shadow-sm"
+                    className="p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 text-slate-300 text-xs transition-all hover:border-brand-500/50 group flex items-start gap-2.5 shadow-sm"
                   >
-                    <span className="text-indigo-400 mt-0.5 group-hover:translate-x-0.5 transition-transform">
+                    <span className="text-brand-400 mt-0.5 group-hover:translate-x-0.5 transition-transform">
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                     <div>
@@ -984,14 +984,14 @@ const AssistantChat = ({ role: propRole = null }) => {
                 >
                   <div className="flex items-start gap-2.5 max-w-[95%] md:max-w-[85%]">
                     {!isUser && (
-                      <div className="w-8 h-8 rounded-lg bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-300 flex-shrink-0 mt-0.5">
+                      <div className="w-8 h-8 rounded-lg bg-brand-600/30 border border-brand-500/40 flex items-center justify-center text-brand-300 flex-shrink-0 mt-0.5">
                         <Sparkles className="w-4 h-4" />
                       </div>
                     )}
                     <div
                       className={`rounded-2xl px-4 py-3.5 shadow-md max-w-full break-words ${
                         isUser
-                          ? 'bg-indigo-600 text-white rounded-tr-none text-sm leading-relaxed'
+                          ? 'bg-brand-600 text-white rounded-tr-none text-sm leading-relaxed'
                           : 'bg-slate-800/80 border border-slate-700 text-slate-100 text-[15px] leading-7 rounded-tl-none'
                       }`}
                     >
@@ -1000,8 +1000,8 @@ const AssistantChat = ({ role: propRole = null }) => {
                       ) : (
                         <div>
                           {msg.tool && msg.tool !== 'none' && msg.tool !== 'general' && (
-                            <div className="mb-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-950/80 text-indigo-300 border border-indigo-700/60 text-[11px] font-mono">
-                              <Shield className="w-3 h-3 text-indigo-400" /> Tool: {msg.tool}
+                            <div className="mb-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-900/80 text-brand-300 border border-brand-700/60 text-[11px] font-mono">
+                              <Shield className="w-3 h-3 text-brand-400" /> Tool: {msg.tool}
                             </div>
                           )}
 
@@ -1009,8 +1009,8 @@ const AssistantChat = ({ role: propRole = null }) => {
                             <>
                               <SafeMarkdown content={msg.content} variant="dark" />
                               {isCurrentStreaming && (
-                                <div className="mt-2.5 flex items-center gap-2 text-indigo-300 text-xs">
-                                  <span className="w-1.5 h-3.5 bg-indigo-400 animate-pulse inline-block rounded-xs" />
+                                <div className="mt-2.5 flex items-center gap-2 text-brand-300 text-xs">
+                                  <span className="w-1.5 h-3.5 bg-brand-400 animate-pulse inline-block rounded-xs" />
                                   <span className="text-[11px] text-slate-400 italic">
                                     {streamStatus || 'Streaming...'}
                                   </span>
@@ -1020,13 +1020,13 @@ const AssistantChat = ({ role: propRole = null }) => {
                           ) : (
                             /* Typing indicator with three animated bouncing dots */
                             <div className="flex items-center gap-2.5 py-1 text-slate-300">
-                              <span className="text-xs font-medium text-indigo-300">
+                              <span className="text-xs font-medium text-brand-300">
                                 {streamStatus || 'Thinking...'}
                               </span>
                               <div className="flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.3s]" />
-                                <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce [animation-delay:-0.15s]" />
-                                <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" />
+                                <span className="w-2 h-2 rounded-full bg-brand-400 animate-bounce [animation-delay:-0.3s]" />
+                                <span className="w-2 h-2 rounded-full bg-brand-400 animate-bounce [animation-delay:-0.15s]" />
+                                <span className="w-2 h-2 rounded-full bg-brand-400 animate-bounce" />
                               </div>
                             </div>
                           )}
@@ -1042,7 +1042,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                                   key={sIdx}
                                   className="px-2.5 py-1 rounded-md bg-slate-900/90 text-slate-200 border border-slate-700 text-[11px] font-medium flex items-center gap-1.5 shadow-sm hover:border-slate-600 transition-colors"
                                 >
-                                  <ExternalLink className="w-3 h-3 text-indigo-300 flex-shrink-0" />
+                                  <ExternalLink className="w-3 h-3 text-brand-300 flex-shrink-0" />
                                   <span className="text-slate-200 font-medium">{src.title || src}</span>
                                 </span>
                               ))}
@@ -1070,7 +1070,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                                 onClick={() => handleFeedback(msg.messageId, 1)}
                                 className={`p-1.5 rounded-lg hover:bg-slate-700/60 transition-colors ${
                                   ratedMap[msg.messageId] === 1
-                                    ? 'text-indigo-400 font-bold bg-indigo-950/60'
+                                    ? 'text-brand-400 font-bold bg-brand-900/60'
                                     : 'text-slate-300 hover:text-white'
                                 }`}
                                 title="Helpful"
@@ -1095,7 +1095,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                               <button
                                 onClick={() => handleEscalateToTpo(messages[index - 1]?.content)}
                                 disabled={escalating}
-                                className="flex items-center gap-1.5 text-xs font-semibold text-indigo-300 hover:text-indigo-200 hover:underline px-2.5 py-1 rounded-lg bg-indigo-950/40 border border-indigo-800/50 hover:bg-indigo-900/50 transition-colors"
+                                className="flex items-center gap-1.5 text-xs font-semibold text-brand-300 hover:text-brand-200 hover:underline px-2.5 py-1 rounded-lg bg-brand-900/40 border border-brand-800/50 hover:bg-brand-900/50 transition-colors"
                               >
                                 <SendHorizontal className="w-3.5 h-3.5" /> Ask College TPO
                               </button>
@@ -1134,7 +1134,7 @@ const AssistantChat = ({ role: propRole = null }) => {
               e.preventDefault();
               handleSubmit();
             }}
-            className="flex flex-col gap-2 bg-slate-900/90 border border-slate-800 focus-within:border-indigo-500/70 rounded-2xl p-2.5 shadow-xl transition-colors"
+            className="flex flex-col gap-2 bg-slate-900/90 border border-slate-800 focus-within:border-brand-500/70 rounded-2xl p-2.5 shadow-xl transition-colors"
           >
             <textarea
               ref={textareaRef}
@@ -1181,7 +1181,7 @@ const AssistantChat = ({ role: propRole = null }) => {
                   <button
                     type="submit"
                     disabled={!inputQuestion.trim()}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-md active:scale-95 transition-all"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-md active:scale-95 transition-all"
                   >
                     <Send className="w-3.5 h-3.5" /> Send
                   </button>

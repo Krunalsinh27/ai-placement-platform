@@ -385,7 +385,7 @@ const StudioWizard = () => {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-3" data-testid="wizard-loading">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-600" />
         <p className="text-xs text-slate-500 font-medium">Loading Resume Wizard...</p>
       </div>
     );
@@ -412,9 +412,9 @@ const StudioWizard = () => {
                   onChange={(e) => setTitle(e.target.value)}
                   onBlur={() => saveDraft(resumeData, templateId, title)}
                   placeholder="Resume Title"
-                  className="text-base font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none transition px-1 py-0.5 truncate max-w-[200px] sm:max-w-sm"
+                  className="text-base font-bold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-brand-500 focus:outline-none transition px-1 py-0.5 truncate max-w-[200px] sm:max-w-sm"
                 />
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">
                   Step {currentStepIndex + 1} of {WIZARD_STEPS.length}
                 </span>
               </div>
@@ -427,7 +427,7 @@ const StudioWizard = () => {
             <div className="flex items-center gap-1.5 text-xs text-slate-500 select-none" data-testid="wizard-save-status">
               {isSaving ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-600" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-600" />
                   <span className="text-slate-600 font-medium">Saving...</span>
                 </>
               ) : (
@@ -469,9 +469,9 @@ const StudioWizard = () => {
                   onClick={() => handleStepClick(idx)}
                   className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition select-none ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-xs'
+                      ? 'bg-brand-600 text-white shadow-xs'
                       : isPast
-                      ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+                      ? 'bg-brand-50 text-brand-700 hover:bg-brand-100'
                       : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
                   }`}
                   data-testid={`stepper-step-${step.id}`}
@@ -527,7 +527,7 @@ const StudioWizard = () => {
                   onClick={() => setStartMode('blank')}
                   className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'blank'
-                      ? 'border-indigo-600 bg-indigo-50/40 ring-2 ring-indigo-600/20'
+                      ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                   data-testid="start-option-blank"
@@ -546,7 +546,7 @@ const StudioWizard = () => {
                       e.stopPropagation();
                       handleStartBlank();
                     }}
-                    className="mt-2 w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition"
+                    className="mt-2 w-full py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition"
                     data-testid="start-blank-button"
                   >
                     Start Blank Resume
@@ -558,7 +558,7 @@ const StudioWizard = () => {
                   onClick={() => setStartMode('profile')}
                   className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'profile'
-                      ? 'border-indigo-600 bg-indigo-50/40 ring-2 ring-indigo-600/20'
+                      ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                   data-testid="start-option-profile"
@@ -591,7 +591,7 @@ const StudioWizard = () => {
                   onClick={() => setStartMode('upload')}
                   className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'upload'
-                      ? 'border-indigo-600 bg-indigo-50/40 ring-2 ring-indigo-600/20'
+                      ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                   data-testid="start-option-upload"
@@ -629,7 +629,7 @@ const StudioWizard = () => {
                   onClick={() => setStartMode('text')}
                   className={`p-5 rounded-2xl border-2 cursor-pointer transition text-left space-y-2.5 ${
                     startMode === 'text'
-                      ? 'border-indigo-600 bg-indigo-50/40 ring-2 ring-indigo-600/20'
+                      ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                   data-testid="start-option-text"
@@ -682,7 +682,7 @@ const StudioWizard = () => {
                       })
                     }
                     placeholder="e.g. Renée José-Nuñez"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                     data-testid="input-fullName"
                   />
                 </div>
@@ -698,7 +698,7 @@ const StudioWizard = () => {
                       })
                     }
                     placeholder="e.g. renee.jose@example.com"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                     data-testid="input-email"
                   />
                 </div>
@@ -714,7 +714,7 @@ const StudioWizard = () => {
                       })
                     }
                     placeholder="e.g. +91 9876543210"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                     data-testid="input-phone"
                   />
                 </div>
@@ -730,7 +730,7 @@ const StudioWizard = () => {
                       })
                     }
                     placeholder="e.g. Mumbai, Maharashtra"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                     data-testid="input-location"
                   />
                 </div>
@@ -751,7 +751,7 @@ const StudioWizard = () => {
                               contact: { ...(resumeData.contact || {}), linkedinDisplay: 'short' },
                             })
                           }
-                          className="text-indigo-600 focus:ring-0 text-[10px]"
+                          className="text-brand-600 focus:ring-0 text-[10px]"
                         />
                         <span>Short (LinkedIn)</span>
                       </label>
@@ -767,7 +767,7 @@ const StudioWizard = () => {
                               contact: { ...(resumeData.contact || {}), linkedinDisplay: 'full' },
                             })
                           }
-                          className="text-indigo-600 focus:ring-0 text-[10px]"
+                          className="text-brand-600 focus:ring-0 text-[10px]"
                         />
                         <span>Full URL</span>
                       </label>
@@ -783,7 +783,7 @@ const StudioWizard = () => {
                       })
                     }
                     placeholder="https://linkedin.com/in/username"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -803,7 +803,7 @@ const StudioWizard = () => {
                               contact: { ...(resumeData.contact || {}), githubDisplay: 'short' },
                             })
                           }
-                          className="text-indigo-600 focus:ring-0 text-[10px]"
+                          className="text-brand-600 focus:ring-0 text-[10px]"
                         />
                         <span>Short (GitHub)</span>
                       </label>
@@ -819,7 +819,7 @@ const StudioWizard = () => {
                               contact: { ...(resumeData.contact || {}), githubDisplay: 'full' },
                             })
                           }
-                          className="text-indigo-600 focus:ring-0 text-[10px]"
+                          className="text-brand-600 focus:ring-0 text-[10px]"
                         />
                         <span>Full URL</span>
                       </label>
@@ -835,7 +835,7 @@ const StudioWizard = () => {
                       })
                     }
                     placeholder="https://github.com/username"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                    className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -847,7 +847,7 @@ const StudioWizard = () => {
                   value={resumeData.summary || ''}
                   onChange={(e) => setResumeData({ ...resumeData, summary: e.target.value })}
                   placeholder="Concise 2-3 sentence overview of your technical background, core skills, and engineering focus..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none leading-relaxed"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none leading-relaxed"
                 />
               </div>
             </div>
@@ -957,7 +957,7 @@ const StudioWizard = () => {
                   ];
                   setResumeData({ ...resumeData, education: next });
                 }}
-                className="w-full py-2.5 border-2 border-dashed border-indigo-200 hover:border-indigo-400 rounded-xl text-indigo-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 border-2 border-dashed border-brand-200 hover:border-brand-400 rounded-xl text-brand-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
                 data-testid="add-education-button"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -1071,7 +1071,7 @@ const StudioWizard = () => {
                   ];
                   setResumeData({ ...resumeData, experience: next });
                 }}
-                className="w-full py-2.5 border-2 border-dashed border-indigo-200 hover:border-indigo-400 rounded-xl text-indigo-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 border-2 border-dashed border-brand-200 hover:border-brand-400 rounded-xl text-brand-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
                 data-testid="add-experience-button"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -1186,7 +1186,7 @@ const StudioWizard = () => {
                   ];
                   setResumeData({ ...resumeData, projects: next });
                 }}
-                className="w-full py-2.5 border-2 border-dashed border-indigo-200 hover:border-indigo-400 rounded-xl text-indigo-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 border-2 border-dashed border-brand-200 hover:border-brand-400 rounded-xl text-brand-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
                 data-testid="add-project-button"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -1271,7 +1271,7 @@ const StudioWizard = () => {
                       onClick={() => setTemplateId(tmpl.id)}
                       className={`p-4 rounded-xl border-2 cursor-pointer transition text-left space-y-2 ${
                         isSelected
-                          ? 'border-indigo-600 bg-indigo-50/40 ring-2 ring-indigo-600/20'
+                          ? 'border-brand-600 bg-brand-50/40 ring-2 ring-brand-600/20'
                           : 'border-slate-200 hover:border-slate-300 bg-white'
                       }`}
                       data-testid={`template-card-${tmpl.id}`}
@@ -1279,7 +1279,7 @@ const StudioWizard = () => {
                       <div className="flex items-center justify-between">
                         <h4 className="font-bold text-slate-900 text-sm">{tmpl.name}</h4>
                         {isSelected && (
-                          <span className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs">
+                          <span className="w-5 h-5 rounded-full bg-brand-600 text-white flex items-center justify-center text-xs">
                             <Check className="w-3.5 h-3.5" />
                           </span>
                         )}
@@ -1354,7 +1354,7 @@ const StudioWizard = () => {
                 <button
                   onClick={handleExportPdf}
                   disabled={isExporting}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2 shadow-xs disabled:opacity-60"
+                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2 shadow-xs disabled:opacity-60"
                   data-testid="wizard-export-pdf-button"
                 >
                   {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
@@ -1413,7 +1413,7 @@ const StudioWizard = () => {
             {currentStepIndex < WIZARD_STEPS.length - 1 ? (
               <button
                 onClick={handleNext}
-                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-xs"
+                className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-xs"
                 data-testid="wizard-next-button"
               >
                 <span>Save & Continue</span>

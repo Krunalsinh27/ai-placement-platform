@@ -193,7 +193,7 @@ const StudentDashboard = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -212,7 +212,7 @@ const StudentDashboard = () => {
         </div>
         <Link
           to="/student/drives"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-colors self-start sm:self-auto"
         >
           <Briefcase className="w-4 h-4" />
           <span>Explore Eligible Drives</span>
@@ -311,10 +311,10 @@ const StudentDashboard = () => {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 p-6 text-white shadow-md">
+        <div className="rounded-2xl bg-gradient-to-r from-brand-900 via-slate-900 to-brand-900 p-6 text-white shadow-md">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-300 border border-brand-500/30">
                 Active Candidate Status
               </span>
               <h2 className="text-xl font-bold">Seeking Campus Placement Opportunities</h2>
@@ -324,7 +324,7 @@ const StudentDashboard = () => {
             </div>
             <Link
               to="/student/drives"
-              className="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition-colors shrink-0 self-start sm:self-auto shadow-sm"
+              className="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-white text-xs font-semibold transition-colors shrink-0 self-start sm:self-auto shadow-sm"
             >
               Browse Open Drives ({eligibleDrives.length})
             </Link>
@@ -334,10 +334,10 @@ const StudentDashboard = () => {
 
       {/* UPCOMING ONLINE TESTS */}
       {myTests.length > 0 && (
-        <div className="bg-white rounded-3xl border border-indigo-100 p-5 shadow-xs space-y-4">
+        <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
                 <FileCheck2 className="w-4 h-4" />
               </div>
               <div>
@@ -349,7 +349,7 @@ const StudentDashboard = () => {
             </div>
             <Link
               to="/student/tests"
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+              className="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors"
             >
               View all
             </Link>
@@ -375,7 +375,7 @@ const StudentDashboard = () => {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 block">
                         {test.companyName} • {test.role || test.driveTitle}
                       </span>
                       <h4 className="text-sm font-bold text-slate-900">{test.roundName}</h4>
@@ -390,7 +390,7 @@ const StudentDashboard = () => {
                           ? 'bg-rose-100 text-rose-800 border-rose-200'
                           : btnState.statusBadge.color === 'slate'
                           ? 'bg-slate-100 text-slate-700 border-slate-200'
-                          : 'bg-indigo-100 text-indigo-800 border-indigo-200'
+                          : 'bg-brand-100 text-brand-800 border-brand-200'
                       }`}
                     >
                       {btnState.statusBadge.label}
@@ -452,7 +452,7 @@ const StudentDashboard = () => {
                             ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/20'
                             : btnState.action === 'view_result'
                             ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
-                            : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-600/20'
+                            : 'bg-brand-600 hover:bg-brand-700 text-white shadow-brand-600/20'
                         }`}
                       >
                         <Play className="w-3.5 h-3.5" />
@@ -472,10 +472,10 @@ const StudentDashboard = () => {
 
       {/* UPCOMING INTERVIEW SLOTS (Task 29B) */}
       {interviewSlots.length > 0 && (
-        <div className="bg-white rounded-3xl border border-indigo-100 p-5 shadow-xs space-y-3">
+        <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
                 <Video className="w-4 h-4" />
               </div>
               <div>
@@ -485,7 +485,7 @@ const StudentDashboard = () => {
             </div>
             <Link
               to="/student/applications"
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+              className="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors"
             >
               View Pipeline
             </Link>
@@ -509,14 +509,14 @@ const StudentDashboard = () => {
                   key={slot._id}
                   className={`p-4 rounded-2xl border transition-all space-y-3 ${
                     isSlotInProgress
-                      ? 'border-indigo-400 bg-gradient-to-br from-indigo-50/50 to-white shadow-md shadow-indigo-500/10'
-                      : 'border-slate-200/80 bg-white hover:border-indigo-200'
+                      ? 'border-brand-400 bg-gradient-to-br from-brand-50/50 to-white shadow-md shadow-brand-500/10'
+                      : 'border-slate-200/80 bg-white hover:border-brand-200'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600">
                           {slot.round?.drive?.company?.name || 'Recruiter'} • {slot.round?.drive?.role}
                         </span>
                       </div>
@@ -533,7 +533,7 @@ const StudentDashboard = () => {
 
                   <div className="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-2">
                     <div className="flex items-center gap-2 text-slate-700 font-semibold">
-                      <Clock className="w-3.5 h-3.5 text-indigo-600" />
+                      <Clock className="w-3.5 h-3.5 text-brand-600" />
                       <span>
                         {formatISTDateTime(slot.startTime)} - {formatISTTime(slot.endTime)} IST
                       </span>
@@ -551,7 +551,7 @@ const StudentDashboard = () => {
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                     <Link
                       to={`/student/interview/${slot._id}`}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-sm shadow-indigo-600/20 transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-black shadow-sm shadow-brand-600/20 transition-all cursor-pointer"
                     >
                       <Video className="w-4 h-4" />
                       <span>{isSlotInProgress ? 'Join Interview Room (Called!)' : activeToJoin ? 'Enter Interview Room' : 'View Interview Room'}</span>
@@ -567,7 +567,7 @@ const StudentDashboard = () => {
                           <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                           <span>Recruiter Evaluation Score</span>
                         </span>
-                        <span className="font-black text-indigo-600 text-sm">{slot.evaluation.score}%</span>
+                        <span className="font-black text-brand-600 text-sm">{slot.evaluation.score}%</span>
                       </div>
                       <div className="grid grid-cols-3 gap-1 text-[10px] text-center text-slate-600 pt-1">
                         <div className="p-1 bg-white rounded-lg border border-slate-200">
@@ -606,10 +606,10 @@ const StudentDashboard = () => {
         if (validUpcomingRounds.length === 0) return null;
 
         return (
-          <div className="bg-white rounded-3xl border border-indigo-100 p-5 shadow-xs space-y-3">
+          <div className="bg-white rounded-3xl border border-brand-100 p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
@@ -619,7 +619,7 @@ const StudentDashboard = () => {
               </div>
               <Link
                 to="/student/applications"
-                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors"
+                className="text-xs font-bold text-brand-600 hover:text-brand-800 transition-colors"
               >
                 View All Applications
               </Link>
@@ -640,11 +640,11 @@ const StudentDashboard = () => {
                 return (
                   <div
                     key={idx}
-                    className="p-4 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 space-y-2.5 hover:border-indigo-300 transition-all"
+                    className="p-4 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 space-y-2.5 hover:border-brand-300 transition-all"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600">
                           {companyName} {roleName ? `• ${roleName}` : ''}
                         </span>
                         <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
@@ -680,7 +680,7 @@ const StudentDashboard = () => {
                               href={venueOrLink}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-indigo-600 hover:underline inline-flex items-center gap-1 font-semibold truncate"
+                              className="text-brand-600 hover:underline inline-flex items-center gap-1 font-semibold truncate"
                             >
                               <span>Join Meeting Link</span>
                               <ExternalLink className="w-3 h-3" />
@@ -768,7 +768,7 @@ const StudentDashboard = () => {
             <h3 className="font-bold text-slate-900 text-sm">Recent Applications</h3>
             <Link
               to="/student/applications"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-500"
+              className="text-xs font-semibold text-brand-600 hover:text-brand-500"
             >
               View All ({applications.length})
             </Link>
@@ -786,7 +786,7 @@ const StudentDashboard = () => {
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100/70 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 font-bold text-xs">
+                    <div className="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 font-bold text-xs">
                       {app.drive?.company?.name?.charAt(0) || 'C'}
                     </div>
                     <div className="min-w-0">
@@ -823,7 +823,7 @@ const StudentDashboard = () => {
             <h3 className="font-bold text-slate-900 text-sm">Open Eligible Drives</h3>
             <Link
               to="/student/drives"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-500"
+              className="text-xs font-semibold text-brand-600 hover:text-brand-500"
             >
               Browse All ({eligibleDrives.length})
             </Link>
@@ -857,7 +857,7 @@ const StudentDashboard = () => {
                   </div>
                   <Link
                     to="/student/drives"
-                    className="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shrink-0 transition-colors"
+                    className="px-3 py-1 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-lg shrink-0 transition-colors"
                   >
                     View
                   </Link>

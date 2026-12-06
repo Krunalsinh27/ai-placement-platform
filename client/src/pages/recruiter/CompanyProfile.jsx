@@ -340,7 +340,7 @@ const CompanyProfile = () => {
                     }}
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-500 to-brand-600 flex items-center justify-center text-white font-bold shrink-0">
                     <Building2 className="w-6 h-6" />
                   </div>
                 )}

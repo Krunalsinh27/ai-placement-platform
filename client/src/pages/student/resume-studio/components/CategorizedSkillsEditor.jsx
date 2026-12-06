@@ -167,13 +167,13 @@ const CategorizedSkillsEditor = ({
               {/* Category Header: Name + Order & Delete Controls */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <Tag className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                  <Tag className="w-3.5 h-3.5 text-brand-600 shrink-0" />
                   <input
                     type="text"
                     value={cat.category}
                     onChange={(e) => handleRenameCategory(catIdx, e.target.value)}
                     placeholder="Category Name"
-                    className="font-bold text-xs text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none px-1 py-0.5 w-full max-w-xs transition"
+                    className="font-bold text-xs text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-brand-500 focus:outline-none px-1 py-0.5 w-full max-w-xs transition"
                   />
                   <span className="text-[10px] text-slate-400 font-medium shrink-0">
                     ({cat.items.length} {cat.items.length === 1 ? 'skill' : 'skills'})
@@ -223,13 +223,13 @@ const CategorizedSkillsEditor = ({
                   cat.items.map((skill, skillIdx) => (
                     <span
                       key={skillIdx}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/80 transition-all hover:bg-indigo-100"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200/80 transition-all hover:bg-brand-100"
                     >
                       <span>{skill}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveSkill(catIdx, skillIdx)}
-                        className="text-indigo-400 hover:text-indigo-700 focus:outline-none"
+                        className="text-brand-400 hover:text-brand-700 focus:outline-none"
                         title={`Remove ${skill}`}
                         aria-label={`Remove ${skill}`}
                       >
@@ -252,7 +252,7 @@ const CategorizedSkillsEditor = ({
                         key={ex}
                         type="button"
                         onClick={() => handleAddSkill(catIdx, ex)}
-                        className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[11px] font-medium bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 transition-colors"
+                        className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-[11px] font-medium bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 hover:border-brand-300 transition-colors"
                       >
                         <Plus className="w-2.5 h-2.5" />
                         <span>{ex}</span>
@@ -277,14 +277,14 @@ const CategorizedSkillsEditor = ({
                     }
                   }}
                   placeholder="Type a skill and press Enter or Add (e.g. C++, React, Docker)"
-                  className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
                   data-testid={`skill-input-${catIdx}`}
                 />
                 <button
                   type="button"
                   onClick={() => handleAddSkill(catIdx, currentBuffer)}
                   disabled={!currentBuffer.trim()}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs transition disabled:opacity-40 shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs transition disabled:opacity-40 shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add</span>
@@ -301,7 +301,7 @@ const CategorizedSkillsEditor = ({
           <button
             type="button"
             onClick={() => setShowAddCategoryModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border-2 border-dashed border-indigo-200 hover:border-indigo-400 text-indigo-700 hover:bg-indigo-50 font-semibold text-xs transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border-2 border-dashed border-brand-200 hover:border-brand-400 text-brand-700 hover:bg-brand-50 font-semibold text-xs transition"
             data-testid="add-category-button"
           >
             <Plus className="w-4 h-4" />
@@ -321,7 +321,7 @@ const CategorizedSkillsEditor = ({
                 key={def.name}
                 type="button"
                 onClick={() => handleAddNewCategory(def.name)}
-                className="text-[11px] font-medium text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2 py-1 rounded transition"
+                className="text-[11px] font-medium text-brand-600 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-2 py-1 rounded transition"
               >
                 + {def.name}
               </button>
@@ -331,7 +331,7 @@ const CategorizedSkillsEditor = ({
 
       {/* Add Custom Category Popover / Mini-Modal */}
       {showAddCategoryModal && (
-        <div className="p-3 bg-white rounded-xl border border-indigo-200 shadow-md space-y-2 mt-2">
+        <div className="p-3 bg-white rounded-xl border border-brand-200 shadow-md space-y-2 mt-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-800">Add New Category</span>
             <button
@@ -354,14 +354,14 @@ const CategorizedSkillsEditor = ({
                 }
               }}
               placeholder="e.g. Cloud and DevOps, Testing, etc."
-              className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none"
               autoFocus
             />
             <button
               type="button"
               onClick={() => handleAddNewCategory(newCategoryName)}
               disabled={!newCategoryName.trim()}
-              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold disabled:opacity-40"
+              className="px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold disabled:opacity-40"
             >
               Add
             </button>

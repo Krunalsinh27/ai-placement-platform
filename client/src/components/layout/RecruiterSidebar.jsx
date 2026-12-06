@@ -74,7 +74,7 @@ const RecruiterSidebar = ({ isOpen, onClose }) => {
                 }}
               />
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-sky-500/20 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-brand-600 flex items-center justify-center text-white font-bold shadow-md shadow-sky-500/20 shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
             )}

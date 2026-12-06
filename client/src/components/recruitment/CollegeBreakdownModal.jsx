@@ -150,7 +150,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4.5 border-b border-slate-100 bg-slate-50/70 gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-xs shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
@@ -158,7 +158,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                   <h3 className="text-base sm:text-lg font-black text-slate-900 leading-tight">
                     Applicants by College
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-100 text-indigo-700">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-brand-100 text-brand-700">
                     Breakdown
                   </span>
                 </div>
@@ -235,12 +235,12 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                 </div>
               </div>
 
-              <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+              <div className="bg-brand-50/70 border border-brand-100 rounded-2xl p-4 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
                   <Users className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-700 block">
                     Total Applicants
                   </span>
                   <div className="text-2xl font-black text-slate-900">
@@ -262,7 +262,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                   placeholder="Filter colleges by name, code, or city..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                 />
               </div>
 
@@ -271,7 +271,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+                  className="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20 cursor-pointer"
                 >
                   <option value="all">All Colleges ({data?.rows?.length || 0})</option>
                   <option value="has_applicants">Has Applicants</option>
@@ -286,7 +286,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
             {/* Content View: Loading, Error, Empty, or Table */}
             {loading ? (
               <div className="py-16 text-center space-y-3">
-                <RotateCw className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
+                <RotateCw className="w-8 h-8 text-brand-600 animate-spin mx-auto" />
                 <p className="text-xs font-bold text-slate-600">Loading college application breakdown...</p>
               </div>
             ) : error ? (
@@ -398,7 +398,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                               <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                                 <div
                                   className={`h-full rounded-full transition-all duration-300 ${
-                                    appliedCount > 0 ? 'bg-indigo-600' : 'bg-slate-200'
+                                    appliedCount > 0 ? 'bg-brand-600' : 'bg-slate-200'
                                   }`}
                                   style={{ width: `${appliedCount > 0 ? Math.max(6, percent) : 0}%` }}
                                 />
@@ -447,7 +447,7 @@ const CollegeBreakdownModal = ({ isOpen, onClose, requirement, initialData = nul
                               {row.driveId ? (
                                 <Link
                                   to={`/recruiter/drives/${row.driveId}/pipeline`}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition-colors"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs transition-colors"
                                   title="View applicants pipeline for this college drive"
                                 >
                                   <span>Pipeline</span>

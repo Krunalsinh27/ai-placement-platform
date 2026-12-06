@@ -350,7 +350,7 @@ const ManageRequirements = () => {
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
             Total Positions
           </span>
-          <span className="text-2xl sm:text-3xl font-black text-indigo-600">
+          <span className="text-2xl sm:text-3xl font-black text-brand-600">
             {totalOpenings}
           </span>
           <span className="text-[11px] text-slate-400 block mt-1">Candidate openings</span>
@@ -509,10 +509,10 @@ const ManageRequirements = () => {
                       setSelectedReqForBreakdown(req);
                       setBreakdownModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200/80 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold border border-brand-200/80 transition-colors cursor-pointer"
                     title="View applicants breakdown by college"
                   >
-                    <Users className="w-3.5 h-3.5 text-indigo-600" />
+                    <Users className="w-3.5 h-3.5 text-brand-600" />
                     <span>Applicants by College</span>
                   </button>
 
@@ -565,7 +565,7 @@ const ManageRequirements = () => {
                   <span className="text-[10px] text-slate-400 font-bold uppercase block">
                     Package (CTC)
                   </span>
-                  <span className="text-xs font-black text-indigo-700 mt-0.5 block">
+                  <span className="text-xs font-black text-brand-700 mt-0.5 block">
                     {req.packageLpa} LPA
                   </span>
                 </div>
@@ -626,7 +626,7 @@ const ManageRequirements = () => {
                   {req.allowedBranches?.map((branch) => (
                     <span
                       key={branch}
-                      className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-semibold"
+                      className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-100 text-[11px] font-semibold"
                     >
                       {branch}
                     </span>

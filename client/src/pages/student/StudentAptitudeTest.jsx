@@ -353,7 +353,7 @@ export default function StudentAptitudeTest() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center animate-spin mb-4">
+        <div className="w-12 h-12 rounded-2xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center animate-spin mb-4">
           <RefreshCw className="w-6 h-6" />
         </div>
         <h3 className="text-base font-bold text-slate-800">Initializing Assessment Session...</h3>
@@ -437,23 +437,23 @@ export default function StudentAptitudeTest() {
 
             {/* If recruiter permitted candidate score visibility */}
             {showScore ? (
-              <div className="p-6 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-center space-y-3">
-                <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">Your Test Performance</span>
+              <div className="p-6 rounded-2xl bg-brand-50/60 border border-brand-100 text-center space-y-3">
+                <span className="text-xs font-bold text-brand-700 uppercase tracking-wider">Your Test Performance</span>
                 <div className="flex items-center justify-center gap-6">
                   <div>
-                    <span className="text-3xl font-black text-indigo-900">
+                    <span className="text-3xl font-black text-brand-900">
                       {submissionResult.score ?? 0}
                     </span>
-                    <span className="text-xs text-indigo-600 block font-medium">
+                    <span className="text-xs text-brand-600 block font-medium">
                       Marks (out of {submissionResult.totalMarks || 100})
                     </span>
                   </div>
-                  <div className="h-10 w-px bg-indigo-200" />
+                  <div className="h-10 w-px bg-brand-200" />
                   <div>
-                    <span className="text-3xl font-black text-indigo-900">
+                    <span className="text-3xl font-black text-brand-900">
                       {submissionResult.percentage ?? 0}%
                     </span>
-                    <span className="text-xs text-indigo-600 block font-medium">Percentage</span>
+                    <span className="text-xs text-brand-600 block font-medium">Percentage</span>
                   </div>
                 </div>
               </div>
@@ -519,7 +519,7 @@ export default function StudentAptitudeTest() {
           <div className="max-w-2xl w-full bg-white rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 px-2 py-0.5 rounded-full bg-brand-50 border border-brand-200">
                   Online Assessment
                 </span>
                 <h1 className="text-2xl font-black text-slate-900">
@@ -529,7 +529,7 @@ export default function StudentAptitudeTest() {
                   {roundInfo?.companyName} • {roundInfo?.role}
                 </p>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                 <FileText className="w-6 h-6" />
               </div>
             </div>
@@ -573,7 +573,7 @@ export default function StudentAptitudeTest() {
             {/* Test Guidelines */}
             <div className="space-y-3 bg-slate-50/80 rounded-2xl p-5 border border-slate-200 text-xs text-slate-700 leading-relaxed">
               <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-indigo-600" />
+                <HelpCircle className="w-4 h-4 text-brand-600" />
                 <span>Assessment Instructions & Guidelines:</span>
               </h4>
               <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
@@ -627,7 +627,7 @@ export default function StudentAptitudeTest() {
                 <button
                   type="button"
                   onClick={() => setStartConfirmOpen(true)}
-                  className="w-full sm:w-auto px-8 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
                 >
                   Begin Assessment
                 </button>
@@ -640,7 +640,7 @@ export default function StudentAptitudeTest() {
         {startConfirmOpen && (
           <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
                 <Clock className="w-6 h-6" />
               </div>
               <div className="space-y-1">
@@ -660,7 +660,7 @@ export default function StudentAptitudeTest() {
                 <button
                   type="button"
                   onClick={handleStartTest}
-                  className="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 shadow-xs cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs hover:bg-brand-700 shadow-xs cursor-pointer"
                 >
                   Yes, Start Now
                 </button>
@@ -733,7 +733,7 @@ export default function StudentAptitudeTest() {
 
             <button
               onClick={() => setSubmitConfirmOpen(true)}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Submit Test</span>
@@ -770,7 +770,7 @@ export default function StudentAptitudeTest() {
               {/* Question metadata */}
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 px-2.5 py-0.5 rounded-full">
+                  <span className="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200/80 px-2.5 py-0.5 rounded-full">
                     Question {currentIndex + 1}
                   </span>
                   {currentQ.section && (
@@ -805,14 +805,14 @@ export default function StudentAptitudeTest() {
                       onClick={() => handleSelectOption(oIdx)}
                       className={`w-full text-left p-4 rounded-2xl border transition-all flex items-start gap-3.5 cursor-pointer ${
                         isSelected
-                          ? 'bg-indigo-50/80 border-indigo-400 ring-2 ring-indigo-400/20 text-indigo-950 shadow-xs'
-                          : 'bg-white border-slate-200 hover:border-indigo-200 hover:bg-slate-50 text-slate-800'
+                          ? 'bg-brand-50/80 border-brand-400 ring-2 ring-brand-400/20 text-brand-900 shadow-xs'
+                          : 'bg-white border-slate-200 hover:border-brand-200 hover:bg-slate-50 text-slate-800'
                       }`}
                     >
                       <div
                         className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition-colors ${
                           isSelected
-                            ? 'bg-indigo-600 text-white'
+                            ? 'bg-brand-600 text-white'
                             : 'bg-slate-100 text-slate-600 border border-slate-200'
                         }`}
                       >
@@ -867,7 +867,7 @@ export default function StudentAptitudeTest() {
             ) : (
               <button
                 onClick={() => setSubmitConfirmOpen(true)}
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Review & Submit</span>
@@ -905,7 +905,7 @@ export default function StudentAptitudeTest() {
                     onClick={() => setCurrentIndex(idx)}
                     className={`h-9 rounded-xl font-bold text-xs transition-all flex items-center justify-center cursor-pointer ${
                       isCurrent
-                        ? 'bg-indigo-600 text-white ring-2 ring-indigo-400 ring-offset-1'
+                        ? 'bg-brand-600 text-white ring-2 ring-brand-400 ring-offset-1'
                         : isAnswered
                         ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 font-black'
                         : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'
@@ -920,7 +920,7 @@ export default function StudentAptitudeTest() {
             <div className="pt-2 border-t border-slate-100">
               <button
                 onClick={() => setSubmitConfirmOpen(true)}
-                className="w-full py-2.5 rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 font-bold text-xs transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-xl border border-brand-200 text-brand-700 hover:bg-brand-50 font-bold text-xs transition-colors cursor-pointer"
               >
                 Submit Assessment
               </button>
@@ -933,7 +933,7 @@ export default function StudentAptitudeTest() {
       {submitConfirmOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5 text-center">
-            <div className="w-14 h-14 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
               <Send className="w-7 h-7" />
             </div>
 
@@ -969,7 +969,7 @@ export default function StudentAptitudeTest() {
                 type="button"
                 disabled={submitting}
                 onClick={handleSubmitTest}
-                className="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs cursor-pointer disabled:opacity-50"
+                className="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {submitting ? 'Submitting...' : 'Yes, Submit Final'}
               </button>

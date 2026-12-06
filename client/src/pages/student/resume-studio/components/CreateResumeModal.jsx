@@ -34,7 +34,7 @@ const CreateResumeModal = ({ isOpen, onClose, onCreate, isSubmitting }) => {
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
               <Sparkles className="w-4 h-4" />
             </div>
             <h2 className="text-lg font-bold text-slate-900">Create New Resume</h2>
@@ -62,7 +62,7 @@ const CreateResumeModal = ({ isOpen, onClose, onCreate, isSubmitting }) => {
               placeholder="e.g. Fullstack Engineer, Data Analyst Variant"
               maxLength={120}
               autoFocus
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
             />
           </div>
 
@@ -76,7 +76,7 @@ const CreateResumeModal = ({ isOpen, onClose, onCreate, isSubmitting }) => {
                   key={tmpl.id}
                   className={`p-3 rounded-lg border text-left cursor-pointer transition flex flex-col justify-between ${
                     templateId === tmpl.id
-                      ? 'border-indigo-600 bg-indigo-50/50 ring-1 ring-indigo-600'
+                      ? 'border-brand-600 bg-brand-50/50 ring-1 ring-brand-600'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                 >
@@ -89,7 +89,7 @@ const CreateResumeModal = ({ isOpen, onClose, onCreate, isSubmitting }) => {
                     className="sr-only"
                   />
                   <div className="flex items-center gap-1.5 font-medium text-xs text-slate-900">
-                    <Layout className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                    <Layout className="w-3.5 h-3.5 text-brand-600 shrink-0" />
                     <span>{tmpl.name}</span>
                   </div>
                   <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">
@@ -106,7 +106,7 @@ const CreateResumeModal = ({ isOpen, onClose, onCreate, isSubmitting }) => {
                 type="checkbox"
                 checked={isPrimary}
                 onChange={(e) => setIsPrimary(e.target.checked)}
-                className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"
+                className="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300"
               />
               <span className="text-xs text-slate-700 font-medium">
                 Make this my primary resume for one-click job applications
@@ -127,7 +127,7 @@ const CreateResumeModal = ({ isOpen, onClose, onCreate, isSubmitting }) => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg shadow-sm transition"
+              className="px-4 py-2 text-xs font-medium text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-50 rounded-lg shadow-sm transition"
             >
               {isSubmitting ? 'Creating...' : 'Create Resume'}
             </button>

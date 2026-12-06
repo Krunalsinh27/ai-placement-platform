@@ -108,7 +108,7 @@ const AspirantShortlist = () => {
           <button
             onClick={handleCompareClick}
             disabled={selectedForCompare.length < 2}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <GitCompare className="w-4 h-4" />
             <span>Compare Selected ({selectedForCompare.length})</span>
@@ -118,7 +118,7 @@ const AspirantShortlist = () => {
 
       {loading ? (
         <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
-          <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+          <div className="w-8 h-8 border-3 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
           <p className="text-xs font-semibold">Loading shortlisted institutions...</p>
         </div>
       ) : colleges.length === 0 ? (
@@ -130,7 +130,7 @@ const AspirantShortlist = () => {
           </p>
           <Link
             to="/aspirant/explore"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors cursor-pointer"
           >
             <Compass className="w-4 h-4" />
             <span>Explore Colleges</span>
@@ -142,7 +142,7 @@ const AspirantShortlist = () => {
             <span>
               <strong>{colleges.length}</strong> college{colleges.length > 1 ? 's' : ''} saved
             </span>
-            <span className="text-[11px] text-indigo-600 font-medium">
+            <span className="text-[11px] text-brand-600 font-medium">
               Select 2 or 3 colleges to compare side-by-side
             </span>
           </div>
@@ -155,7 +155,7 @@ const AspirantShortlist = () => {
                   key={c._id}
                   className={`bg-white rounded-2xl border transition-all flex flex-col justify-between overflow-hidden ${
                     isSelected
-                      ? 'border-indigo-500 ring-2 ring-indigo-500/20 shadow-sm'
+                      ? 'border-brand-500 ring-2 ring-brand-500/20 shadow-sm'
                       : 'border-slate-200/80 shadow-xs'
                   }`}
                 >
@@ -166,11 +166,11 @@ const AspirantShortlist = () => {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectForCompare(c._id)}
-                          className="w-4 h-4 mt-1 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 cursor-pointer"
+                          className="w-4 h-4 mt-1 rounded text-brand-600 focus:ring-brand-500 border-slate-300 cursor-pointer"
                           title="Select to compare"
                         />
                         <div className="min-w-0">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 font-mono">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-brand-600 font-mono">
                             {c.code}
                           </span>
                           <h3 className="text-sm font-bold text-slate-900 truncate" title={c.name}>
@@ -225,7 +225,7 @@ const AspirantShortlist = () => {
                       </div>
                       <div className="p-2 rounded-xl bg-slate-50 text-center">
                         <span className="text-[10px] text-slate-400 block">Avg Package</span>
-                        <span className="font-bold text-indigo-600">
+                        <span className="font-bold text-brand-600">
                           {typeof c.averagePackage === 'number'
                             ? `${c.averagePackage} LPA`
                             : renderMetric(c.averagePackage)}
@@ -244,7 +244,7 @@ const AspirantShortlist = () => {
                     {/* Target Branches Highlight */}
                     {c.byBranch && c.byBranch.length > 0 && myBranches.length > 0 && (
                       <div className="pt-2 border-t border-slate-100">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block mb-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700 block mb-1.5">
                           Target Branches
                         </span>
                         <div className="space-y-1">
@@ -257,11 +257,11 @@ const AspirantShortlist = () => {
                             .map((br) => (
                               <div
                                 key={br.branch}
-                                className="flex items-center justify-between p-1.5 rounded-lg bg-indigo-50/70 border border-indigo-100 text-xs"
+                                className="flex items-center justify-between p-1.5 rounded-lg bg-brand-50/70 border border-brand-100 text-xs"
                               >
-                                <span className="font-semibold text-indigo-950">{br.branch}</span>
+                                <span className="font-semibold text-brand-900">{br.branch}</span>
                                 <div className="text-right">
-                                  <span className="font-bold text-indigo-900">
+                                  <span className="font-bold text-brand-900">
                                     {br.placementPercentage === 'lt5' ? (
                                       <PrivacyBadge />
                                     ) : (
@@ -269,7 +269,7 @@ const AspirantShortlist = () => {
                                     )}
                                   </span>
                                   {typeof br.averagePackage === 'number' && (
-                                    <span className="text-[10px] text-indigo-600 ml-1.5 font-medium">
+                                    <span className="text-[10px] text-brand-600 ml-1.5 font-medium">
                                       ({br.averagePackage} LPA)
                                     </span>
                                   )}
@@ -285,7 +285,7 @@ const AspirantShortlist = () => {
                   <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
                     <Link
                       to={`/placements/${c.code}`}
-                      className="font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1"
+                      className="font-semibold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1"
                     >
                       <span>Public Record</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ const AspirantShortlist = () => {
                       type="button"
                       onClick={() => toggleSelectForCompare(c._id)}
                       className={`font-semibold cursor-pointer ${
-                        isSelected ? 'text-indigo-600' : 'text-slate-600 hover:text-slate-900'
+                        isSelected ? 'text-brand-600' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       {isSelected ? '✓ Selected' : '+ Compare'}

@@ -159,7 +159,7 @@ const SuperadminPendingAccounts = () => {
             onClick={() => setRoleFilter('student')}
             className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               roleFilter === 'student'
-                ? 'bg-white text-indigo-700 shadow-xs'
+                ? 'bg-white text-brand-700 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -185,7 +185,7 @@ const SuperadminPendingAccounts = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, email, college, roll no..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/50"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-slate-50/50"
           />
         </div>
       </div>
@@ -248,7 +248,7 @@ const SuperadminPendingAccounts = () => {
                           <span>{account.email}</span>
                         </div>
                         {isStudent && account.studentProfile && (
-                          <div className="text-[10px] text-indigo-600 font-medium mt-1 flex items-center gap-1.5">
+                          <div className="text-[10px] text-brand-600 font-medium mt-1 flex items-center gap-1.5">
                             <span className="font-semibold">Roll: {account.studentProfile.enrollmentNo}</span>
                             <span>•</span>
                             <span>{account.studentProfile.branch} ({account.studentProfile.batchYear})</span>
@@ -263,14 +263,14 @@ const SuperadminPendingAccounts = () => {
                             isTpo
                               ? 'bg-purple-50 text-purple-700 border border-purple-200'
                               : isStudent
-                              ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                              ? 'bg-brand-50 text-brand-700 border border-brand-200'
                               : 'bg-amber-50 text-amber-800 border border-amber-300'
                           }`}
                         >
                           {isTpo ? (
                             <Building2 className="w-3 h-3 text-purple-600" />
                           ) : isStudent ? (
-                            <GraduationCap className="w-3 h-3 text-indigo-600" />
+                            <GraduationCap className="w-3 h-3 text-brand-600" />
                           ) : (
                             <Briefcase className="w-3 h-3 text-amber-600" />
                           )}
