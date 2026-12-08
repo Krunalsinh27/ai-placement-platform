@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getTestButtonState } from '../../utils/testWindowHelper';
+import { confirmAction } from '../../utils/confirmStore';
 
 const StudentDashboard = () => {
   const { user, student } = useAuth();
@@ -129,9 +130,7 @@ const StudentDashboard = () => {
   // Handle Accept Offer
   const handleAcceptOffer = async (offerId, companyName, role) => {
     if (
-      !window.confirm(
-        `Are you sure you want to ACCEPT the employment offer for ${role} at ${companyName}? This will confirm your official campus placement!`
-      )
+      !(await confirmAction({ title: 'Accept offer', message: `Are you sure you want to ACCEPT the employment offer for ${role} at ${companyName}? This will confirm your official campus placement!`, confirmLabel: 'Accept offer' }))
     ) {
       return;
     }
@@ -154,9 +153,7 @@ const StudentDashboard = () => {
   // Handle Decline Offer
   const handleDeclineOffer = async (offerId, companyName, role) => {
     if (
-      !window.confirm(
-        `Are you sure you want to DECLINE the employment offer for ${role} at ${companyName}? This action cannot be undone.`
-      )
+      !(await confirmAction({ title: 'Decline offer', message: `Are you sure you want to DECLINE the employment offer for ${role} at ${companyName}? This action cannot be undone.`, confirmLabel: 'Decline offer', tone: 'danger' }))
     ) {
       return;
     }

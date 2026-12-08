@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import CollegeBreakdownModal from '../../components/recruitment/CollegeBreakdownModal';
+import { confirmAction } from '../../utils/confirmStore';
 
 const ALL_BRANCHES = ['CSE', 'IT', 'ECE', 'EE', 'ME', 'CE', 'AI & DS', 'Chemical'];
 
@@ -171,7 +172,7 @@ const ManageRequirements = () => {
   };
 
   const handleDelete = async (id, title) => {
-    if (!window.confirm(`Are you sure you want to delete "${title}"?`)) return;
+    if (!(await confirmAction({ title: 'Delete requirement', message: `Are you sure you want to delete "${title}"?`, confirmLabel: 'Delete', tone: 'danger' }))) return;
 
     try {
       const res = await api.delete(`/job-requirements/${id}`);

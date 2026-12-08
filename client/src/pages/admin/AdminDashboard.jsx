@@ -39,6 +39,7 @@ import {
 } from 'recharts';
 import toast from 'react-hot-toast';
 import TodaysActions from '../../components/agent/TodaysActions';
+import { confirmAction } from '../../utils/confirmStore';
 
 const BRANCH_OPTIONS = [
   'ALL',
@@ -210,7 +211,7 @@ const AdminDashboard = () => {
   };
 
   const handleRejectTpo = async (id, name) => {
-    if (!window.confirm(`Are you sure you want to reject the registration request for ${name}? This will permanently remove their request.`)) {
+    if (!(await confirmAction({ title: 'Reject registration request', message: `Are you sure you want to reject the registration request for ${name}? This will permanently remove their request.`, confirmLabel: 'Reject', tone: 'danger' }))) {
       return;
     }
     setRejectingId(id);
@@ -267,7 +268,7 @@ const AdminDashboard = () => {
   };
 
   const handleRejectStudent = async (studentId, studentName) => {
-    if (!window.confirm(`Are you sure you want to reject the student account request for ${studentName}? This will permanently remove their profile.`)) {
+    if (!(await confirmAction({ title: 'Reject student request', message: `Are you sure you want to reject the student account request for ${studentName}? This will permanently remove their profile.`, confirmLabel: 'Reject', tone: 'danger' }))) {
       return;
     }
     setRejectingStudentId(studentId);

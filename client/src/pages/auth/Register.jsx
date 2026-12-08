@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import AuthShell from '../../components/auth/AuthShell';
 import api from '../../services/api';
 import {
   GraduationCap,
@@ -678,140 +679,82 @@ const Register = () => {
     ];
 
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto w-full space-y-8">
-          {/* Header */}
-          <div className="text-center space-y-2">
-            <div className="mx-auto w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
-              <GraduationCap className="w-8 h-8" />
-            </div>
-            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-              Create Your Account
-            </h1>
-            <p className="text-sm text-slate-500 max-w-md mx-auto">
-              Welcome to the centralized Higher Education Placement Portal. Select your role to continue.
-            </p>
-          </div>
+      <AuthShell width="max-w-lg">
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Create your account</h2>
+        <p className="mt-1.5 text-sm text-slate-600">Choose the option that describes you.</p>
 
-          {/* Cards Grid: "I am a..." */}
-          <div>
-            <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest text-center mb-4">
-              I am a...
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {roles.map((r) => {
-                const IconComponent = r.icon;
-                return (
-                  <button
-                    key={r.id}
-                    onClick={() => {
-                      setSelectedRole(r.id);
-                      setErrors({});
-                      setAlreadyRegisteredError(null);
-                    }}
-                    className="flex flex-col text-left p-6 bg-white rounded-xl border-2 border-slate-200/90 hover:border-brand-600 hover:shadow-lg transition-all duration-200 group cursor-pointer relative"
-                  >
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-brand-50 flex items-center justify-center text-slate-700 group-hover:text-brand-600 transition-colors">
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-brand-100 group-hover:text-brand-800 transition-colors">
-                        {r.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
-                      {r.title}
-                    </h3>
-                    <span className="text-xs font-semibold text-slate-500 mb-2">
-                      ({r.subtitle})
-                    </span>
-
-                    <p className="text-xs text-slate-500 leading-relaxed mt-1 flex-1">
-                      {r.desc}
-                    </p>
-
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-600">
-                      <span>Continue to form</span>
-                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Login prompt */}
-          <div className="text-center pt-2">
-            <p className="text-xs text-slate-500">
-              Already have an account?{' '}
-              <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-500 hover:underline">
-                Sign in here
-              </Link>
-            </p>
-          </div>
+        <div className="mt-8 space-y-3">
+          {roles.map((r) => {
+            const IconComponent = r.icon;
+            return (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => {
+                  setSelectedRole(r.id);
+                  setErrors({});
+                  setAlreadyRegisteredError(null);
+                }}
+                className="group flex w-full cursor-pointer items-center gap-4 rounded-lg border border-slate-300 bg-white p-4 text-left transition-colors hover:border-brand-600 hover:bg-brand-50/40 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-colors group-hover:bg-brand-100 group-hover:text-brand-700">
+                  <IconComponent className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-slate-900">{r.title}</span>
+                  <span className="mt-0.5 block text-xs text-slate-500">{r.subtitle}</span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600" />
+              </button>
+            );
+          })}
         </div>
-      </div>
+
+        <p className="mt-8 text-sm text-slate-600">
+          Already have an account?{' '}
+          <Link to="/login" className="font-medium text-brand-700 hover:text-brand-800 hover:underline">
+            Sign in
+          </Link>
+        </p>
+      </AuthShell>
     );
   }
 
   // VIEW 2: SINGLE ROLE FORM WITH TOP "← Change role" BUTTON
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-2xl">
-        {/* Top Back / Change Role Button */}
-        <button
-          onClick={() => {
-            setSelectedRole(null);
-            setErrors({});
-            setAlreadyRegisteredError(null);
-          }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-600 mb-4 transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Change role selection</span>
-        </button>
+    <AuthShell width="max-w-2xl">
+      <button
+        type="button"
+        onClick={() => {
+          setSelectedRole(null);
+          setErrors({});
+          setAlreadyRegisteredError(null);
+        }}
+        className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        <span>Change role</span>
+      </button>
 
-        {/* Brand Icon & Heading */}
-        <div className="mx-auto w-12 h-12 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
-          {selectedRole === 'aspirant' && <Compass className="w-7 h-7" />}
-          {selectedRole === 'student' && <GraduationCap className="w-7 h-7" />}
-          {selectedRole === 'tpo' && <Shield className="w-7 h-7" />}
-          {selectedRole === 'recruiter' && <Briefcase className="w-7 h-7" />}
-          {selectedRole === 'analyst' && <BarChart3 className="w-7 h-7" />}
-        </div>
+      <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+        {selectedRole === 'aspirant' && 'Prospective student registration'}
+        {selectedRole === 'student' && 'College student registration'}
+        {selectedRole === 'tpo' && 'TPO registration'}
+        {selectedRole === 'recruiter' && 'Recruiter registration'}
+        {selectedRole === 'analyst' && 'Analyst registration'}
+      </h2>
+      <p className="mt-1.5 text-sm text-slate-600">
+        {selectedRole === 'aspirant' && 'Explore and compare institutional placement benchmarks before admission.'}
+        {selectedRole === 'student' && 'Set up your academic profile to take part in campus recruitment drives.'}
+        {selectedRole === 'tpo' && 'Register your placement office or join an existing college.'}
+        {selectedRole === 'recruiter' && 'Join as an employer to host campus drives and hire talent.'}
+        {selectedRole === 'analyst' && 'Observer access to national placement analytics.'}
+      </p>
 
-        <h2 className="mt-3 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          {selectedRole === 'aspirant' && 'Prospective Student Registration'}
-          {selectedRole === 'student' && 'College Student Registration'}
-          {selectedRole === 'tpo' && 'TPO Officer Registration'}
-          {selectedRole === 'recruiter' && 'Corporate Recruiter Registration'}
-          {selectedRole === 'analyst' && 'Placement Analyst / Observer Registration'}
-        </h2>
-
-        <p className="mt-1 text-center text-sm text-slate-600">
-          {selectedRole === 'aspirant' && 'Explore and compare institutional placement benchmarks before admission'}
-          {selectedRole === 'student' && 'Set up your academic profile to participate in campus recruitment drives'}
-          {selectedRole === 'tpo' && 'Register your institutional placement office or join an existing college'}
-          {selectedRole === 'recruiter' && 'Join as employer to host campus recruitment drives and hire talent'}
-          {selectedRole === 'analyst' && 'Observer access to national higher education placement analytics'}
-        </p>
-
-        {/* Selected Role Badge */}
-        <div className="mt-3 text-center">
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
-            <span>Role:</span>
-            <span className="capitalize font-bold">
-              {selectedRole === 'aspirant' ? 'Prospective Student (Aspirant)' : selectedRole}
-            </span>
-          </span>
-        </div>
-      </div>
-
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-2xl">
-        <div className="bg-white py-8 px-6 shadow-sm rounded-xl sm:px-10 border border-slate-200/80">
+      <div className="mt-8">
+        <div>
           {alreadyRegisteredError && (
-            <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
+            <div className="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <div className="text-sm">
                 <p className="font-semibold">{alreadyRegisteredError}</p>
@@ -833,14 +776,11 @@ const Register = () => {
               </div>
             </div>
           )}
-
-          {/* ================================================================= */}
-          {/* 1. ASPIRANT FORM                                                  */}
-          {/* ================================================================= */}
+          {/* 1. ASPIRANT FORM */}
           {selectedRole === 'aspirant' && (
             <form onSubmit={handleAspirantSubmit} className="space-y-5" noValidate>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">
                   Full Name *
                 </label>
                 <div className="relative">
@@ -851,14 +791,14 @@ const Register = () => {
                     value={aspirantForm.name}
                     onChange={handleAspirantChange}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">
                   Email Address *
                 </label>
                 <div className="relative">
@@ -869,14 +809,14 @@ const Register = () => {
                     value={aspirantForm.email}
                     onChange={handleAspirantChange}
                     placeholder="your.email@gmail.com"
-                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">
                   Password *
                 </label>
                 <div className="relative">
@@ -887,7 +827,7 @@ const Register = () => {
                     value={aspirantForm.password}
                     onChange={handleAspirantChange}
                     placeholder="Min 8 characters with letters & numbers"
-                    className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1">
@@ -898,14 +838,14 @@ const Register = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Home State / Region *
                   </label>
                   <select
                     name="state"
                     value={aspirantForm.state}
                     onChange={handleAspirantChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {INDIAN_STATES.map((st) => (
                       <option key={st} value={st}>
@@ -917,14 +857,14 @@ const Register = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     12th Standard Stream (Optional)
                   </label>
                   <select
                     name="twelfthStream"
                     value={aspirantForm.twelfthStream}
                     onChange={handleAspirantChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {TWELFTH_STREAMS.map((s) => (
                       <option key={s} value={s}>
@@ -937,7 +877,7 @@ const Register = () => {
 
               {/* Interested Branches Selection */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-sm font-medium text-slate-700 mb-1.5.5">
                   Interested Disciplines / Branches
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -964,7 +904,7 @@ const Register = () => {
                 </p>
               </div>
 
-              <div className="p-3 bg-teal-50 border border-teal-200 rounded-xl text-xs text-teal-800 flex items-start gap-2">
+              <div className="p-3 bg-teal-50 border border-teal-200 rounded-lg text-xs text-teal-800 flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                 <span>
                   No college affiliation or enrollment number required. Prospective students get instant access to public benchmarks, college comparisons, and shortlist tools upon OTP email verification.
@@ -974,22 +914,19 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-lg text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Registering...' : 'Create Prospective Student Account'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
           )}
-
-          {/* ================================================================= */}
-          {/* 2. STUDENT FORM                                                   */}
-          {/* ================================================================= */}
+          {/* 2. STUDENT FORM */}
           {selectedRole === 'student' && (
             <form onSubmit={handleStudentSubmit} className="space-y-5" noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -998,13 +935,13 @@ const Register = () => {
                     value={studentForm.name}
                     onChange={handleStudentChange}
                     placeholder="e.g. Rahul Sharma"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     College Email *
                   </label>
                   <input
@@ -1013,7 +950,7 @@ const Register = () => {
                     value={studentForm.email}
                     onChange={handleStudentChange}
                     placeholder="student@college.edu"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                 </div>
@@ -1021,7 +958,7 @@ const Register = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Password *
                   </label>
                   <input
@@ -1030,7 +967,7 @@ const Register = () => {
                     value={studentForm.password}
                     onChange={handleStudentChange}
                     placeholder="Min 8 characters with letters & numbers"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   <p className="text-[11px] text-slate-500 mt-1">
                     Must be at least 8 characters long, containing at least one letter and one number.
@@ -1039,14 +976,14 @@ const Register = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Affiliated College *
                   </label>
                   <select
                     name="college"
                     value={studentForm.college}
                     onChange={handleStudentChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {colleges.map((c) => (
                       <option key={c._id} value={c._id}>
@@ -1060,7 +997,7 @@ const Register = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Enrollment No *
                   </label>
                   <input
@@ -1069,20 +1006,20 @@ const Register = () => {
                     value={studentForm.enrollmentNo}
                     onChange={handleStudentChange}
                     placeholder="e.g. 0101CSE24001"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.enrollmentNo && <p className="text-xs text-rose-600 mt-1">{errors.enrollmentNo}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Branch *
                   </label>
                   <select
                     name="branch"
                     value={studentForm.branch}
                     onChange={handleStudentChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {BRANCH_OPTIONS.map((b) => (
                       <option key={b} value={b}>
@@ -1093,7 +1030,7 @@ const Register = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Batch Year *
                   </label>
                   <input
@@ -1102,7 +1039,7 @@ const Register = () => {
                     value={studentForm.batchYear}
                     onChange={handleStudentChange}
                     placeholder="2026"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.batchYear && <p className="text-xs text-rose-600 mt-1">{errors.batchYear}</p>}
                 </div>
@@ -1110,7 +1047,7 @@ const Register = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     CGPA (0 - 10) *
                   </label>
                   <input
@@ -1120,13 +1057,13 @@ const Register = () => {
                     value={studentForm.cgpa}
                     onChange={handleStudentChange}
                     placeholder="8.50"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.cgpa && <p className="text-xs text-rose-600 mt-1">{errors.cgpa}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Active Backlogs *
                   </label>
                   <input
@@ -1135,13 +1072,13 @@ const Register = () => {
                     value={studentForm.backlogs}
                     onChange={handleStudentChange}
                     placeholder="0"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.backlogs && <p className="text-xs text-rose-600 mt-1">{errors.backlogs}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Phone *
                   </label>
                   <input
@@ -1150,14 +1087,14 @@ const Register = () => {
                     value={studentForm.phone}
                     onChange={handleStudentChange}
                     placeholder="9876543210"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.phone && <p className="text-xs text-rose-600 mt-1">{errors.phone}</p>}
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">
                   Technical Skills (Comma separated)
                 </label>
                 <input
@@ -1166,28 +1103,25 @@ const Register = () => {
                   value={studentForm.skills}
                   onChange={handleStudentChange}
                   placeholder="React, Node.js, Python, Java"
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-lg text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Registering...' : 'Register as College Student'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
           )}
-
-          {/* ================================================================= */}
-          {/* 3. TPO FORM (Join vs New College)                                 */}
-          {/* ================================================================= */}
+          {/* 3. TPO FORM (Join vs New College) */}
           {selectedRole === 'tpo' && (
             <div className="space-y-6">
               {/* TPO Mode Selector: Join Existing vs Register New College */}
-              <div className="flex p-1 bg-slate-100 rounded-xl">
+              <div className="flex p-1 bg-slate-100 rounded-lg">
                 <button
                   type="button"
                   onClick={() => setTpoMode('join')}
@@ -1215,7 +1149,7 @@ const Register = () => {
               {tpoMode === 'join' ? (
                 <form onSubmit={handleTpoSubmit} className="space-y-5" noValidate>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Officer Full Name *
                     </label>
                     <input
@@ -1224,13 +1158,13 @@ const Register = () => {
                       value={tpoForm.name}
                       onChange={handleTpoChange}
                       placeholder="e.g. Prof. Rajesh Gupta"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Official College Email *
                     </label>
                     <input
@@ -1239,13 +1173,13 @@ const Register = () => {
                       value={tpoForm.email}
                       onChange={handleTpoChange}
                       placeholder="tpo@college.edu"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Password *
                     </label>
                     <input
@@ -1254,7 +1188,7 @@ const Register = () => {
                       value={tpoForm.password}
                       onChange={handleTpoChange}
                       placeholder="Min 8 characters with letters & numbers"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     <p className="text-[11px] text-slate-500 mt-1">
                       Must be at least 8 characters long, containing at least one letter and one number.
@@ -1264,14 +1198,14 @@ const Register = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         Select Registered College *
                       </label>
                       <select
                         name="college"
                         value={tpoForm.college}
                         onChange={handleTpoChange}
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                       >
                         {colleges.map((c) => (
                           <option key={c._id} value={c._id}>
@@ -1282,7 +1216,7 @@ const Register = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         Contact Phone
                       </label>
                       <input
@@ -1291,7 +1225,7 @@ const Register = () => {
                         value={tpoForm.phone}
                         onChange={handleTpoChange}
                         placeholder="+91-9876543210"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1299,7 +1233,7 @@ const Register = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-lg text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{isSubmitting ? 'Submitting...' : 'Join as College TPO'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1313,7 +1247,7 @@ const Register = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         College Full Name *
                       </label>
                       <input
@@ -1322,13 +1256,13 @@ const Register = () => {
                         value={newCollegeForm.collegeName}
                         onChange={handleNewCollegeChange}
                         placeholder="e.g. National Institute of Technology Delhi"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.collegeName && <p className="text-xs text-rose-600 mt-1">{errors.collegeName}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         College Code *
                       </label>
                       <input
@@ -1337,7 +1271,7 @@ const Register = () => {
                         value={newCollegeForm.collegeCode}
                         onChange={handleNewCollegeChange}
                         placeholder="e.g. NITD"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none uppercase"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none uppercase"
                       />
                       {errors.collegeCode && <p className="text-xs text-rose-600 mt-1">{errors.collegeCode}</p>}
                     </div>
@@ -1345,7 +1279,7 @@ const Register = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         City *
                       </label>
                       <input
@@ -1354,20 +1288,20 @@ const Register = () => {
                         value={newCollegeForm.city}
                         onChange={handleNewCollegeChange}
                         placeholder="New Delhi"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.city && <p className="text-xs text-rose-600 mt-1">{errors.city}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         State *
                       </label>
                       <select
                         name="state"
                         value={newCollegeForm.state}
                         onChange={handleNewCollegeChange}
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                       >
                         {INDIAN_STATES.map((st) => (
                           <option key={st} value={st}>
@@ -1385,7 +1319,7 @@ const Register = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         Officer Full Name *
                       </label>
                       <input
@@ -1394,13 +1328,13 @@ const Register = () => {
                         value={newCollegeForm.tpoName}
                         onChange={handleNewCollegeChange}
                         placeholder="Officer Name"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.tpoName && <p className="text-xs text-rose-600 mt-1">{errors.tpoName}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         Officer Email *
                       </label>
                       <input
@@ -1409,7 +1343,7 @@ const Register = () => {
                         value={newCollegeForm.tpoEmail}
                         onChange={handleNewCollegeChange}
                         placeholder="tpo@college.edu"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.tpoEmail && <p className="text-xs text-rose-600 mt-1">{errors.tpoEmail}</p>}
                     </div>
@@ -1417,7 +1351,7 @@ const Register = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         Password *
                       </label>
                       <input
@@ -1426,7 +1360,7 @@ const Register = () => {
                         value={newCollegeForm.tpoPassword}
                         onChange={handleNewCollegeChange}
                         placeholder="Min 8 characters with letters & numbers"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       <p className="text-[11px] text-slate-500 mt-1">
                         Must be at least 8 characters long, containing at least one letter and one number.
@@ -1435,7 +1369,7 @@ const Register = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         Contact Phone *
                       </label>
                       <input
@@ -1444,20 +1378,20 @@ const Register = () => {
                         value={newCollegeForm.tpoPhone}
                         onChange={handleNewCollegeChange}
                         placeholder="+91-9876543210"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                       {errors.tpoPhone && <p className="text-xs text-rose-600 mt-1">{errors.tpoPhone}</p>}
                     </div>
                   </div>
 
-                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
+                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
                     Notice: Newly registered colleges require platform administrator approval before TPO login access is activated.
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-lg text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{isSubmitting ? 'Registering...' : 'Register College & TPO Account'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1466,13 +1400,10 @@ const Register = () => {
               )}
             </div>
           )}
-
-          {/* ================================================================= */}
-          {/* 4. RECRUITER FORM                                                 */}
-          {/* ================================================================= */}
+          {/* 4. RECRUITER FORM */}
           {selectedRole === 'recruiter' && (
             <div className="space-y-6">
-              <div className="flex p-1 bg-slate-100 rounded-xl">
+              <div className="flex p-1 bg-slate-100 rounded-lg">
                 <button
                   type="button"
                   onClick={() => setRecruiterForm((prev) => ({ ...prev, companyMode: 'new' }))}
@@ -1500,7 +1431,7 @@ const Register = () => {
               <form onSubmit={handleRecruiterSubmit} className="space-y-4" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Recruiter Full Name *
                     </label>
                     <input
@@ -1509,13 +1440,13 @@ const Register = () => {
                       value={recruiterForm.name}
                       onChange={handleRecruiterChange}
                       placeholder="e.g. Elena Rostova"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Official Corporate Email *
                     </label>
                     <input
@@ -1524,7 +1455,7 @@ const Register = () => {
                       value={recruiterForm.email}
                       onChange={handleRecruiterChange}
                       placeholder="recruiter@company.com"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                   </div>
@@ -1532,7 +1463,7 @@ const Register = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Password *
                     </label>
                     <input
@@ -1541,7 +1472,7 @@ const Register = () => {
                       value={recruiterForm.password}
                       onChange={handleRecruiterChange}
                       placeholder="Min 8 characters with letters & numbers"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                     <p className="text-[11px] text-slate-500 mt-1">
                       Must be at least 8 characters long, containing at least one letter and one number.
@@ -1550,7 +1481,7 @@ const Register = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Phone Number
                     </label>
                     <input
@@ -1559,7 +1490,7 @@ const Register = () => {
                       value={recruiterForm.phone}
                       onChange={handleRecruiterChange}
                       placeholder="+1-555-0199"
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1568,7 +1499,7 @@ const Register = () => {
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                        <label className="block text-sm font-medium text-slate-700 mb-1.5">
                           Company Name *
                         </label>
                         <input
@@ -1577,13 +1508,13 @@ const Register = () => {
                           value={recruiterForm.companyName}
                           onChange={handleRecruiterChange}
                           placeholder="e.g. Nexus AI Technologies"
-                          className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                         />
                         {errors.companyName && <p className="text-xs text-rose-600 mt-1">{errors.companyName}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                        <label className="block text-sm font-medium text-slate-700 mb-1.5">
                           Industry Sector *
                         </label>
                         <input
@@ -1592,14 +1523,14 @@ const Register = () => {
                           value={recruiterForm.industry}
                           onChange={handleRecruiterChange}
                           placeholder="e.g. Technology & Cloud Solutions"
-                          className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                          className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                         />
                         {errors.industry && <p className="text-xs text-rose-600 mt-1">{errors.industry}</p>}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                      <label className="block text-sm font-medium text-slate-700 mb-1.5">
                         Corporate Website
                       </label>
                       <input
@@ -1608,20 +1539,20 @@ const Register = () => {
                         value={recruiterForm.website}
                         onChange={handleRecruiterChange}
                         placeholder="https://company.com"
-                        className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                        className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                       />
                     </div>
                   </>
                 ) : (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-sm font-medium text-slate-700 mb-1.5">
                       Select Registered Company *
                     </label>
                     <select
                       name="companyId"
                       value={recruiterForm.companyId}
                       onChange={handleRecruiterChange}
-                      className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                      className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                     >
                       {companies.map((c) => (
                         <option key={c._id} value={c._id}>
@@ -1636,7 +1567,7 @@ const Register = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-lg text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>{isSubmitting ? 'Registering...' : 'Register as Recruiter'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1644,15 +1575,12 @@ const Register = () => {
               </form>
             </div>
           )}
-
-          {/* ================================================================= */}
-          {/* 5. ANALYST FORM                                                   */}
-          {/* ================================================================= */}
+          {/* 5. ANALYST FORM */}
           {selectedRole === 'analyst' && (
             <form onSubmit={handleAnalystSubmit} className="space-y-4" noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Analyst Full Name *
                   </label>
                   <input
@@ -1661,13 +1589,13 @@ const Register = () => {
                     value={analystForm.name}
                     onChange={handleAnalystChange}
                     placeholder="e.g. Dr. Shweta Rao"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Institutional Email Address *
                   </label>
                   <input
@@ -1676,7 +1604,7 @@ const Register = () => {
                     value={analystForm.email}
                     onChange={handleAnalystChange}
                     placeholder="shweta.rao@research.org"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                 </div>
@@ -1684,7 +1612,7 @@ const Register = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Organisation / Institution *
                   </label>
                   <input
@@ -1693,20 +1621,20 @@ const Register = () => {
                     value={analystForm.organisation}
                     onChange={handleAnalystChange}
                     placeholder="e.g. National Higher Education Council"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   {errors.organisation && <p className="text-xs text-rose-600 mt-1">{errors.organisation}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Organisation Type *
                   </label>
                   <select
                     name="organisationType"
                     value={analystForm.organisationType}
                     onChange={handleAnalystChange}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
                   >
                     {ORGANISATION_TYPES.map((ot) => (
                       <option key={ot} value={ot}>
@@ -1718,7 +1646,7 @@ const Register = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">
                   Purpose of Requesting Access *
                 </label>
                 <textarea
@@ -1727,7 +1655,7 @@ const Register = () => {
                   value={analystForm.purpose}
                   onChange={handleAnalystChange}
                   placeholder="e.g. Conducting comparative research on engineering graduate placement outcomes and NIRF accreditation benchmarks."
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                 />
                 <p className="text-[11px] text-slate-400 mt-0.5">
                   This explanation is reviewed by platform administrators to determine account approval.
@@ -1737,7 +1665,7 @@ const Register = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Designation / Title
                   </label>
                   <input
@@ -1746,12 +1674,12 @@ const Register = () => {
                     value={analystForm.designation}
                     onChange={handleAnalystChange}
                     placeholder="e.g. Senior Researcher"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">
                     Password *
                   </label>
                   <input
@@ -1760,7 +1688,7 @@ const Register = () => {
                     value={analystForm.password}
                     onChange={handleAnalystChange}
                     placeholder="Min 8 characters with letters & numbers"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
                   />
                   <p className="text-[11px] text-slate-500 mt-1">
                     Must be at least 8 characters long, containing at least one letter and one number.
@@ -1769,14 +1697,14 @@ const Register = () => {
                 </div>
               </div>
 
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
                 Notice: Analyst accounts require email verification followed by superadmin authorization. You will receive an approval notification once verified.
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-lg text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>{isSubmitting ? 'Submitting...' : 'Register as Observer Analyst'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1795,7 +1723,7 @@ const Register = () => {
           </div>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 };
 

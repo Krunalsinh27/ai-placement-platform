@@ -18,6 +18,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { confirmAction } from '../../utils/confirmStore';
 
 const SuperadminPendingAccounts = () => {
   const [accounts, setAccounts] = useState([]);
@@ -64,7 +65,7 @@ const SuperadminPendingAccounts = () => {
   };
 
   const handleReject = async (account) => {
-    if (!window.confirm(`Are you sure you want to reject and remove registration for ${account.name}?`)) {
+    if (!(await confirmAction({ title: 'Reject registration', message: `Are you sure you want to reject and remove registration for ${account.name}?`, confirmLabel: 'Reject and remove', tone: 'danger' }))) {
       return;
     }
     setActionLoadingId(account._id);

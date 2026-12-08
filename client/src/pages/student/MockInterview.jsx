@@ -27,6 +27,7 @@ import {
   Send,
   Loader2,
 } from 'lucide-react';
+import { confirmAction } from '../../utils/confirmStore';
 
 const COMMON_ROLES = [
   'Frontend Developer',
@@ -325,7 +326,7 @@ const MockInterview = () => {
 
   const handleDeleteSession = async (sessionId, e) => {
     e.stopPropagation();
-    if (!window.confirm('Are you sure you want to permanently delete this mock interview record?')) {
+    if (!(await confirmAction({ title: 'Delete interview record', message: 'Are you sure you want to permanently delete this mock interview record?', confirmLabel: 'Delete', tone: 'danger' }))) {
       return;
     }
 
@@ -418,8 +419,8 @@ const MockInterview = () => {
 
         {stage !== 'setup' && activeTab === 'interview' && (
           <button
-            onClick={() => {
-              if (window.confirm('Leave current interview session and start setup?')) {
+            onClick={async () => {
+              if (await confirmAction({ title: 'Leave interview session', message: 'Leave current interview session and start setup?', confirmLabel: 'Leave session' })) {
                 setStage('setup');
                 setCurrentSession(null);
               }
