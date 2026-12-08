@@ -120,10 +120,17 @@ sequenceDiagram
 - An "AI Explanation" view shows matched skills, evidence, missing skills and eligibility. Drives with no listed skills show no score instead of an unearned 100%.
 
 ### 6. Ask AI assistant (role-aware)
-- The model acts only as an **intent router** to a whitelist of tools, validated with Zod per role. It never writes or runs database queries.
-- Every tool is scoped by the caller's session: college for TPOs, company for recruiters, student profile for students.
-- Prompt-injection defenses: questions are bounded (up to 1,500 characters overall, 300 characters passed to the router), wrapped in delimited data blocks and rendered with a safe Markdown component (no raw HTML, links shown as plain text).
-- A curated help knowledge base answers common how-to questions with zero AI quota.
+- A per-turn **orchestrator** (`server/services/assistant/orchestrator.js`) uses the provider's native **function calling**. The model chooses from a whitelist of tools declared per role (`toolDeclarations.js`), with up to 3 tool calls per turn. It never writes or runs database queries.
+- Every tool is scoped by the caller's session: college for TPOs, company for recruiters, student profile for students. The model cannot supply or override tenant identifiers. Tool results are stripped of contact details, PII-redacted and size-capped before the model sees them.
+- Answers can use retrieved knowledge documents (RAG) with source citations, and keep a sliding memory window of the last 10 messages plus a summary of older ones. Responses stream over SSE.
+- A curated help knowledge base answers common how-to questions with zero AI quota. If AI is disabled, rate-limited or failing, a rule-based intent router (`intentRouter.js`, Zod-validated per role) answers from the same whitelisted tools instead.
+- Scope: besides platform data and placement workflows, the assistant also answers general career, resume, interview and coding questions (see the system prompt in `orchestrator.js`).
+- Prompt-injection defenses: questions are bounded to 1,500 characters, user text is PII-redacted before it is sent to the provider, tool output is treated as untrusted data, and replies are rendered with a safe Markdown component (no raw HTML, links shown as plain text).
+
+### 6a. Suggest-only agents
+Two agents watch for things that need attention and **suggest** actions. Plain code rules decide what to flag, so every suggestion can be explained from its evidence. The AI only writes wording (drafts and tips), and every AI output is validated with a fixed fallback. Neither agent acts on its own.
+- **Drive Operations Agent (TPO dashboard, "Today's actions")**: flags applications closing with eligible students not applied, platform tests starting within 48 hours that have no questions or are unpublished, candidate lists not frozen after the deadline, and student accounts waiting for approval. Scans run twice a day and on demand. For reminders, the TPO reviews and can edit the drafted message, and nothing is sent until they approve. Code: `server/services/agent/driveOps*.js`, API `/api/agent`.
+- **Student Career Agent (student dashboard, "Your next steps")**: flags expiring offers, interviews and tests coming up, eligible drives closing, a missing resume, and skill gaps against eligible drives, with a short AI tip for skill gaps. Suggestions are computed live per student and only dismissals are stored (for 7 days). Code: `server/services/agent/studentCareer*.js`, API `/api/student-agent`.
 
 ### 7. Mock interview
 - AI-generated interview questions with rubric-based feedback, STAR-format checks and daily limits per student.
@@ -152,7 +159,7 @@ sequenceDiagram
 | Documents | PDFKit, ExcelJS, CSV parser |
 | Jobs and email | BullMQ, Redis (optional in development), node-cron, Nodemailer, Brevo HTTP API |
 | Database | MongoDB 7 (indexes, unique constraints, TTL indexes, GridFS) |
-| Testing and CI | Node.js test harness (36 suites), Vitest (client), GitHub Actions |
+| Testing and CI | Node.js test harness (41 suites), Vitest (client), GitHub Actions |
 | Hosting | Render (API), Vercel (client), MongoDB Atlas |
 
 ---
@@ -333,12 +340,12 @@ Set these variables in the same terminal window that starts the API, so the API 
 ### Server
 ```bash
 cd server
-npm test               # runs all 36 suites sequentially against the test database
+npm test               # runs all 41 suites sequentially against the test database
 npm run test:fresh     # drops the test database first, then runs
 npm run test:auth      # run a single suite (see package.json for all test:* scripts)
 npm run ai:eval        # labeled AI evaluation harness (skill extraction, ATS invariance, routing)
 ```
-Suites cover, among others: date and time handling, email guard and queue, authentication, colleges and tenant isolation, notifications, pipeline and delivery modes, aptitude tests, analyst, superadmin and aspirant roles, storage, deployment configuration, production guards, reports and exports, AI features, assistant, mock interview, resume builder, smart analytics, red-team attacks, security headers, PII masking, rate limits, queue reliability, Redis failover, seed guard and concurrency.
+Suites cover, among others: date and time handling, email guard and queue, authentication, colleges and tenant isolation, notifications, pipeline and delivery modes, aptitude tests, analyst, superadmin and aspirant roles, storage, deployment configuration, production guards, reports and exports, AI features, assistant, drive operations and student career agents, mock interview, resume builder, smart analytics, red-team attacks, security headers, PII masking, rate limits, queue reliability, Redis failover, seed guard and concurrency.
 
 Tests use `MONGO_URI_TEST` (local `_test` database) and never touch the main database.
 
@@ -406,12 +413,12 @@ Global and per-user daily caps are stored in MongoDB (parse, analyze, chat, mock
 
 ### Deterministic vs generative
 - Scores, rankings, eligibility checks and at-risk flags are deterministic code, not AI output. Generative models never produce numeric candidate scores.
-- AI is used for text extraction, paraphrasing, interview feedback and intent routing.
+- AI is used for text extraction, paraphrasing, interview feedback, assistant answers with tool calling, and drafting reminder and tip wording for the suggest-only agents.
 - Resume tailoring never invents employers, skills, dates or metrics. Suggested numbers are placeholders that students must replace with real figures.
 - Learning plans use curated resources or generic resource types, not made-up links.
 
 ### Input bounds
-Resume PDFs up to 5 MB, pasted job descriptions up to 8,000 characters, assistant questions up to 1,500 characters (300 passed to the router), and a sliding memory window of the last 10 messages.
+Resume PDFs up to 5 MB, pasted job descriptions up to 8,000 characters, assistant questions up to 1,500 characters (300 in the rule-based fallback router), and a sliding memory window of the last 10 messages.
 
 ---
 
