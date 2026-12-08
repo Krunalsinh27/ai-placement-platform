@@ -2,6 +2,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { User, Student, College, Company, Aspirant, Notification } = require('../models');
 const generateTokenHelper = require('../utils/generateToken');
+const { JWT_ALGORITHM, getRefreshSecret } = require('../utils/jwtConfig');
 const emailService = require('../utils/emailService');
 
 const generateToken = generateTokenHelper.generateToken || generateTokenHelper;
@@ -1922,10 +1923,10 @@ const refreshToken = async (req, res, next) => {
       });
     }
 
-    const secret = process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET;
+    const secret = getRefreshSecret();
     let decoded;
     try {
-      decoded = jwt.verify(token, secret);
+      decoded = jwt.verify(token, secret, { algorithms: [JWT_ALGORITHM] });
     } catch (err) {
       res.clearCookie('refreshToken', CLEAR_COOKIE_OPTIONS);
       return res.status(401).json({

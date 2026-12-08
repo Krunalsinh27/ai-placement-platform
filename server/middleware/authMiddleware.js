@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const { User, Student } = require('../models');
+const { JWT_ALGORITHM } = require('../utils/jwtConfig');
 
 /**
  * Protect routes - Verifies JWT in Authorization header
@@ -25,7 +26,7 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
 
       // Verify token
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: [JWT_ALGORITHM] });
 
       // Fetch user from DB, excluding password
       req.user = await User.findById(decoded.id)
