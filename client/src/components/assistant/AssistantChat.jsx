@@ -47,6 +47,7 @@ import { useAuth } from '../../context/AuthContext';
 import { registerSessionResetHandler } from '../../utils/sessionManager';
 import SafeMarkdown from '../common/SafeMarkdown';
 import { groupConversationsByDate } from '../../utils/dateGrouping';
+import { confirmAction } from '../../utils/confirmStore';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
@@ -276,7 +277,7 @@ const AssistantChat = ({ role: propRole = null }) => {
   const handleDeleteConversation = async (e, convId) => {
     e.stopPropagation();
     setActiveMenuId(null);
-    if (!window.confirm('Are you sure you want to delete this conversation?')) {
+    if (!(await confirmAction({ title: 'Delete conversation', message: 'Are you sure you want to delete this conversation?', confirmLabel: 'Delete', tone: 'danger' }))) {
       return;
     }
     try {
@@ -293,7 +294,7 @@ const AssistantChat = ({ role: propRole = null }) => {
 
   // Clear all conversations
   const handleClearAll = async () => {
-    if (!window.confirm('Are you sure you want to delete all conversations?')) return;
+    if (!(await confirmAction({ title: 'Delete all conversations', message: 'Are you sure you want to delete all conversations?', confirmLabel: 'Delete all', tone: 'danger' }))) return;
     try {
       await api.delete('/assistant/conversations');
       setConversations([]);
