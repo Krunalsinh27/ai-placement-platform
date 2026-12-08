@@ -90,10 +90,8 @@ async function runProdGuardTests() {
     await User.deleteMany({ email: { $in: DEFAULT_EMAILS } });
     await Aspirant.deleteMany({});
 
-    // ========================================================
     // PART 1: Migration with NODE_ENV=production
     // Proves NO default users or profiles are created
-    // ========================================================
     console.log('2. Running migrateAuth with NODE_ENV=production on clean database...');
     process.env.NODE_ENV = 'production';
 
@@ -148,10 +146,8 @@ async function runProdGuardTests() {
     await College.findByIdAndDelete(testCollege._id);
     await User.findByIdAndDelete(testLegacyUser._id);
 
-    // ========================================================
     // PART 2: Migration with NODE_ENV=development
     // Proves default accounts are still created for local dev
-    // ========================================================
     console.log('3. Running migrateAuth with NODE_ENV=development...');
     process.env.NODE_ENV = 'development';
 
@@ -182,9 +178,7 @@ async function runProdGuardTests() {
 
     console.log('✓ Development mode verified: default superadmin, analyst, and aspirant accounts seeded properly\n');
 
-    // ========================================================
     // PART 3: seedSuperadmin password strength & default checks
-    // ========================================================
     console.log('4. Testing seed:superadmin password security guards...');
 
     // 4.1 Refuses password shorter than 12 characters
@@ -234,9 +228,7 @@ async function runProdGuardTests() {
     assert.strictEqual(createdSuperadmin.isEmailVerified, true);
     console.log('✓ Strong 12+ character non-default password accepted and superadmin created\n');
 
-    // ========================================================
     // PART 4: seedAdmin refuses execution in production
-    // ========================================================
     console.log('5. Testing seedAdmin execution guard in production mode...');
     const seedAdminProdRes = await runSeedAdminProcess({
       NODE_ENV: 'production',
@@ -248,9 +240,7 @@ async function runProdGuardTests() {
     );
     console.log('✓ seedAdmin refused in production mode with exit code 1\n');
 
-    // ========================================================
     // PART 5: AI Config & Security Guards
-    // ========================================================
     console.log('6. Testing AI service production security guards...');
     const { getProvider, isAiConfigured, callAiWithQuotaAndRetry } = require('../services/ai');
 
@@ -293,9 +283,7 @@ async function runProdGuardTests() {
     );
     console.log('✓ Missing AI key degrades gracefully without throwing unhandled exceptions\n');
 
-    // ========================================================
     // PART 6: Redis production startup guard
-    // ========================================================
     console.log('7. Testing REDIS_URL production configuration guard...');
     const { validateRedisConfig } = require('../config/redis');
 

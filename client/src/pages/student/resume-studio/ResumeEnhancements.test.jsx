@@ -17,9 +17,7 @@ import LanguageInput from './components/LanguageInput';
 import StudioPreview from './components/StudioPreview';
 
 describe('Phase 3, 4, 5 Resume Enhancements Unit Tests', () => {
-  // =========================================================================
   // 1. SKILLS NORMALIZATION & CATEGORIZATION TESTS
-  // =========================================================================
   describe('Skills Normalization & Categories', () => {
     it('1.1 should define all 10 required standard skill categories', () => {
       const categoryNames = DEFAULT_SKILL_CATEGORIES.map((c) => c.name);
@@ -108,9 +106,7 @@ describe('Phase 3, 4, 5 Resume Enhancements Unit Tests', () => {
     });
   });
 
-  // =========================================================================
   // 2. LANGUAGES NORMALIZATION & CHIPS TESTS
-  // =========================================================================
   describe('Languages Normalization & Chips', () => {
     it('2.1 should format language names to Title Case', () => {
       expect(formatLanguageName('english')).toBe('English');
@@ -159,9 +155,7 @@ describe('Phase 3, 4, 5 Resume Enhancements Unit Tests', () => {
     });
   });
 
-  // =========================================================================
   // 3. PROFILE LINKS DISPLAY & PREVIEW TESTS
-  // =========================================================================
   describe('Profile Links Display & Live Preview', () => {
     const baseResumeData = {
       contact: {

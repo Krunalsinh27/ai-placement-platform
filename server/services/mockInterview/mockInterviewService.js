@@ -13,9 +13,7 @@ const { callAiWithQuotaAndRetry, isAiConfigured } = require('../ai/aiClient');
 const { redactPII } = require('../ai/redactor');
 const { selectFallbackQuestions, FALLBACK_QUESTIONS } = require('./fallbackQuestionBank');
 
-// =============================================================================
 // ZOD VALIDATION SCHEMAS
-// =============================================================================
 
 const QuestionItemSchema = z.object({
   question: z.string().min(5),
@@ -78,9 +76,7 @@ const FinalReportSchema = z.object({
   improvementPlan: z.array(DayPlanSchema).length(7),
 });
 
-// =============================================================================
 // PROMPT DEFINITIONS
-// =============================================================================
 
 const QUESTIONS_SYSTEM_PROMPT = `You are an expert technical interviewer and university placement assessor.
 Generate realistic, high-quality interview questions tailored to the candidate's target role, interview type, difficulty level, and resume skills.
@@ -179,9 +175,7 @@ JSON SCHEMA:
   ]
 }`;
 
-// =============================================================================
 // OFFLINE DETERMINISTIC EVALUATORS & GENERATORS
-// =============================================================================
 
 /**
  * Checks for prompt injection attempts in student answers
@@ -439,9 +433,7 @@ function buildDefault7DayPlan(role) {
   ];
 }
 
-// =============================================================================
 // PRIVACY & SANITIZATION HELPERS
-// =============================================================================
 
 /**
  * Sanitizes questions for candidate viewing (hides expectedKeywords and ideal guidelines until submitted)
@@ -468,9 +460,7 @@ function sanitizeSessionForStudent(session) {
   return obj;
 }
 
-// =============================================================================
 // CORE SERVICE METHODS
-// =============================================================================
 
 class MockInterviewService {
   /**

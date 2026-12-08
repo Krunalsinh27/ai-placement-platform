@@ -154,9 +154,7 @@ async function runQueueReliabilityTests() {
   });
 
   try {
-    // =========================================================================
     // SECTION A: MOCK-BASED UNIT, BOUNDARY & SECURITY TESTS
-    // =========================================================================
     console.log('------------------------------------------------------');
     console.log('  SECTION A: MOCK-BASED UNIT & BOUNDARY TESTS');
     console.log('------------------------------------------------------\n');
@@ -265,9 +263,7 @@ async function runQueueReliabilityTests() {
     assert(workerResult && typeof workerResult.atsScore === 'number', 'Worker result must contain computed atsScore');
     console.log(`✓ Worker processed job cleanly with progress updates [${progressLog.join(', ')}] and ATS score: ${workerResult.atsScore}`);
 
-    // =========================================================================
     // AREA 2: WORKER-SIDE TENANT & OWNERSHIP ENFORCEMENT (DIRECT WORKER TESTS)
-    // =========================================================================
     console.log('\n------------------------------------------------------');
     console.log('  AREA 2 & 4: WORKER-SIDE TENANT & ERROR ENFORCEMENT');
     console.log('------------------------------------------------------\n');
@@ -379,9 +375,7 @@ async function runQueueReliabilityTests() {
     await MockInterviewSession.findByIdAndDelete(sessionB._id);
     console.log('✓ Worker authoritatively validated target student, drive, and session ownership across tenants');
 
-    // =========================================================================
     // AREA 5: IDEMPOTENCY, CONCURRENCY & RACE CONDITIONS
-    // =========================================================================
     console.log('\n------------------------------------------------------');
     console.log('  AREA 5: IDEMPOTENCY, CONCURRENCY & RACE CONDITIONS');
     console.log('------------------------------------------------------\n');
@@ -441,9 +435,7 @@ async function runQueueReliabilityTests() {
     assert(safeJobId.includes(String(userA._id)), 'Job ID must include userId');
     console.log(`✓ Safe Job ID verified: ${safeJobId}`);
 
-    // =========================================================================
     // AREA 1: GRACEFUL SHUTDOWN & OBSERVABILITY
-    // =========================================================================
     console.log('\n------------------------------------------------------');
     console.log('  AREA 1: GRACEFUL SHUTDOWN & HEALTH OBSERVABILITY');
     console.log('------------------------------------------------------\n');
@@ -516,9 +508,7 @@ async function runQueueReliabilityTests() {
     assert(sanitized.jdHash, 'jdHash stored instead of raw JD text');
     console.log('✓ Sensitive credentials stripped; SHA-256 hash and driveId reference stored');
 
-    // =========================================================================
     // SECTION B: REAL REDIS & BULLMQ LIVE INTEGRATION TESTS
-    // =========================================================================
     console.log('\n------------------------------------------------------');
     console.log('  SECTION B: REAL REDIS & BULLMQ LIVE INTEGRATION');
     console.log('------------------------------------------------------\n');

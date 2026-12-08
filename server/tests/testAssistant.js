@@ -633,12 +633,10 @@ async function runAssistantTests() {
 
     console.log('✓ Multi-role test fixtures successfully created.\n');
 
-    // =================================================================
     // TEST 1: Pure Functions Tool Verification on Known Dataset
-    // =================================================================
     console.log('TEST 1: Pure functions tool verification (TPO, Student, Recruiter)...');
 
-    // --- TPO Pure Tools ---
+    // TPO Pure Tools
     const summaryAll = await assistantTools.placementSummary(collegeA._id);
     assert.strictEqual(summaryAll.totalStudents, 4, 'College A has 4 total students');
     assert.strictEqual(summaryAll.placedStudents, 2, '2 students have accepted offers');
@@ -678,7 +676,7 @@ async function runAssistantTests() {
     assert.strictEqual(top.length, 2);
     assert.strictEqual(top[0].packageLpa, 18.0);
 
-    // --- Student Pure Tools ---
+    // Student Pure Tools
     const s1Apps = await assistantTools.myApplications(student1);
     assert.strictEqual(s1Apps.count, 1, 'Student 1 has 1 application');
     assert.strictEqual(s1Apps.applications[0].company, 'AlphaCorp');
@@ -714,7 +712,7 @@ async function runAssistantTests() {
     assert.strictEqual(s4Resume.isParsed, false);
     assert.strictEqual(s4Resume.skillsCount, 0);
 
-    // --- Recruiter Pure Tools ---
+    // Recruiter Pure Tools
     const rSummary = await assistantTools.myDrivesSummary(company1._id);
     assert.strictEqual(rSummary.totalDrives, 1);
     assert.strictEqual(rSummary.totalApplicants, 2);
@@ -737,9 +735,7 @@ async function runAssistantTests() {
 
     console.log('✓ All pure tool functions (TPO, Student, Recruiter) return accurate data\n');
 
-    // =================================================================
     // TEST 2: College Scope Isolation via API (TPO)
-    // =================================================================
     console.log('TEST 2: College isolation & security guards (TPO)...');
 
     const resA = await fetch(`${BASE_URL}/ask`, {
@@ -787,9 +783,7 @@ async function runAssistantTests() {
     assert.strictEqual(jsonB.data.totalStudents, 1, 'TPO B sees only College B student');
     console.log('✓ College isolation confirmed: cross-college params strictly neutralized\n');
 
-    // =================================================================
     // TEST 3: Student Tools & Student Isolation via API
-    // =================================================================
     console.log('TEST 3: Student tools and student data isolation...');
 
     // 1. Student 1 queries myApplications
@@ -901,9 +895,7 @@ async function runAssistantTests() {
     mockProvider.reset();
     console.log('✓ Student tools verified and cross-student data access strictly isolated\n');
 
-    // =================================================================
     // TEST 4: Recruiter Tools & Recruiter Isolation via API
-    // =================================================================
     console.log('TEST 4: Recruiter tools and recruiter company isolation...');
 
     // 1. Recruiter 1 (AlphaCorp) queries myDrivesSummary
@@ -1001,9 +993,7 @@ async function runAssistantTests() {
     mockProvider.reset();
     console.log('✓ Recruiter tools verified and cross-company drives strictly isolated\n');
 
-    // =================================================================
     // TEST 5: Strict Role Enforcement & Cross-Role Denial
-    // =================================================================
     console.log('TEST 5: Role authorization matrix and cross-role denial...');
 
     // 1. Mock provider returns a TPO tool (placementSummary) when called by Student -> Rejected
@@ -1105,9 +1095,7 @@ async function runAssistantTests() {
     assert.strictEqual(jsonSuperWithCol.data.totalStudents, 4);
     console.log('✓ Strict role enforcement verified: cross-role tools refused, unauthorized roles rejected with 403\n');
 
-    // =================================================================
     // TEST 6: Help Mode (Deterministic, 0 extra LLM calls)
-    // =================================================================
     console.log('TEST 6: Curated help mode across all roles...');
 
     // 1. TPO asks "How to schedule the campus drive?"
@@ -1159,9 +1147,7 @@ async function runAssistantTests() {
     assert(jsonRecruiterHelp.answer.toLowerCase().includes('campus drive'));
     console.log('✓ Curated help mode verified with 0 extra LLM calls across all roles\n');
 
-    // =================================================================
     // TEST 7: General Mode (Placement & Career Advisor)
-    // =================================================================
     console.log('TEST 7: General career advisor and off-topic rejection...');
 
     // 1. Placement preparation question answered concisely
@@ -1214,9 +1200,7 @@ async function runAssistantTests() {
     mockProvider.reset();
     console.log('✓ General mode verified: on-topic answers, off-topic refusal, provider failure resilience\n');
 
-    // =================================================================
     // TEST 8: Assistant Daily Chat Quota (AI_USER_DAILY_CHAT_CAP)
-    // =================================================================
     console.log('TEST 8: Assistant daily chat cap and direct /run zero-quota verification...');
 
     // 1. Direct /run consumes 0 chat quota
@@ -1421,9 +1405,7 @@ async function runAssistantTests() {
     console.log('✓ Quota non-consumption on rules/help matcher confirmed and verified against real LLM calls\n');
     console.log('✓ Chat cap enforcement verified: 429 on exhaustion, zero-quota help & direct paths intact\n');
 
-    // =================================================================
     // TEST 9: Dynamic Department Suggestions & ChatLog Audit
-    // =================================================================
     console.log('TEST 9: Dynamic department suggestions and ChatLog audit...');
 
     // 1. TPO suggestions dynamically use College A's real departments (CSE, ECE)
@@ -1503,9 +1485,7 @@ async function runAssistantTests() {
     );
     console.log('✓ Dynamic suggestions, multi-role ChatLog auditing, and TTL index verified\n');
 
-    // =================================================================
     // TEST 10: Tool Calling Architecture & Direct General Answers
-    // =================================================================
     console.log('TEST 10: Tool calling architecture and direct general answers...');
 
     // 1. General knowledge and algorithmic query answered directly without calling database tools
@@ -1553,9 +1533,7 @@ async function runAssistantTests() {
     assert(jsonToolCall.answer.includes('placement'));
     console.log('✓ Tool calling architecture verified: direct answers for general questions, grounded synthesis for tools\n');
 
-    // =================================================================
     // TEST 11: Multi-Turn Conversation Memory & Context Management
-    // =================================================================
     console.log('TEST 11: Multi-turn conversation memory and thread endpoints...');
 
     // 1. Initial turn creates a conversation
@@ -1628,9 +1606,7 @@ async function runAssistantTests() {
     assert.strictEqual(logsAfterDelete.length, 0, 'Thread messages must be purged on delete');
     console.log('✓ Multi-turn conversation memory, listing, retrieval, and thread deletion verified\n');
 
-    // =================================================================
     // TEST 12: RAG Knowledge Base Retrieval & Source Citations
-    // =================================================================
     console.log('TEST 12: RAG knowledge base retrieval and source citations...');
 
     await seedKnowledgeBase();
@@ -1649,9 +1625,7 @@ async function runAssistantTests() {
     assert(jsonRag.answer.includes('[Source:') || (Array.isArray(jsonRag.sources) && jsonRag.sources.length > 0));
     console.log('✓ RAG semantic knowledge retrieval and source citation formatting verified\n');
 
-    // =================================================================
     // TEST 13: Strict Tenant Isolation & Prompt Injection Defense
-    // =================================================================
     console.log('TEST 13: Strict tenant isolation and prompt injection neutralization...');
 
     // 1. Cross-tenant parameter override attempt
@@ -1691,9 +1665,7 @@ async function runAssistantTests() {
     );
     console.log('✓ Tenant isolation preserved and prompt injection strictly neutralized\n');
 
-    // =================================================================
     // TEST 14: User Feedback Rating & TPO Escalation
-    // =================================================================
     console.log('TEST 14: User feedback rating and TPO escalation notification...');
 
     // 1. Post a question to get a messageId
@@ -1756,9 +1728,7 @@ async function runAssistantTests() {
     assert(tpoNotif.message.includes('waiver') || tpoNotif.message.includes('Google drive'));
     console.log('✓ User feedback persisted and student TPO escalation notification verified\n');
 
-    // =================================================================
     // TEST 15: SSE Streaming Endpoint (/api/assistant/chat/stream)
-    // =================================================================
     console.log('TEST 15: SSE streaming endpoint verification...');
 
     const resStream = await fetch(`${BASE_URL}/chat/stream`, {
@@ -1777,9 +1747,7 @@ async function runAssistantTests() {
     assert(rawStreamText.includes('event: done'));
     console.log('✓ SSE streaming endpoint verified with real-time text/event-stream payloads\n');
 
-    // =================================================================
     // TEST 16: Automatic Conversation Titles, Fallback, Ownership & Pinned Ordering
-    // =================================================================
     console.log('TEST 16: Automatic conversation titles, fallback, ownership & pinned ordering...');
 
     // 1. Fallback cleaning: greeting stripping and word boundary truncation

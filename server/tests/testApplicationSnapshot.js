@@ -355,9 +355,7 @@ async function runApplicationSnapshotTests() {
       contentHash: '',
     });
 
-    // ========================================================================
     // TEST 1: applyToDrive creates immutable snapshot and marks version submitted
-    // ========================================================================
     let application1Id;
     await test('applyToDrive with { resumeId, versionId } creates resumeSnapshot and marks version submitted: true', async () => {
       const res = await fetch(`${baseUrl}`, {
@@ -397,9 +395,7 @@ async function runApplicationSnapshotTests() {
       assert.strictEqual(updatedVersion.submitted, true, 'Version must be marked submitted: true');
     });
 
-    // ========================================================================
     // TEST 2: Snapshot remains UNCHANGED after later resume edits
-    // ========================================================================
     await test('resumeSnapshot remains immutable even after student modifies resume data', async () => {
       resumeA.data.contact.fullName = 'Alice CHANGED Name';
       resumeA.data.summary = 'Brand new summary that was not part of the applied snapshot';
@@ -432,9 +428,7 @@ async function runApplicationSnapshotTests() {
       );
     });
 
-    // ========================================================================
     // TEST 3: Server-side contentHash verification
-    // ========================================================================
     await test('contentHash is computed server-side directly from the snapshot data', async () => {
       const appDoc = await Application.findById(application1Id);
       const expectedHash = crypto
@@ -449,9 +443,7 @@ async function runApplicationSnapshotTests() {
       );
     });
 
-    // ========================================================================
     // TEST 4: Default behavior: applyToDrive with no resumeId defaults to primary
-    // ========================================================================
     await test('applyToDrive without explicit resumeId defaults to primary resume latest version', async () => {
       const res = await fetch(`${baseUrl}`, {
         method: 'POST',
@@ -472,9 +464,7 @@ async function runApplicationSnapshotTests() {
       assert(!bobApp.resumeSnapshot || !bobApp.resumeSnapshot.data, 'Bob application should have no snapshot data');
     });
 
-    // ========================================================================
     // TEST 5: Scoped Read Authorization on GET /applications/:id/resume-snapshot
-    // ========================================================================
     await test('Owner student CAN read snapshot', async () => {
       const res = await fetch(`${baseUrl}/${application1Id}/resume-snapshot`, {
         headers: { Authorization: `Bearer ${tokenStudentA}` },
@@ -526,9 +516,7 @@ async function runApplicationSnapshotTests() {
       assert.strictEqual(res.status, 403);
     });
 
-    // ========================================================================
     // TEST 6: On-Demand PDF Export for Snapshot
-    // ========================================================================
     await test('Authorized recruiter streams valid on-demand ATS PDF from snapshot', async () => {
       const res = await fetch(`${baseUrl}/${application1Id}/resume-snapshot/pdf`, {
         headers: { Authorization: `Bearer ${tokenRecruiter1}` },
@@ -548,9 +536,7 @@ async function runApplicationSnapshotTests() {
       assert.strictEqual(res.status, 403);
     });
 
-    // ========================================================================
     // TEST 7: Legacy Applications without snapshot
-    // ========================================================================
     let legacyApp;
     await test('Legacy application without snapshot returns 404 on snapshot read endpoint', async () => {
       const legacyDrive = await Drive.create({
@@ -583,9 +569,7 @@ async function runApplicationSnapshotTests() {
       assert(data.message.includes('legacy application'));
     });
 
-    // ========================================================================
     // TEST 8: Projection Regression & Gating in getDriveApplications
-    // ========================================================================
     await test('getDriveApplications includes legitimate UI fields and gates resumeUrl for recruiters', async () => {
       const res = await fetch(`${baseUrl}/drive/${drive1._id}`, {
         headers: { Authorization: `Bearer ${tokenRecruiter1}` },
@@ -646,9 +630,7 @@ async function runApplicationSnapshotTests() {
       assert(appAlice.student.resumeUrl, 'resumeUrl must be preserved for same-college TPO');
     });
 
-    // ========================================================================
     // TEST 9: Live-resume leak prevention in streamResume
-    // ========================================================================
     await test('Recruiter is DENIED (403) access to live resume for student with snapshot application', async () => {
       // Recruiter 1 tries to access Alice's current live resume via GET /api/students/:id/resume
       // Alice has a snapshot application for drive1.
@@ -710,9 +692,7 @@ async function runApplicationSnapshotTests() {
       assert.notStrictEqual(tpoRes.status, 403, 'Same-college TPO must not be forbidden');
     });
 
-    // ========================================================================
     // TEST 10: Apply failure ordering
-    // ========================================================================
     await test('Apply failure ordering: version is NEVER marked submitted if application fails', async () => {
       // 10A: Ineligible student (Charlie CGPA 4.5 < min 7.0)
       const resumeC = await Resume.create({
@@ -823,9 +803,7 @@ async function runApplicationSnapshotTests() {
       );
     });
 
-    // ========================================================================
     // TEST 11: Application cover letter snapshot
-    // ========================================================================
     let applicationCoverLetterId;
     await test('applyToDrive records immutable coverLetter inside resumeSnapshot', async () => {
       const driveForCover = await Drive.create({
@@ -904,9 +882,7 @@ async function runApplicationSnapshotTests() {
       );
     });
 
-    // ========================================================================
     // TEST 12: Ranked applicants scoring snapshot parity & edit isolation
-    // ========================================================================
     await test('getRankedApplicants scores from resumeSnapshot.data and remains unchanged after student edits live resume', async () => {
       // Recruiter 1 checks ranked applicants for drive1 (which requires Node.js, Go)
       const rankRes1 = await fetch(`${driveBaseUrl}/${drive1._id}/ranked-applicants`, {
@@ -950,9 +926,7 @@ async function runApplicationSnapshotTests() {
       );
     });
 
-    // ========================================================================
     // TEST 13: Drive with no skill requirements returns score: null
-    // ========================================================================
     await test('getRankedApplicants returns score: null when drive has no skill requirements', async () => {
       const driveNoSkills = await Drive.create({
         company: company1._id,

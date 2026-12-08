@@ -65,9 +65,7 @@ async function runStorageTests() {
   }
 
   try {
-    // ==========================================
     // PART A: Direct storage.js driver tests
-    // ==========================================
     console.log('2. Testing storage.js driver validation and basic operations...');
     assert(isValidPdf({ buffer: DUMMY_PDF_BUFFER }), 'Valid PDF buffer should pass validation');
     assert(!isValidPdf({ buffer: Buffer.from('NOT A PDF FILE') }), 'Invalid buffer should fail validation');
@@ -115,9 +113,7 @@ async function runStorageTests() {
     assert.strictEqual(remainingFiles.length, 0, 'deleteResumeFile must remove file from GridFS');
     console.log('✓ GridFS storage driver: save, read stream, and delete verified\n');
 
-    // ==========================================
     // PART B: Migration script idempotency
-    // ==========================================
     console.log('3. Testing migrateResumesToGridfs.js migration & idempotency...');
     // Create temporary local file
     const uploadsDir = path.join(__dirname, '../uploads');
@@ -180,9 +176,7 @@ async function runStorageTests() {
     await User.findByIdAndDelete(migUser._id);
     await College.findByIdAndDelete(migCollege._id);
 
-    // ==========================================
     // PART C: Hermetic RBAC & Stream API Tests
-    // ==========================================
     console.log('4. Setting up fixtures for RBAC & streaming endpoint tests...');
     const app = express();
     app.use(express.json());
@@ -334,9 +328,7 @@ async function runStorageTests() {
     const tokenSuperadmin = generateAuthToken(userSuperadmin);
 
     try {
-      // ----------------------------------------
       // TEST WITH LOCAL STORAGE DRIVER
-      // ----------------------------------------
       console.log('5. Testing RBAC with STORAGE_DRIVER=local...');
       process.env.STORAGE_DRIVER = 'local';
 
@@ -398,9 +390,7 @@ async function runStorageTests() {
 
       console.log('✓ All 8 RBAC checks passed with STORAGE_DRIVER=local');
 
-      // ----------------------------------------
       // TEST WITH GRIDFS STORAGE DRIVER & FILE REPLACEMENT
-      // ----------------------------------------
       console.log('6. Testing RBAC & file replacement with STORAGE_DRIVER=gridfs...');
       process.env.STORAGE_DRIVER = 'gridfs';
 

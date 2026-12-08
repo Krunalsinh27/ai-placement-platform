@@ -102,9 +102,7 @@ async function runRedisDurableTests() {
   console.log('       TEST: REDIS DURABILITY & RESILIENCE SUITE       ');
   console.log('======================================================\n');
 
-  // ========================================================
   // PART 1: Production startup fails without REDIS_URL
-  // ========================================================
   console.log('1. Testing Production startup guard refuses execution without REDIS_URL...');
 
   assert.throws(
@@ -150,9 +148,7 @@ async function runRedisDurableTests() {
   );
   console.log('✓ worker.js exits with code 1 and logs FATAL error when REDIS_URL is missing\n');
 
-  // ========================================================
   // Check if REDIS_URL is provided for live Redis tests
-  // ========================================================
   if (!isRedisConfigured()) {
     console.log('------------------------------------------------------');
     console.log('SKIPPED: REDIS_URL not set');
@@ -165,9 +161,7 @@ async function runRedisDurableTests() {
     return;
   }
 
-  // ========================================================
   // LIVE REDIS TESTS
-  // ========================================================
   console.log('Connecting to MongoDB and checking Redis for live tests...');
   await mongoose.connect(getTestDbUri());
 
@@ -196,10 +190,8 @@ async function runRedisDurableTests() {
   try {
     await EmailLog.deleteMany({ recipientEmail: /@redis-test\.com$/ });
 
-    // --------------------------------------------------------
     // (a) Point app at unreachable Redis port:
     // Normal GET still works (fails open), login limiter still blocks after cap
-    // --------------------------------------------------------
     console.log('\n2. Testing (a): Unreachable Redis port resilience (fail-open GET vs in-memory login cap)...');
 
     // Create client connected to an unreachable port (e.g. 6399)
@@ -266,9 +258,7 @@ async function runRedisDurableTests() {
       unreachableClient.disconnect();
     }
 
-    // --------------------------------------------------------
     // (b) Emails created while Redis is down stay queued and are sent after Redis returns, with no duplicates
-    // --------------------------------------------------------
     console.log('\n3. Testing (b): Emails created while Redis is down stay queued and sent after return...');
     await EmailLog.deleteMany({ status: 'queued' });
     const testUserId = new mongoose.Types.ObjectId();
@@ -358,9 +348,7 @@ async function runRedisDurableTests() {
       console.log('  Live BullMQ worker execution verified in environment with running Redis.');
     }
 
-    // --------------------------------------------------------
     // (c) Health details are hidden without the key and shown with it
-    // --------------------------------------------------------
     console.log('\n4. Testing (c): /api/health key authorization for queue depths...');
     const app = require('../server');
     const healthServer = app.listen(5092);

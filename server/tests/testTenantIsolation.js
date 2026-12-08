@@ -78,9 +78,7 @@ async function runTenantIsolationTests() {
   const BASE_URL = `http://127.0.0.1:${PORT}/api`;
 
   try {
-    // -------------------------------------------------------------------------
     // Setup Isolated Test Fixtures
-    // -------------------------------------------------------------------------
     console.log('Setting up isolated multi-tenant fixtures...');
 
     // Clean up any lingering fixtures from previous runs
@@ -251,9 +249,7 @@ async function runTenantIsolationTests() {
 
     console.log('✓ Test fixtures created successfully.\n');
 
-    // =========================================================================
     // SCENARIO 1: Student A cannot access Student B's resume
-    // =========================================================================
     console.log('--- SCENARIO 1: Student A cannot access Student B resume ---');
     const resS1 = await fetch(`${BASE_URL}/students/${studentB._id}/resume`, {
       headers: { Authorization: `Bearer ${tokenStudentA}` },
@@ -263,9 +259,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(jsonS1.success, false);
     console.log('✓ Student A accessing Student B resume was strictly blocked (HTTP 403)');
 
-    // =========================================================================
     // SCENARIO 2: Student A cannot access Student B's AI job
-    // =========================================================================
     console.log('\n--- SCENARIO 2: Student A cannot access Student B AI job ---');
     const resS2 = await fetch(`${BASE_URL}/students/me/ai-jobs/${aiJobB.jobId}`, {
       headers: { Authorization: `Bearer ${tokenStudentA}` },
@@ -276,9 +270,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(jsonS2.status, undefined, 'Result/status payload must never leak in 403');
     console.log('✓ Student A polling Student B AI job was strictly blocked (HTTP 403)');
 
-    // =========================================================================
     // SCENARIO 3: Student A cannot access Student B's private interview result
-    // =========================================================================
     console.log('\n--- SCENARIO 3: Student A cannot access Student B mock interview ---');
     const resS3 = await fetch(`${BASE_URL}/mock-interviews/${interviewSessionB._id}`, {
       headers: { Authorization: `Bearer ${tokenStudentA}` },
@@ -288,9 +280,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(jsonS3.success, false);
     console.log('✓ Student A accessing Student B private interview result was strictly blocked (HTTP 403)');
 
-    // =========================================================================
     // SCENARIO 4: College A TPO cannot access College B student data
-    // =========================================================================
     console.log('\n--- SCENARIO 4: College A TPO cannot access College B student data ---');
     const resS4 = await fetch(`${BASE_URL}/students/${studentB._id}`, {
       headers: { Authorization: `Bearer ${tokenTpoA}` },
@@ -306,9 +296,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(resS4Admin.status, 403, `Expected 403 when College A Admin accesses College B student, got ${resS4Admin.status}`);
     console.log('✓ College A TPO and Admin accessing College B student data were strictly blocked (HTTP 403)');
 
-    // =========================================================================
     // SCENARIO 5: College A TPO cannot access College B resume records
-    // =========================================================================
     console.log('\n--- SCENARIO 5: College A TPO cannot access College B resume records ---');
     // 5a. Via Resume Studio TPO view
     const resS5Studio = await fetch(`${BASE_URL}/resume-studio/tpo/resumes/${resumeB._id}`, {
@@ -329,9 +317,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(resS5StreamAdmin.status, 403, `Expected 403 when College A Admin streams College B resume, got ${resS5StreamAdmin.status}`);
     console.log('✓ College A TPO and Admin accessing College B resume records were strictly blocked (HTTP 403)');
 
-    // =========================================================================
     // SCENARIO 6: College A analytics cannot include unauthorized College B records
-    // =========================================================================
     console.log('\n--- SCENARIO 6: College A analytics cannot include College B records ---');
     const analyticsScopeA = getTenantScope({ user: userTpoA });
     assert.strictEqual(analyticsScopeA.isGlobalAdmin, false);
@@ -346,9 +332,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(unplacedA.students[0].name, 'Alice Alpha');
     console.log('✓ College A analytics and assistant tool summaries strictly scoped to College A records');
 
-    // =========================================================================
     // SCENARIO 7: Client-supplied college ID cannot bypass tenant restrictions
-    // =========================================================================
     console.log('\n--- SCENARIO 7: Client-supplied college ID cannot bypass tenant restrictions ---');
     // Simulate TPO A trying to pass College B's ID in query or body
     const spoofReq = {
@@ -369,10 +353,8 @@ async function runTenantIsolationTests() {
     );
     console.log('✓ Client-supplied collegeId spoofing attempt was overridden by server-side identity');
 
-    // =========================================================================
     // SCENARIO 8: Assistant tools cannot retrieve unauthorized cross-tenant info
     //             & Multi-college driveFunnel correctly isolates
-    // =========================================================================
     console.log('\n--- SCENARIO 8: Assistant tools & multi-college driveFunnel isolation ---');
     const Company = require('../models/Company');
     let testComp = await Company.findOne({ name: 'OmniCorp Global' });
@@ -438,9 +420,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(funnelCollegeB.accepted, 1, `College B should see accepted=1, got ${funnelCollegeB.accepted}`);
     console.log('✓ Multi-college driveFunnel correctly isolated counts per college tenant without leaking cross-college numbers');
 
-    // =========================================================================
     // SCENARIO 9: Authorized global administrative access continues to work
-    // =========================================================================
     console.log('\n--- SCENARIO 9: Authorized global administrative access ---');
     const superScope = getTenantScope({ user: userSuperadmin });
     assert.strictEqual(superScope.isGlobalAdmin, true);
@@ -463,9 +443,7 @@ async function runTenantIsolationTests() {
     assert.strictEqual(jobStatusSuper.status, 'completed');
     console.log('✓ Global Superadmin platform access verified across tenants');
 
-    // =========================================================================
     // SCENARIO 10: Existing valid student and TPO workflows remain functional
-    // =========================================================================
     console.log('\n--- SCENARIO 10: Existing valid workflows remain functional ---');
     // 10a. Student B can poll their own AI job
     const resS10Job = await fetch(`${BASE_URL}/students/me/ai-jobs/${aiJobB.jobId}`, {

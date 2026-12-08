@@ -128,9 +128,7 @@ async function runSafetyAuditFixesTest() {
 
     console.log('✓ Seeded Company, College, Recruiter, TPO, Student fixtures');
 
-    // =========================================================================
     // ISSUE 1: Exact Student Drive Visibility Matrix
-    // =========================================================================
     console.log('\n--- ISSUE 1: Testing 5 Drive Visibility Records Separately ---');
 
     const futureDeadline = new Date(Date.now() + 86400000);
@@ -288,9 +286,7 @@ async function runSafetyAuditFixesTest() {
     assert.ok(!studentDriveIds.includes(rec5._id.toString()), 'Record 5 must not appear in /api/drives for student (unpublished)');
     console.log('✓ ISSUE 1 (/api/drives student scoping) passed completely');
 
-    // =========================================================================
     // ISSUE 2: Atomic and Concurrent Drive Finalization (10 simultaneous requests)
-    // =========================================================================
     console.log('\n--- ISSUE 2: Testing 10 Simultaneous Finalize Requests ---');
 
     const jobReq = await JobRequirement.create({
@@ -378,9 +374,7 @@ async function runSafetyAuditFixesTest() {
     assert.strictEqual(updatedDriveReq.drive.toString(), createdDriveId);
     console.log('✓ ISSUE 2 passed: All 10 simultaneous requests returned identical Drive ID, exactly 1 Drive created, atomic unique index holds');
 
-    // =========================================================================
     // ISSUE 3: Direct TPO Drive Creation vs Recruiter Mutual Approval
-    // =========================================================================
     console.log('\n--- ISSUE 3: Direct TPO Drive Creation vs Recruiter Mutual Approval ---');
 
     // Attempt 1: TPO attempts to directly create a drive linking to a recruiter JobRequirement

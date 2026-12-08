@@ -282,9 +282,7 @@ async function runTailoringTests() {
     const sampleJobDescription =
       'We are seeking a Backend Engineer with strong skills in Node.js, Docker, and MongoDB to optimize high-throughput distributed microservices.';
 
-    // ------------------------------------------------------------------------
     // TEST 1: POST /resumes/:id/tailor with custom JD & server-side session
-    // ------------------------------------------------------------------------
     await test('1. POST /resumes/:id/tailor generates proposals, validates them, and stores in TailorSession', async () => {
       mockProvider.reset();
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/tailor`, {
@@ -334,9 +332,7 @@ async function runTailoringTests() {
       generatedJdSnapshot = body.jdSnapshot;
     });
 
-    // ------------------------------------------------------------------------
     // TEST 2: Score Parity between Tailoring and Resume AI Analyzer
-    // ------------------------------------------------------------------------
     await test('2. Score Parity: baselineScore matches scoreResumeForTarget with SCORING_VERSION', async () => {
       const jdAnalysis = await analyzeJobDescription(sampleJobDescription, { userId: userStudentA._id });
       const analyzerScore = scoreResumeForTarget({
@@ -359,9 +355,7 @@ async function runTailoringTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 3: Drive ID & Multi-College Isolation
-    // ------------------------------------------------------------------------
     await test('3. POST /resumes/:id/tailor works with driveId and enforces college isolation', async () => {
       mockProvider.reset();
       // Drive A belongs to College A -> Student A is allowed
@@ -396,9 +390,7 @@ async function runTailoringTests() {
       assert.strictEqual(resDenied.status, 403, `Expected 403 Forbidden, got ${resDenied.status}`);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 4: Empty acceptedProposalIds returns 400
-    // ------------------------------------------------------------------------
     await test('4. POST /resumes/:id/tailor/apply fails with 400 when no proposals are accepted', async () => {
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/tailor/apply`, {
         method: 'POST',
@@ -417,9 +409,7 @@ async function runTailoringTests() {
       assert.strictEqual(body.success, false);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 5: Base Resume Protection & Version Recovery via Restore Endpoint
-    // ------------------------------------------------------------------------
     let preTailorVersionId = null;
     let tailoredVersionId = null;
 
@@ -491,9 +481,7 @@ async function runTailoringTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 6: Server-Trusted Proposals: Forged text in request is strictly ignored
-    // ------------------------------------------------------------------------
     await test('6. Server-trusted proposals: Forged proposed text sent by client is strictly ignored', async () => {
       mockProvider.reset();
       // Generate a fresh session
@@ -553,9 +541,7 @@ async function runTailoringTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 7: Unknown / invalid proposal ID rejected with 400
-    // ------------------------------------------------------------------------
     await test('7. Unknown proposal ID in acceptedProposalIds is rejected with 400', async () => {
       mockProvider.reset();
       const genRes = await fetch(`${baseUrl}/resumes/${resumeA._id}/tailor`, {
@@ -585,9 +571,7 @@ async function runTailoringTests() {
       assert.ok(applyBody.message.includes('Unknown or invalid proposal ID'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 8: Cross-student session rejection (403)
-    // ------------------------------------------------------------------------
     await test('8. Proposal from another student session is rejected with 403', async () => {
       mockProvider.reset();
       // Student A generates a session
@@ -628,9 +612,7 @@ async function runTailoringTests() {
       assert.ok(applyBody.message.includes('another student'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 9: Expired session rejected with 400
-    // ------------------------------------------------------------------------
     await test('9. Expired session is rejected with 400', async () => {
       mockProvider.reset();
       const genRes = await fetch(`${baseUrl}/resumes/${resumeA._id}/tailor`, {
@@ -665,9 +647,7 @@ async function runTailoringTests() {
       assert.ok(applyBody.message.includes('expired'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 10: Zod validation blocks empty request
-    // ------------------------------------------------------------------------
     await test('10. Zod validation blocks request without driveId or jobDescription (400)', async () => {
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/tailor`, {
         method: 'POST',
@@ -683,9 +663,7 @@ async function runTailoringTests() {
       assert.strictEqual(body.success, false);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 11: Tailor Daily Quota Cap Enforced (429 on Exhaustion)
-    // ------------------------------------------------------------------------
     await test('11. Tailor daily quota cap is strictly enforced (returns 429)', async () => {
       mockProvider.reset();
       const dateKey = AiUsage.getTodayKey();
@@ -718,9 +696,7 @@ async function runTailoringTests() {
       await AiUsage.deleteMany({});
     });
 
-    // ------------------------------------------------------------------------
     // TEST 12: Security & Isolation: Student B cannot tailor Student A's resume
-    // ------------------------------------------------------------------------
     await test('12. Security & Isolation: Student B cannot tailor or apply proposals to Student A resume (403/404)', async () => {
       mockProvider.reset();
       const resTailor = await fetch(`${baseUrl}/resumes/${resumeA._id}/tailor`, {

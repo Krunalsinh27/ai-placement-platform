@@ -57,9 +57,7 @@ const {
   ChatLog,
 } = require('../models');
 
-// -------------------------------------------------------------
 // REALISTIC FICTIONAL DATASETS
-// -------------------------------------------------------------
 
 const DEMO_COLLEGES = [
   {
@@ -351,9 +349,7 @@ const runDemoSeed = async (options = {}) => {
 
   const now = new Date();
 
-  // -------------------------------------------------------------
   // 1. COLLEGES & TPO USERS
-  // -------------------------------------------------------------
   console.log('[1/13] Seeding 4 Demo Colleges & TPO Accounts...');
   const collegeDocs = [];
   const tpoUserDocs = [];
@@ -423,9 +419,7 @@ const runDemoSeed = async (options = {}) => {
     });
   }
 
-  // -------------------------------------------------------------
   // 2. SUPERADMIN, ANALYSTS, ASPIRANTS
-  // -------------------------------------------------------------
   console.log('[2/13] Seeding Superadmin, Analysts & Aspirants...');
   let superadminUser = await User.findOne({ email: 'superadmin@platform.example' });
   if (!superadminUser) {
@@ -537,9 +531,7 @@ const runDemoSeed = async (options = {}) => {
     }
   }
 
-  // -------------------------------------------------------------
   // 3. RECRUITERS & COMPANIES
-  // -------------------------------------------------------------
   console.log('[3/13] Seeding 3 Demo Companies & Verified Recruiters...');
   const companyDocs = [];
   const recruiterUserDocs = [];
@@ -578,9 +570,7 @@ const runDemoSeed = async (options = {}) => {
     recruiterUserDocs.push(recUser);
   }
 
-  // -------------------------------------------------------------
   // 4. STUDENTS (12 per college = 48 students)
-  // -------------------------------------------------------------
   console.log('[4/13] Seeding 48 Students across Colleges & Branches...');
   const studentDocs = [];
   const studentEntries = [];
@@ -647,9 +637,7 @@ const runDemoSeed = async (options = {}) => {
     studentEntries.push({ profile: studentProfile, user: studentUser, collegeIdx: s.collegeIdx, cgpa: s.cgpa });
   }
 
-  // -------------------------------------------------------------
   // 5. JOB REQUIREMENTS (Draft, Published, Closed, Multi-College)
-  // -------------------------------------------------------------
   console.log('[5/13] Seeding Job Requirements (Single & Multi-College)...');
   const jobRequirements = [];
 
@@ -763,9 +751,7 @@ const runDemoSeed = async (options = {}) => {
     jobRequirements.push(req);
   }
 
-  // -------------------------------------------------------------
   // 6. DRIVE REQUESTS (Covering Every Supported Status)
-  // -------------------------------------------------------------
   console.log('[6/13] Seeding Drive Requests across All Lifecycle Statuses...');
   const driveRequests = [];
 
@@ -827,9 +813,7 @@ const runDemoSeed = async (options = {}) => {
     driveRequests.push(dr);
   }
 
-  // -------------------------------------------------------------
   // 7. DRIVES (Published/Unpublished, Multi-College, Eligibility)
-  // -------------------------------------------------------------
   console.log('[7/13] Seeding Recruitment Drives (Published, Unpublished, Multi-College)...');
   const driveDocs = [];
 
@@ -960,9 +944,7 @@ const runDemoSeed = async (options = {}) => {
     driveDocs.push(drive);
   }
 
-  // -------------------------------------------------------------
   // 8. APPLICATIONS (Every Status Spread Across Colleges)
-  // -------------------------------------------------------------
   console.log('[8/13] Seeding Applications across Colleges & Drives...');
   const applicationDocs = [];
 
@@ -1024,9 +1006,7 @@ const runDemoSeed = async (options = {}) => {
     applicationDocs.push(app);
   }
 
-  // -------------------------------------------------------------
   // 9. RECRUITMENT PIPELINE ROUNDS & PLATFORM TESTS
-  // -------------------------------------------------------------
   console.log('[9/13] Seeding Multi-Delivery Rounds (Platform Tests, Online External, Offline, Interview)...');
   const roundDocs = [];
 
@@ -1184,9 +1164,7 @@ const runDemoSeed = async (options = {}) => {
     }
   }
 
-  // -------------------------------------------------------------
   // 10. ROUND PARTICIPANTS & TEST ATTEMPTS
-  // -------------------------------------------------------------
   console.log('[10/13] Seeding Round Participants, Test Attempts (Submitted, In-Progress, Absent)...');
   const d3Apps = await Application.find({ drive: driveDocs[3]._id }).populate('student');
 
@@ -1323,9 +1301,7 @@ const runDemoSeed = async (options = {}) => {
     }
   }
 
-  // -------------------------------------------------------------
   // 11. PLACEMENT OFFERS ACROSS COLLEGES (3.5 - 18 LPA)
-  // -------------------------------------------------------------
   console.log('[11/13] Seeding Realistic Placements across All 4 Colleges...');
   const placementData = [
     // College 0: Ahmedabad
@@ -1368,9 +1344,7 @@ const runDemoSeed = async (options = {}) => {
     }
   }
 
-  // -------------------------------------------------------------
   // 12. RESUME STUDIO (Resumes in every state, versions, reviews)
-  // -------------------------------------------------------------
   console.log('[12/13] Seeding Resume Studio Artifacts (Draft, Active, Primary, Trashed, Reviews)...');
   const resumeStudents = [
     studentDocs[0],  // Aarav Patel
@@ -1587,9 +1561,7 @@ const runDemoSeed = async (options = {}) => {
     });
   }
 
-  // -------------------------------------------------------------
   // 13. NOTIFICATIONS, EMAIL LOGS, ASSISTANT CHAT & MOCK INTERVIEWS
-  // -------------------------------------------------------------
   console.log('[13/13] Seeding Notifications, Email Logs, AI Assistant Chat & Mock Interviews...');
 
   // Notifications
@@ -1703,9 +1675,7 @@ const runDemoSeed = async (options = {}) => {
     });
   }
 
-  // -------------------------------------------------------------
   // SEED SUMMARY COUNTS
-  // -------------------------------------------------------------
   const summaryCounts = {
     Colleges: await College.countDocuments({ isDemo: true }),
     Users: await User.countDocuments({ isDemo: true }),

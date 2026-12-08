@@ -20,9 +20,7 @@ const {
 const { generateResumePdf } = require('../services/resumeBuilder/pdfGenerator');
 const { AiUsage } = require('../models');
 
-// =============================================================================
 // ZOD VALIDATION SCHEMAS
-// =============================================================================
 
 const objectIdRegex = /^[0-9a-fA-F]{24}$/;
 const objectIdSchema = z.string().regex(objectIdRegex, 'Invalid ObjectId');

@@ -72,9 +72,7 @@ async function runResilienceTests() {
   await mongoose.connect(getTestDbUri());
 
   try {
-    // ========================================================
     // TEST 1: Unreachable Redis Port & < 2s Response with In-Memory Counters
-    // ========================================================
     console.log('1. Testing aiLimiter on unreachable Redis port (< 2s latency & in-memory counter)...');
 
     resetRateLimitCircuit();
@@ -157,9 +155,7 @@ async function runResilienceTests() {
         console.warn = origWarn;
       }
 
-      // ========================================================
       // TEST 2: Circuit Breaker (3 consecutive failures skip Redis for 30s)
-      // ========================================================
       console.log('\n2. Testing Circuit Breaker (skips Redis after 3 consecutive failures)...');
       // After requests 1, 2, and 3 failed on Redis, consecutiveFailures is 3 and circuit is OPEN
       assert(testStore._isCircuitOpen(), 'Circuit must be open after 3 consecutive failures');
@@ -177,9 +173,7 @@ async function runResilienceTests() {
       closedClient.disconnect();
     }
 
-    // ========================================================
     // TEST 3: Recovery when Redis returns
-    // ========================================================
     console.log('\n3. Testing Recovery when Redis returns...');
 
     let isRedisUp = false;
@@ -244,9 +238,7 @@ async function runResilienceTests() {
     assert.strictEqual(recoveringStore._isCircuitOpen(), false, 'Circuit must be closed after successful probe');
     console.log('✓ Store successfully recovers when Redis comes back: resets failure count and closes circuit');
 
-    // ========================================================
     // TEST 4: AI Request Budget (60s timeout, returns 504, quota NOT consumed)
-    // ========================================================
     console.log('\n4. Testing AI Request Budget (HTTP 504 on timeout & quota preserved)...');
 
     const testStudentUser = new mongoose.Types.ObjectId();
@@ -317,9 +309,7 @@ async function runResilienceTests() {
       await AiUsage.deleteMany({ user: testStudentUser });
     }
 
-    // ========================================================
     // TEST 5: Comprehensive Redis Lifecycle & Readiness (Scenarios 1-10)
-    // ========================================================
     console.log('\n5. Testing Comprehensive Redis Client Lifecycle & Readiness (Scenarios 1-10)...');
 
     const unhandledRejections = [];
@@ -329,9 +319,7 @@ async function runResilienceTests() {
     process.on('unhandledRejection', rejectionHandler);
 
     try {
-      // ----------------------------------------------------
       // Scenario 1: Redis already ready before application initialization
-      // ----------------------------------------------------
       console.log('  Scenario 1: Redis already ready before store initialization...');
       const readyClient = new Redis('redis://127.0.0.1:6379', {
         enableOfflineQueue: false,
@@ -350,9 +338,7 @@ async function runResilienceTests() {
       console.log('  ✓ Scenario 1 PASS: Ready Redis initializes cleanly with 0 failures');
       await readyClient.quit();
 
-      // ----------------------------------------------------
       // Scenario 2: Redis connecting when rate limiter initializes
-      // ----------------------------------------------------
       console.log('  Scenario 2: Redis connecting when rate limiter initializes...');
       const connectingClient = new Redis('redis://127.0.0.1:6379', {
         enableOfflineQueue: false,
@@ -373,9 +359,7 @@ async function runResilienceTests() {
       console.log('  ✓ Scenario 2 PASS: Connecting client initializes without tripping circuit');
       await connectingClient.quit();
 
-      // ----------------------------------------------------
       // Scenario 3: First request during Redis connection establishment
-      // ----------------------------------------------------
       console.log('  Scenario 3: First request arrives while Redis is still connecting...');
       const firstReqClient = new Redis('redis://127.0.0.1:6379', {
         enableOfflineQueue: false,
@@ -394,9 +378,7 @@ async function runResilienceTests() {
       console.log('  ✓ Scenario 3 PASS: First request during connection establishment uses Redis successfully');
       await firstReqClient.quit();
 
-      // ----------------------------------------------------
       // Scenario 4: Redis command failure handling
-      // ----------------------------------------------------
       console.log('  Scenario 4: Redis command failure falls back to memory safely...');
       const failingMockClient = {
         status: 'ready',
@@ -414,9 +396,7 @@ async function runResilienceTests() {
       assert.strictEqual(failingStore.consecutiveFailures, 1, 'Should record 1 failure');
       console.log('  ✓ Scenario 4 PASS: Command failure falls back to memory and records failure');
 
-      // ----------------------------------------------------
       // Scenario 5: In-memory fallback enforcement
-      // ----------------------------------------------------
       console.log('  Scenario 5: In-memory fallback strictly enforces rate limits...');
       const deadPortClient = new Redis('redis://127.0.0.1:6397', {
         enableOfflineQueue: false,
@@ -437,9 +417,7 @@ async function runResilienceTests() {
       console.log('  ✓ Scenario 5 PASS: In-memory fallback increments correctly when Redis is down');
       deadPortClient.disconnect();
 
-      // ----------------------------------------------------
       // Scenario 6: Circuit breaker activation after 3 consecutive failures
-      // ----------------------------------------------------
       console.log('  Scenario 6: Circuit breaker activates after 3 failures and skips Redis...');
       const cbClient = {
         status: 'ready',
@@ -464,9 +442,7 @@ async function runResilienceTests() {
       assert.strictEqual(cbRedisCalled, false, 'Circuit open must bypass Redis call');
       console.log('  ✓ Scenario 6 PASS: Circuit breaker trips after 3 failures and bypasses Redis');
 
-      // ----------------------------------------------------
       // Scenario 7: Redis recovery after connection failure
-      // ----------------------------------------------------
       console.log('  Scenario 7: Redis recovery after failure resets circuit and resumes Redis...');
       let mockRedisRecovered = false;
       const recClient = {
@@ -498,9 +474,7 @@ async function runResilienceTests() {
       assert.strictEqual(recStore._isCircuitOpen(), false);
       console.log('  ✓ Scenario 7 PASS: Probe on recovered Redis resets failures and closes circuit');
 
-      // ----------------------------------------------------
       // Scenario 8: Real Redis increment, decrement, and reset
-      // ----------------------------------------------------
       console.log('  Scenario 8: Real Docker Redis-backed increment, decrement, and reset...');
       const realClient = new Redis('redis://127.0.0.1:6379', {
         enableOfflineQueue: false,
@@ -526,9 +500,7 @@ async function runResilienceTests() {
       console.log('  ✓ Scenario 8 PASS: Real Redis increment, decrement, and resetKey operate accurately');
       await realClient.quit();
 
-      // ----------------------------------------------------
       // Scenario 9: Multiple limiters sharing dedicated client safely
-      // ----------------------------------------------------
       console.log('  Scenario 9: Multiple limiters sharing dedicated client without interference...');
       const sharedClient = getRateLimitRedisClient();
       const s1 = createFallbackStore('rl:shared_login:', sharedClient);
@@ -557,9 +529,7 @@ async function runResilienceTests() {
       assert.strictEqual(checkS2.totalHits, 1, 'Store 2 must remain isolated at 1');
       console.log('  ✓ Scenario 9 PASS: Multiple limiters share dedicated client with isolated counters');
 
-      // ----------------------------------------------------
       // Scenario 9b: GeneralRedisStore non-blocking init, reconnect preloading, and deduplication
-      // ----------------------------------------------------
       console.log('  Scenario 9b: GeneralRedisStore non-blocking init, deduplicated preloading, & reconnect...');
       const { createRedisStore, GeneralRedisStore } = require('../middleware/rateLimitMiddleware');
       const genClient = new Redis('redis://127.0.0.1:6379', {
@@ -593,9 +563,7 @@ async function runResilienceTests() {
       console.log('  ✓ Scenario 9b PASS: GeneralRedisStore non-blocking init & reconnect preload verified');
       await genClient.quit();
 
-      // ----------------------------------------------------
       // Scenario 10: Zero unhandled promise rejections
-      // ----------------------------------------------------
       console.log('  Scenario 10: Verifying zero unhandled promise rejections...');
       // Wait 150ms for any background timers or late rejections to surface
       await new Promise((r) => setTimeout(r, 150));

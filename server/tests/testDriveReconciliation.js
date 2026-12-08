@@ -156,9 +156,7 @@ async function runDriveReconciliationTests() {
 
     console.log('✓ Seeded College A, College B, TPO A, TPO B, Superadmin fixtures');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 1: Normal Finalized Request (Healthy Baseline)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 1: Normal Finalized Request (Healthy Baseline) ---');
     const normalReq = await DriveRequest.create({
       ...defaultDriveRequestFields,
@@ -183,9 +181,7 @@ async function runDriveReconciliationTests() {
     assert.strictEqual(report1.summary.autoRepairedCount, 0, 'Scenario 1: Expected 0 repaired');
     console.log('✓ Scenario 1 passed: Normal finalized drive request is recognized as healthy');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 2: Drive Created But Request Link Missing (Category A Auto-Repair)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 2: Drive Created But Request Link Missing (Category A Auto-Repair) ---');
     const reqUnlinked = await DriveRequest.create({
       ...defaultDriveRequestFields,
@@ -228,17 +224,13 @@ async function runDriveReconciliationTests() {
     assert.strictEqual(drivesAfterRepairCount, 1, 'Scenario 2: Auto-repair must never create duplicate Drive documents');
     console.log('✓ Scenario 2 passed: Category A unlinked drive auto-repaired, linked restored, zero duplicate drives');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 3: Request Linked to Existing Drive (Healthy Verification)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 3: Request Linked to Existing Drive (Healthy Verification) ---');
     const report3 = await reconcileDriveRequests({ collegeId: collegeA._id, dryRun: false });
     assert.strictEqual(report3.summary.totalInconsistencies, 0, 'Scenario 3: Expected 0 inconsistencies on re-scan after repair');
     console.log('✓ Scenario 3 passed: Re-scan confirms repaired records are completely healthy');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 4: Request Linked to Missing Drive (Category B Manual Review)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 4: Request Linked to Missing Drive (Category B Manual Review) ---');
     const nonExistentDriveId = new mongoose.Types.ObjectId();
     const reqBrokenDrive = await DriveRequest.create({
@@ -262,9 +254,7 @@ async function runDriveReconciliationTests() {
     // Clean up reqBrokenDrive so it doesn't clutter subsequent scenarios
     await DriveRequest.deleteOne({ _id: reqBrokenDrive._id });
 
-    // ------------------------------------------------------------------------
     // SCENARIO 5: Orphaned Drive Referencing Missing DriveRequest (Category C Manual Review)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 5: Orphaned Drive Referencing Missing DriveRequest (Category C) ---');
     const nonExistentReqId = new mongoose.Types.ObjectId();
     const orphanDrive = await Drive.create({
@@ -288,9 +278,7 @@ async function runDriveReconciliationTests() {
     // Clean up orphanDrive
     await Drive.deleteOne({ _id: orphanDrive._id });
 
-    // ------------------------------------------------------------------------
     // SCENARIO 6: Duplicate Drive References (Category D Manual Review)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 6: Duplicate Drive References (Category D Manual Review) ---');
     // Drop unique index temporarily to simulate legacy duplicate data
     await Drive.collection.dropIndex('driveRequest_1').catch(() => {});
@@ -335,9 +323,7 @@ async function runDriveReconciliationTests() {
     );
     console.log('✓ Scenario 6 passed: Category D duplicate drives flagged for manual review with 0 deletions');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 7: Unpublished Drive Protection (Category E)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 7: Unpublished Drive Protection (Category E) ---');
     // Subcase 7A: No valid TPO authorization -> MUST NOT publish
     const reqNoTpoAuth = await DriveRequest.create({
@@ -397,9 +383,7 @@ async function runDriveReconciliationTests() {
     await Drive.deleteMany({ _id: { $in: [unpublishedDriveA._id, unpublishedDriveB._id] } });
     await DriveRequest.deleteMany({ _id: { $in: [reqNoTpoAuth._id, reqWithTpoAuth._id] } });
 
-    // ------------------------------------------------------------------------
     // SCENARIO 8: Idempotency Verification
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 8: Idempotency Verification ---');
     const run1 = await reconcileDriveRequests({ collegeId: collegeA._id, dryRun: false });
     const run2 = await reconcileDriveRequests({ collegeId: collegeA._id, dryRun: false });
@@ -408,9 +392,7 @@ async function runDriveReconciliationTests() {
     assert.strictEqual(run2.summary.totalInconsistencies, run1.summary.totalInconsistencies, 'Inconsistencies must remain constant');
     console.log('✓ Scenario 8 passed: Reconciliation is strictly idempotent across consecutive executions');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 9: Multi-tenant Security & API Endpoints
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 9: Multi-tenant Security & API Endpoints ---');
 
     // 9.1: TPO A views their own college report -> 200 OK

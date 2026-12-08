@@ -71,16 +71,12 @@ async function runReportTests() {
     console.log('       TEST SUITE: TPO PLACEMENT REPORT & EXPORT       ');
     console.log('======================================================\n');
 
-    // ------------------------------------------------------------------------
     // CLEANUP PREVIOUS RUN ARTIFACTS
-    // ------------------------------------------------------------------------
     await College.deleteMany({ code: { $in: ['REP_COL_A', 'REP_COL_B'] } });
     await Company.deleteMany({ name: { $in: ['Report Acme Corp', 'Report Global Tech'] } });
     await User.deleteMany({ email: { $regex: /@report-test\.com$/ } });
 
-    // ------------------------------------------------------------------------
     // 1. FIXTURE SETUP
-    // ------------------------------------------------------------------------
     console.log('--- 1. Setting up Hermetic Test Fixtures ---');
 
     collegeA = await College.create({
@@ -426,9 +422,7 @@ async function runReportTests() {
     const studentToken = createToken(studentUser);
     const recruiterToken = createToken(recruiterUser);
 
-    // ------------------------------------------------------------------------
     // 2. KNOWN DATASET & SUMMARY METRICS TEST
-    // ------------------------------------------------------------------------
     console.log('\n--- 2. Testing Known Dataset Summary Metrics (College A) ---');
     const resA = await fetch(`${BASE_URL}/reports/placement`, {
       headers: { Authorization: `Bearer ${tpoAToken}` },
@@ -469,9 +463,7 @@ async function runReportTests() {
     console.log('✓ Summary metrics accurately match known dataset:');
     console.log(`   Total: ${sA.totalStudents}, Placed: ${sA.placedStudents} (${sA.placementPercentage}%), Avg: ${sA.averagePackage} LPA, Median: ${sA.medianPackage} LPA, Max: ${sA.highestPackage} LPA`);
 
-    // ------------------------------------------------------------------------
     // 3. DEPARTMENT-WISE, COMPANY-WISE, DRIVE-WISE & MONTHLY TREND
-    // ------------------------------------------------------------------------
     console.log('\n--- 3. Testing Breakdown Sections ---');
     const deptWise = dataA.data?.departmentWise || dataA.departmentWise;
     assert.ok(Array.isArray(deptWise), 'departmentWise must be an array');
@@ -516,9 +508,7 @@ async function runReportTests() {
     assert.ok(monthlyTrend.length >= 2, 'Must have monthly trends for Oct and Nov 2026');
     console.log('✓ Monthly trend verified:', monthlyTrend);
 
-    // ------------------------------------------------------------------------
     // 4. QUERY FILTERS (batchYear and department)
-    // ------------------------------------------------------------------------
     console.log('\n--- 4. Testing Query Filters ---');
     // Filter by batch 2025: should only return st5 (ME, 2025, unplaced)
     const resFilter2025 = await fetch(`${BASE_URL}/reports/placement?batch=2025`, {
@@ -544,9 +534,7 @@ async function runReportTests() {
     assert.strictEqual(sCSE.averagePackage, 15);
     console.log('✓ Department filter (?department=CSE) successfully isolated CSE cohort.');
 
-    // ------------------------------------------------------------------------
     // 5. MULTI-TENANCY & DATA ISOLATION
-    // ------------------------------------------------------------------------
     console.log('\n--- 5. Testing Multi-Tenancy & College Isolation ---');
     // TPO B requests their report: should ONLY see College B data (stB, 50 LPA)
     const resB = await fetch(`${BASE_URL}/reports/placement`, {
@@ -572,9 +560,7 @@ async function runReportTests() {
     );
     console.log('✓ Multi-tenancy verified: TPO is strictly scoped to own college.');
 
-    // ------------------------------------------------------------------------
     // 6. RBAC & ACCESS CONTROL (403 for student & recruiter)
-    // ------------------------------------------------------------------------
     console.log('\n--- 6. Testing RBAC Access Control ---');
     const resStudent = await fetch(`${BASE_URL}/reports/placement`, {
       headers: { Authorization: `Bearer ${studentToken}` },
@@ -587,9 +573,7 @@ async function runReportTests() {
     assert.strictEqual(resRecruiter.status, 403, 'Recruiter access must be rejected with 403');
     console.log('✓ Student and Recruiter roles are strictly blocked with 403 Forbidden.');
 
-    // ------------------------------------------------------------------------
     // 7. SUPERADMIN ACCESS
-    // ------------------------------------------------------------------------
     console.log('\n--- 7. Testing Superadmin Access ---');
     // Superadmin without collegeId -> 400
     const resSuperNoId = await fetch(`${BASE_URL}/reports/placement`, {
@@ -607,9 +591,7 @@ async function runReportTests() {
     assert.strictEqual(sSuper.totalStudents, 5);
     console.log('✓ Superadmin requires collegeId and can query any college placement report.');
 
-    // ------------------------------------------------------------------------
     // 8. EXPORT TESTS (XLSX & CSV)
-    // ------------------------------------------------------------------------
     console.log('\n--- 8. Testing Export Endpoints (XLSX & CSV) ---');
 
     // 8a. Excel Export (format=xlsx)
@@ -675,9 +657,7 @@ async function runReportTests() {
     }
     console.log('✓ Privacy verified: zero passwords, hashes, or tokens exposed in export.');
 
-    // ------------------------------------------------------------------------
     // 9. SPREADSHEET FORMULA INJECTION NEUTRALIZATION (XLSX & CSV)
-    // ------------------------------------------------------------------------
     console.log('\n--- 9. Testing Spreadsheet Formula Injection Neutralization ---');
     // Create dedicated college and students with malicious formula names:
     // '=HYPERLINK("http://evil","x")' and '+1+1'
@@ -844,9 +824,7 @@ async function runReportTests() {
     assert.ok(foundEvil2Xlsx, 'XLSX must contain neutralized +1+1 cell');
     console.log('✓ XLSX formula injection neutralization verified in Excel cells.');
 
-    // ------------------------------------------------------------------------
     // 10. HONEST registeredForPlacement (NO ARTIFICIAL FLOOR)
-    // ------------------------------------------------------------------------
     console.log('\n--- 10. Testing Honest registeredForPlacement (Floor Removed) ---');
     // Scenario: Placed student has NO Application record.
     // Confirm report returns registeredForPlacement: 0, placedStudents: 1
@@ -940,9 +918,7 @@ async function runReportTests() {
     );
     console.log(`✓ Floor removal verified: registeredForPlacement (${sHonest.registeredForPlacement}) < placedStudents (${sHonest.placedStudents}) reported honestly as they are.`);
 
-    // ------------------------------------------------------------------------
     // 11. NULL-SAFE Offer.packageLpa IN SERVER LOGIC & ACCEPTANCE FLOW
-    // ------------------------------------------------------------------------
     console.log('\n--- 11. Testing Null-safe Offer.packageLpa in Acceptance & Notifications ---');
     // Student accepts an offer where packageLpa is null
     const studentNullUser = await User.create({

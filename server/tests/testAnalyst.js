@@ -95,9 +95,7 @@ async function runAnalystTests() {
     console.log('       TASK 33A: ANALYST ROLE & ANALYTICS TESTS       ');
     console.log('======================================================\n');
 
-    // ------------------------------------------------------------------------
     // SETUP TEST DATA
-    // ------------------------------------------------------------------------
     console.log('--- Setting up Test Data ---');
 
     // 1. Colleges
@@ -392,9 +390,7 @@ async function runAnalystTests() {
     });
     const superadminToken = createToken(superadminUser);
 
-    // ------------------------------------------------------------------------
     // TEST 1: ANALYST REGISTRATION & APPROVAL WORKFLOW
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 1: Analyst Registration & Approval Workflow ---');
 
     const regRes = await fetch(`${BASE_URL}/auth/register-analyst`, {
@@ -478,9 +474,7 @@ async function runAnalystTests() {
     const analystToken = approvedLoginData.token;
     console.log('✓ Approved analyst logs in successfully and receives JWT token');
 
-    // ------------------------------------------------------------------------
     // TEST 2: RBAC ACCESS RESTRICTION ON /api/analytics
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 2: RBAC Access Restriction on /api/analytics ---');
 
     // TPO access -> 403
@@ -520,9 +514,7 @@ async function runAnalystTests() {
 
     console.log('✓ Role access control verified: 403 for TPO, Student, Recruiter; 200 for Analyst & Superadmin');
 
-    // ------------------------------------------------------------------------
     // TEST 3: UNAPPROVED COLLEGES EXCLUDED FROM AGGREGATES
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 3: Unapproved Colleges Exclusion ---');
 
     const colRes = await fetch(`${BASE_URL}/analytics/colleges`, {
@@ -536,9 +528,7 @@ async function runAnalystTests() {
     }
     console.log('✓ Unapproved colleges are strictly excluded from aggregates');
 
-    // ------------------------------------------------------------------------
     // TEST 4: DATA PRIVACY & ZERO PII VERIFICATION
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 4: Zero Student PII Audit ---');
 
     const endpointsToAudit = [
@@ -559,9 +549,7 @@ async function runAnalystTests() {
     }
     console.log('✓ Strict Data Privacy verified: zero personal student fields in any analytics response');
 
-    // ------------------------------------------------------------------------
     // TEST 5: SMALL-GROUP SUPPRESSION (<5 STUDENTS)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 5: Small-Group Suppression (<5 Students) ---');
 
     // College B has 3 students (< 5)
@@ -591,9 +579,7 @@ async function runAnalystTests() {
     }
     console.log('✓ Branch with <5 students returns "lt5" for counts');
 
-    // ------------------------------------------------------------------------
     // TEST 6: PLACED STUDENTS & ACCEPTED OFFERS COUNTING
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 6: Placed Students Counting (Accepted Offers Only) ---');
 
     // Filter to College A only
@@ -631,9 +617,7 @@ async function runAnalystTests() {
 
     console.log('✓ Unique placed counting verified: multiple accepted offers counted once, non-accepted offers ignored');
 
-    // ------------------------------------------------------------------------
     // TEST 7: UNIVERSAL FILTERS (State, BatchYear, Branch, CollegeIds)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 7: Universal Filters Application ---');
 
     // Filter by State = Delhi
@@ -682,9 +666,7 @@ async function runAnalystTests() {
 
     console.log('✓ Universal filters (state, batchYear, branch, collegeIds) successfully filter datasets');
 
-    // ------------------------------------------------------------------------
     // TEST 8: COLLEGE COMPARISON LIMIT & SIDE-BY-SIDE METRICS
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 8: College Comparison Limit & Side-by-Side ---');
 
     // Missing parameter -> 400
@@ -722,9 +704,7 @@ async function runAnalystTests() {
     }
     console.log('✓ Side-by-side comparison returned successfully for valid selection');
 
-    // ------------------------------------------------------------------------
     // TEST 9: EXPORT EXCEL & PDF
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 9: Analytics Export (Excel & PDF) ---');
 
     // Export Excel
@@ -759,9 +739,7 @@ async function runAnalystTests() {
     }
     console.log('✓ PDF export generated successfully with valid %PDF signature (buffer size:', pdfBuffer.byteLength, 'bytes)');
 
-    // ------------------------------------------------------------------------
     // TEST 10: FORMULA INJECTION NEUTRALIZATION IN ANALYTICS EXPORT
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 10: Formula Injection Neutralization in Analytics Export ---');
     // Create a company named '=1+1'
     const evilCompany = await Company.create({

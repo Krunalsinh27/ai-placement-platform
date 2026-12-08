@@ -914,9 +914,7 @@ async function topPackages(collegeId, params = {}) {
   }));
 }
 
-// =====================================================================
 // STUDENT TOOLS (Strictly scoped to the calling student's own record)
-// =====================================================================
 
 /**
  * S1. My Applications
@@ -1199,9 +1197,7 @@ async function myResumeStatus(student) {
   };
 }
 
-// =====================================================================
 // RECRUITER TOOLS (Strictly scoped to the recruiter's company)
-// =====================================================================
 
 /**
  * R1. My Drives Summary

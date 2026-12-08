@@ -33,9 +33,7 @@ const {
   DEFAULT_TIMEOUT_MS,
 } = require('./aiConfig');
 
-// ==========================================
 // Circuit Breaker State & Constants
-// ==========================================
 const CIRCUIT_CONFIG = {
   failureThreshold: 3, // Consecutive failures before tripping
   cooldownMs: 60_000,  // Cooldown time before probing (60 seconds)
@@ -114,9 +112,7 @@ function isCircuitOpen(providerName) {
   return false;
 }
 
-// ==========================================
 // Provider Registry & Resolution
-// ==========================================
 function getActiveProviderName() {
   return getPrimaryProvider();
 }
@@ -189,9 +185,7 @@ function waitWithJitter(attempt, baseDelay = 300, maxDelay = 2000) {
   return new Promise((resolve) => setTimeout(resolve, delay));
 }
 
-// ==========================================
 // Core Execution Functions
-// ==========================================
 
 /**
  * Executes a structured completion across the provider fallback chain.

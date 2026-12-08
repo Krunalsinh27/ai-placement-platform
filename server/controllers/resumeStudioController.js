@@ -418,9 +418,7 @@ const exportResumePdfHandler = async (req, res, next) => {
   }
 };
 
-// ============================================================================
 // Phase 11: TPO & Admin Resume Reviews
-// ============================================================================
 
 // GET /tpo/resumes
 const tpoListResumesHandler = async (req, res, next) => {

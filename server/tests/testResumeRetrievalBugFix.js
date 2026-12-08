@@ -70,9 +70,7 @@ async function runRegressionSuite() {
       );
     }
 
-    // -------------------------------------------------------------------------
     // TEST 1: create -> list -> get-by-id roundtrip
-    // -------------------------------------------------------------------------
     console.log('\n--- Test 1: create -> list -> get-by-id Roundtrip ---');
     const createRes = await fetch(`${baseUrl}/api/resume-studio/resumes`, {
       method: 'POST',
@@ -120,9 +118,7 @@ async function runRegressionSuite() {
     assert.strictEqual(getData.resume.title, 'Roundtrip Test Resume');
     console.log('  ✓ Fetched resume by ID with complete document payload');
 
-    // -------------------------------------------------------------------------
     // TEST 2: Old-style resume doc without deleted field opens successfully
-    // -------------------------------------------------------------------------
     console.log('\n--- Test 2: Old-Style Resume (No deleted Field) Retrieval ---');
     // Direct raw collection insert to bypass schema defaults and simulate pre-Trash legacy document
     const rawResume = await mongoose.connection.db.collection('resumes').insertOne({
@@ -149,9 +145,7 @@ async function runRegressionSuite() {
     assert.strictEqual(legacyGetData.resume.title, 'Legacy Pre-Trash Resume');
     console.log(`  ✓ Old-style resume without deleted field retrieved cleanly (HTTP 200)`);
 
-    // -------------------------------------------------------------------------
     // TEST 3: Trashed resume returns clear 410 Gone message & isDeleted metadata
-    // -------------------------------------------------------------------------
     console.log('\n--- Test 3: Trashed Resume Returns HTTP 410 with Restore Metadata ---');
     const trashActionRes = await fetch(`${baseUrl}/api/resume-studio/resumes/${createdId}/trash`, {
       method: 'POST',
@@ -173,9 +167,7 @@ async function runRegressionSuite() {
     );
     console.log(`  ✓ Trashed resume correctly returned HTTP 410: "${trashedGetData.message}"`);
 
-    // -------------------------------------------------------------------------
     // TEST 4: Restore from Trash brings resume back to accessible active state
-    // -------------------------------------------------------------------------
     console.log('\n--- Test 4: Restore from Trash Restores Retrieval Access ---');
     const restoreActionRes = await fetch(`${baseUrl}/api/resume-studio/resumes/${createdId}/restore-trash`, {
       method: 'POST',
@@ -192,9 +184,7 @@ async function runRegressionSuite() {
     assert.strictEqual(restoredGetData.resume.deleted, false);
     console.log('  ✓ Restored resume immediately retrievable via GET by ID');
 
-    // -------------------------------------------------------------------------
     // TEST 5: Cross-student access is rejected (403/404)
-    // -------------------------------------------------------------------------
     console.log('\n--- Test 5: Cross-Student Access Rejection ---');
     if (otherStudentToken) {
       const crossRes = await fetch(`${baseUrl}/api/resume-studio/resumes/${createdId}`, {
@@ -211,9 +201,7 @@ async function runRegressionSuite() {
       console.log('  ℹ Skipped cross-student check: single student in DB');
     }
 
-    // -------------------------------------------------------------------------
     // TEST 6: Non-existent resume ID returns HTTP 404
-    // -------------------------------------------------------------------------
     console.log('\n--- Test 6: Non-Existent Resume ID Returns HTTP 404 ---');
     const fakeId = new mongoose.Types.ObjectId().toString();
     const notFoundRes = await fetch(`${baseUrl}/api/resume-studio/resumes/${fakeId}`, {
@@ -225,9 +213,7 @@ async function runRegressionSuite() {
     assert.strictEqual(notFoundData.message, 'Resume not found');
     console.log(`  ✓ Non-existent resume returns HTTP 404: "${notFoundData.message}"`);
 
-    // -------------------------------------------------------------------------
     // TEST 7: Invalid ObjectId format returns HTTP 400
-    // -------------------------------------------------------------------------
     console.log('\n--- Test 7: Invalid ObjectId Format Returns HTTP 400 ---');
     const invalidRes = await fetch(`${baseUrl}/api/resume-studio/resumes/not-a-valid-id`, {
       headers: { Authorization: `Bearer ${studentToken}` },

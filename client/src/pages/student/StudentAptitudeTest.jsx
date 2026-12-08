@@ -347,9 +347,7 @@ export default function StudentAptitudeTest() {
   const unansweredCount = Math.max(0, questions.length - answeredCount);
   const currentQ = questions[currentIndex];
 
-  // ---------------------------------------------------------------------------
   // RENDER: LOADING & ERROR STATES
-  // ---------------------------------------------------------------------------
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
@@ -387,9 +385,7 @@ export default function StudentAptitudeTest() {
     );
   }
 
-  // ---------------------------------------------------------------------------
   // RENDER: COMPLETED / SUBMITTED RESULT VIEW
-  // ---------------------------------------------------------------------------
   if (['submitted', 'auto_submitted', 'expired'].includes(attemptStatus)) {
     const isAuto = attemptStatus === 'auto_submitted';
     const showScore = submissionResult?.showScore;
@@ -493,9 +489,7 @@ export default function StudentAptitudeTest() {
     );
   }
 
-  // ---------------------------------------------------------------------------
   // RENDER: PRE-TEST / INSTRUCTIONS SCREEN (not_started)
-  // ---------------------------------------------------------------------------
   if (attemptStatus === 'not_started') {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -672,9 +666,7 @@ export default function StudentAptitudeTest() {
     );
   }
 
-  // ---------------------------------------------------------------------------
   // RENDER: ACTIVE IN-PROGRESS TEST WORKSPACE
-  // ---------------------------------------------------------------------------
   const isTimeCritical = remainingSeconds > 0 && remainingSeconds <= 300; // < 5 mins
   const isTimeWarning = remainingSeconds > 300 && remainingSeconds <= 600; // < 10 mins
 

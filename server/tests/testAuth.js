@@ -98,9 +98,7 @@ async function runAuthTests() {
     const tpoToken = tpoLoginData.token;
     if (!tpoToken) throw new Error('Existing TPO login failed for test runner');
 
-    // -------------------------------------------------------------------
     // 1. Password Policy Validation on Registration
-    // -------------------------------------------------------------------
     console.log('--- 1. Testing Password Policy Validation (min 10 chars, not common, no name/email) ---');
     const weakPassRes = await fetch(`${BASE_URL}/auth/register`, {
       method: 'POST',
@@ -165,9 +163,7 @@ async function runAuthTests() {
     }
     console.log('✓ Rejected password containing user name');
 
-    // -------------------------------------------------------------------
     // 2. Registration Returns No Token & Dispatches OTP
-    // -------------------------------------------------------------------
     console.log('\n--- 2. Testing Registration Without Auto-Login (No JWT Returned) ---');
     const studentEmail = 'auth_test_student@testcollege.edu';
     const studentPassword = 'Quantum#2026!Alpha';
@@ -208,9 +204,7 @@ async function runAuthTests() {
     }
     console.log('✓ Database record confirmed: isEmailVerified=false, otpHash stored');
 
-    // -------------------------------------------------------------------
     // 3. Unverified Login is Rejected
-    // -------------------------------------------------------------------
     console.log('\n--- 3. Testing Unverified User Login Rejection ---');
     const unverifiedLoginRes = await fetch(`${BASE_URL}/auth/login`, {
       method: 'POST',
@@ -223,9 +217,7 @@ async function runAuthTests() {
     }
     console.log('✓ Unverified login rejected with status 403 and unverified flag');
 
-    // -------------------------------------------------------------------
     // 4. OTP Verification: Wrong Attempts, Max Limit & Expiry
-    // -------------------------------------------------------------------
     console.log('\n--- 4. Testing OTP Attempts, Invalidation & Expiry ---');
     // Wrong OTP 1-4
     for (let attempt = 1; attempt <= 4; attempt++) {
@@ -279,9 +271,7 @@ async function runAuthTests() {
     }
     console.log('✓ Expired OTP correctly rejected with clear error message');
 
-    // -------------------------------------------------------------------
     // 5. Resend OTP & 60-second Cooldown
-    // -------------------------------------------------------------------
     console.log('\n--- 5. Testing Resend OTP & 60-Second Cooldown ---');
     // Clear lastOtpSentAt so resend is allowed
     await User.updateOne({ email: studentEmail }, { $set: { lastOtpSentAt: null } });
@@ -321,9 +311,7 @@ async function runAuthTests() {
     }
     console.log('✓ Privacy protected: Resend returns generic success for unknown email');
 
-    // -------------------------------------------------------------------
     // 6. Successful Email Verification & Login
-    // -------------------------------------------------------------------
     console.log('\n--- 6. Testing Successful Email Verification & Login ---');
     // Generate known valid OTP
     const validOtp = '123456';
@@ -369,9 +357,7 @@ async function runAuthTests() {
     }
     console.log('✓ Login succeeded after email verification! Received JWT token');
 
-    // -------------------------------------------------------------------
     // 7. Account Lockout After 5 Wrong Passwords (15 Minutes)
-    // -------------------------------------------------------------------
     console.log('\n--- 7. Testing Account Lockout (5 Wrong Passwords -> 15 min lock) ---');
     for (let wrongPass = 1; wrongPass <= 4; wrongPass++) {
       const failRes = await fetch(`${BASE_URL}/auth/login`, {
@@ -414,9 +400,7 @@ async function runAuthTests() {
     await User.updateOne({ email: studentEmail }, { $set: { lockUntil: null, failedLoginAttempts: 0 } });
     console.log('✓ Account unlocked for next tests');
 
-    // -------------------------------------------------------------------
     // 8. Forgot Password & Reset Password Flow
-    // -------------------------------------------------------------------
     console.log('\n--- 8. Testing Forgot & Reset Password Flow ---');
     // Clear cooldown for forgot password test
     await User.updateOne({ email: studentEmail }, { $set: { lastOtpSentAt: null } });
@@ -498,9 +482,7 @@ async function runAuthTests() {
     }
     console.log('✓ Verified: Login successful with new password');
 
-    // -------------------------------------------------------------------
     // 9. Student Approval Flow When requireStudentApproval is True
-    // -------------------------------------------------------------------
     console.log('\n--- 9. Testing Student Approval Workflow (requireStudentApproval: true) ---');
     // Create dedicated college with requireStudentApproval: true
     const approvalCollege = await College.create({

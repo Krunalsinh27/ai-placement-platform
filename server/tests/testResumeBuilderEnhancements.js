@@ -101,9 +101,7 @@ async function runEnhancementsSuite() {
     );
   }
 
-  // --------------------------------------------------------------------------
   // TEST 2: Canonical Dashboard -> Individual Resume Retrieval Flow
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST 2: Dashboard API -> Detail API Retrieval Flow ---');
   const dashRes = await fetch(`${baseUrl}/api/resume-studio/resumes`, {
     headers: { Authorization: `Bearer ${tokenA}` },
@@ -130,9 +128,7 @@ async function runEnhancementsSuite() {
   assert.ok(detailData.resume.templateId, 'Resume must have templateId');
   console.log('  ✓ TEST 2: Canonical dashboard ID directly retrieved via detail API');
 
-  // --------------------------------------------------------------------------
   // TEST 3: Atomic Soft-Deletion and Primary Resume Auto-Promotion
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST 3: Atomic Deletion & Primary Resume Promotion ---');
   // Create disposable test resume 1 (Primary)
   const createRes1 = await fetch(`${baseUrl}/api/resume-studio/resumes`, {
@@ -207,9 +203,7 @@ async function runEnhancementsSuite() {
   await Resume.deleteOne({ _id: testResume2._id });
   console.log('  ✓ TEST 3c: Disposable test records cleaned up');
 
-  // --------------------------------------------------------------------------
   // TEST 4: Skills Categorization, Normalization & Backward Compatibility
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST 4: Skills Categorization & Normalization ---');
   // 10 categories check
   assert.strictEqual(DEFAULT_SKILL_CATEGORIES.length, 10);
@@ -241,9 +235,7 @@ async function runEnhancementsSuite() {
   assert.strictEqual(filteredCats[0].category, 'Programming Languages');
   console.log('  ✓ TEST 4: Skills normalization and backward compatibility verified');
 
-  // --------------------------------------------------------------------------
   // TEST 5: Language Normalization & Duplicate Prevention
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST 5: Language Normalization & Deduplication ---');
   assert.strictEqual(formatLanguageName('english'), 'English');
   assert.strictEqual(formatLanguageName('HINDI'), 'Hindi');
@@ -261,9 +253,7 @@ async function runEnhancementsSuite() {
   assert.deepStrictEqual(langDedup, ['English', 'Hindi']);
   console.log('  ✓ TEST 5: Language normalization, newline handling, and deduplication verified');
 
-  // --------------------------------------------------------------------------
   // TEST 6: PDF Generation with Actual Hyperlink Annotations
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST 6: PDF Hyperlink Annotations Verification ---');
   const samplePdfResume = {
     title: 'PDF Hyperlink Test',
@@ -328,9 +318,7 @@ async function runEnhancementsSuite() {
   );
   console.log('  ✓ TEST 6: PDF buffer verified: real PDFKit hyperlink annotations embedded for LinkedIn & GitHub');
 
-  // --------------------------------------------------------------------------
   // TEST 7: Cross-Student & Tenant Security Enforcement
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST 7: Cross-Student & Tenant Security Checks ---');
   if (tokenB) {
     const crossRes = await fetch(`${baseUrl}/api/resume-studio/resumes/${canonicalId}`, {
@@ -354,9 +342,7 @@ async function runEnhancementsSuite() {
   assert.strictEqual(missingRes.status, 404, 'Missing resume must return HTTP 404');
   console.log('  ✓ TEST 7c: Missing resume ID returns HTTP 404 cleanly');
 
-  // --------------------------------------------------------------------------
   // Teardown
-  // --------------------------------------------------------------------------
   try {
     const { closeQueueWorkers } = require('../utils/queueWorkers');
     await closeQueueWorkers().catch(() => {});

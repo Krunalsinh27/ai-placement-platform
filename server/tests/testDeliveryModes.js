@@ -69,9 +69,7 @@ async function runDeliveryTests() {
     console.log('    TASK 32A: DELIVERY MODES & INTERVIEW CLEANUP TESTS ');
     console.log('======================================================\n');
 
-    // ------------------------------------------------------------------------
     // SETUP: Colleges, Companies, Users, Tokens
-    // ------------------------------------------------------------------------
     console.log('--- Setting up Test Data ---');
     let collegeA = await College.findOne({ code: 'NITD' });
     if (!collegeA) {
@@ -263,9 +261,7 @@ async function runDeliveryTests() {
 
     console.log('✓ Test drive, applications, and rounds seeded successfully');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 1: Delivery Mode API Validations
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 1: Delivery Mode API Validations ---');
 
     // 1A: Attempt platform_test on a technical interview round -> 400
@@ -355,9 +351,7 @@ async function runDeliveryTests() {
     }
     console.log('✓ 1F: online_external successfully configured with valid meeting link');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 2: Slot Responses (No Embedded-Room Data & Completed Slots Non-Joinable)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 2: Slot Responses & Embedded-Room Removal ---');
 
     // Enroll students in Round 2 for slot auto-scheduling
@@ -453,9 +447,7 @@ async function runDeliveryTests() {
     }
     console.log('✓ Completed slot strictly returns canJoin: false (no join button/room rendered)');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 3: Schedule-Change Notification & Email Diff
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 3: Schedule-Change Notification & Email Diff ---');
 
     // Clear previous schedule_updated emails for clean counting
@@ -522,9 +514,7 @@ async function runDeliveryTests() {
     }
     console.log('✓ Duplicate check passed: no emails sent when schedule values did not change');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 4: Cleared vs Not-Cleared Results Notification
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 4: Cleared vs Not-Cleared Results Notification ---');
 
     // Update Round 1 participants: student1 cleared, student2 rejected
@@ -567,9 +557,7 @@ async function runDeliveryTests() {
     }
     console.log('✓ Rejected student received result notification indicating not selected');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 5: Printable Attendance Sheet PDF & Authorization Checks
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 5: Printable Attendance Sheet PDF & RBAC ---');
 
     // 5A: Recruiter A (Google) downloads attendance PDF -> 200
@@ -628,9 +616,7 @@ async function runDeliveryTests() {
     }
     console.log('✓ TPO modification of round settings blocked with 403 Forbidden (Recruiter only)');
 
-    // ------------------------------------------------------------------------
     // SCENARIO 6: Data Migration (migrateExistingPipelineData)
-    // ------------------------------------------------------------------------
     console.log('\n--- Scenario 6: Data Migration for Existing Rounds ---');
 
     // Create unmigrated rounds lacking deliveryMode

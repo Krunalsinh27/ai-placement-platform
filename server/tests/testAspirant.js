@@ -141,9 +141,7 @@ async function runAspirantTests() {
       status: 'approved',
     });
 
-    // ------------------------------------------------------------------------
     // TEST 1: Aspirant Registration, OTP Verification, and Auto-Approval
-    // ------------------------------------------------------------------------
     console.log('--- TEST 1: Aspirant Registration & OTP Auto-Approval ---');
     const aspirantEmail = 'raj.aspirant@aspirant-test.com';
 
@@ -210,9 +208,7 @@ async function runAspirantTests() {
 
     const aspirantToken = loginData.token;
 
-    // ------------------------------------------------------------------------
     // TEST 2: Aspirant Preferences GET & PUT
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 2: Aspirant Preferences (GET / PUT /api/aspirant/me) ---');
     const meRes = await fetch(`${BASE_URL}/aspirant/me`, {
       headers: { Authorization: `Bearer ${aspirantToken}` },
@@ -242,9 +238,7 @@ async function runAspirantTests() {
     }
     console.log('✓ Aspirant preferences successfully updated');
 
-    // ------------------------------------------------------------------------
     // TEST 3: Shortlist College CRUD & Public Aggregates
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 3: Shortlist College Management ---');
     const addShortlistRes = await fetch(`${BASE_URL}/aspirant/shortlist/${colA._id}`, {
       method: 'POST',
@@ -284,9 +278,7 @@ async function runAspirantTests() {
     }
     console.log('✓ College removed from shortlist');
 
-    // ------------------------------------------------------------------------
     // TEST 4: Comparison Save & Max 3 Limit
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 4: Comparison Feature & Max 3 Limits ---');
     // Attempt to save comparison with 4 colleges (Must return 400)
     const overLimitCompRes = await fetch(`${BASE_URL}/aspirant/comparisons`, {
@@ -348,9 +340,7 @@ async function runAspirantTests() {
     }
     console.log('✓ Saved comparison deleted successfully');
 
-    // ------------------------------------------------------------------------
     // TEST 5: RBAC Security - Aspirant Access to Other Protected APIs (Must be 403)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 5: Strict RBAC - Aspirant Blocked from Other APIs (403) ---');
     const blockedEndpoints = [
       { name: 'Students', url: `${BASE_URL}/students` },
@@ -372,9 +362,7 @@ async function runAspirantTests() {
     }
     console.log('✓ Aspirant receives HTTP 403 on every other API group');
 
-    // ------------------------------------------------------------------------
     // TEST 6: RBAC Security - Other Roles Blocked from Aspirant APIs (Must be 403)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 6: Strict RBAC - Other Roles Blocked from Aspirant APIs (403) ---');
     const otherUsers = [
       { role: 'student', email: 'stu@aspirant-test.com' },
@@ -403,9 +391,7 @@ async function runAspirantTests() {
     }
     console.log('✓ Non-aspirant roles strictly blocked with 403 on aspirant endpoints');
 
-    // ------------------------------------------------------------------------
     // TEST 7: Zero Student PII Audit on Aspirant Responses
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 7: Zero Student PII Audit in Aspirant Responses ---');
     // Add college back to shortlist to test cards
     await fetch(`${BASE_URL}/aspirant/shortlist/${colA._id}`, {
@@ -419,9 +405,7 @@ async function runAspirantTests() {
     auditPrivacy(shortlistAuditData);
     console.log('✓ Privacy verified: Zero student PII found in aspirant response');
 
-    // ------------------------------------------------------------------------
     // TEST 8: Dynamic Filter Values Endpoint
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 8: Dynamic Filter Values Endpoint ---');
     // Superadmin token to test analytics filter options
     const saUser = await User.create({
@@ -444,9 +428,7 @@ async function runAspirantTests() {
     }
     console.log('✓ Filter options returned dynamic states and batchYears');
 
-    // ------------------------------------------------------------------------
     // TEST 9: Seeded Aspirant Endpoints Verification (aspirant@portal.com)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 9: Seeded Aspirant Endpoints Verification ---');
     const seededAspirantEmail = 'aspirant@portal.com';
     let seededUser = await User.findOne({ email: seededAspirantEmail });
@@ -631,9 +613,7 @@ async function runAspirantTests() {
     });
     console.log('✓ Deleted trio comparison cleanly');
 
-    // ------------------------------------------------------------------------
     // TEST 10: Part B - Registration Recovery (Unverified re-registration & 409)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 10: Registration Recovery (Unverified Re-registration & 409) ---');
     const recoveryEmail = 'recovery.test@aspirant-test.com';
 
@@ -713,9 +693,7 @@ async function runAspirantTests() {
     }
     console.log('✓ Verified email registration correctly returns HTTP 409 with links prompt');
 
-    // ------------------------------------------------------------------------
     // TEST 11: Part A - Failed Email Send Handling & Cooldown Preservation
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 11: Failed Email Send Handling & Cooldown Preservation ---');
     const originalSendVerificationEmail = emailService.sendVerificationEmail;
     try {
@@ -760,9 +738,7 @@ async function runAspirantTests() {
       emailService.sendVerificationEmail = originalSendVerificationEmail;
     }
 
-    // ------------------------------------------------------------------------
     // TEST 12: Part A - Console Fallback When SMTP Unconfigured
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 12: Console Fallback Mode ---');
     const prevMode = process.env.EMAIL_MODE;
     try {
@@ -784,9 +760,7 @@ async function runAspirantTests() {
       process.env.EMAIL_MODE = prevMode;
     }
 
-    // ------------------------------------------------------------------------
     // TEST 13: Preferences Round-Trip (Registration Gujarat -> GET /me -> PUT /me)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 13: Aspirant Preferences Round-Trip & User Fields ---');
     const gujaratEmail = 'gujarat.student@aspirant-test.com';
 
@@ -895,9 +869,7 @@ async function runAspirantTests() {
     }
     console.log('✓ PUT /me safely preserved non-empty state and stream when empty values were submitted');
 
-    // ------------------------------------------------------------------------
     // TEST 14: Aspirant Recommendations Endpoint (GET /api/aspirant/recommendations)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 14: Aspirant Recommendations Endpoint ---');
 
     // 1. Setup company and drive for test offers

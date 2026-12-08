@@ -138,9 +138,7 @@ const evaluateAttempt = async (attempt, round) => {
   return { score: finalScore, percentage, totalPossibleMarks };
 };
 
-// =========================================================================
 // 1. RECRUITER QUESTION BANK CRUD & SETTINGS
-// =========================================================================
 
 const roundIdParamSchema = z.object({
   id: z.string().trim().refine((val) => mongoose.Types.ObjectId.isValid(val), {
@@ -978,9 +976,7 @@ const importQuestionsCSV = async (req, res, next) => {
   }
 };
 
-// =========================================================================
 // 2. STUDENT TEST FLOW (START, ATTEMPT, AUTOSAVE, SUBMIT, TAB SWITCH)
-// =========================================================================
 
 /**
  * Fisher-Yates deterministic or seeded shuffle
@@ -1466,9 +1462,7 @@ const recordTabSwitch = async (req, res, next) => {
   }
 };
 
-// =========================================================================
 // 3. RECRUITER & TPO TEST RESULTS & RE-TEST
-// =========================================================================
 
 /**
  * Get comprehensive test results table for a round

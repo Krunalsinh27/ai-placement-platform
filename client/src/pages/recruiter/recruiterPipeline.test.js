@@ -12,9 +12,7 @@ import {
 } from '../../utils/navigationHelper';
 
 describe('Recruiter Pipeline - Dialog Flow, Navigation & Window Validation', () => {
-  // =========================================================================
   // 1. DIALOG FLOW TESTS
-  // =========================================================================
   describe('1. Round Settings & Schedule Notification Dialog Flow', () => {
     it('1A. Saving settings hides settings modal and displays notify confirmation dialog on top', () => {
       const initialState = {
@@ -100,9 +98,7 @@ describe('Recruiter Pipeline - Dialog Flow, Navigation & Window Validation', () 
     });
   });
 
-  // =========================================================================
   // 2. SIDEBAR ACTIVE NAVIGATION TESTS
-  // =========================================================================
   describe('2. Sidebar Active Navigation Matching', () => {
     it('2A. Recruiter "Drive Pipeline" is active on both /recruiter/pipeline and /recruiter/drives/:id/pipeline', () => {
       expect(isRecruiterPipelineActive('/recruiter/pipeline')).toBe(true);
@@ -136,9 +132,7 @@ describe('Recruiter Pipeline - Dialog Flow, Navigation & Window Validation', () 
     });
   });
 
-  // =========================================================================
   // 3. ROUND SETTINGS WINDOW VALIDATION TESTS
-  // =========================================================================
   describe('3. Test Window Validation', () => {
     it('3A. Blocks saving if testWindowEnd is before testWindowStart', () => {
       const res = validateTestWindow({
@@ -249,9 +243,7 @@ describe('Recruiter Pipeline - Dialog Flow, Navigation & Window Validation', () 
     });
   });
 
-  // =========================================================================
   // 4. MISSING WINDOW WARNING BANNER TESTS
-  // =========================================================================
   describe('4. Missing Test Window Detection', () => {
     it('4A. Returns true for platform_test with enrolled students but no test window', () => {
       const roundWithParticipants = {
@@ -303,9 +295,7 @@ describe('Recruiter Pipeline - Dialog Flow, Navigation & Window Validation', () 
     });
   });
 
-  // =========================================================================
   // 5. DOUBLE CLICK / CONCURRENT SAVE PREVENTION TESTS
-  // =========================================================================
   describe('5. Double Click / Concurrent Save Prevention Tests', () => {
     it('5A. Double click on Save sends exactly one request and displays exactly one toast', async () => {
       const isSavingRef = { current: false };

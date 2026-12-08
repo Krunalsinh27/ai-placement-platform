@@ -229,9 +229,7 @@ const renderBaseLayout = ({
   `.trim();
 };
 
-// =========================================================================
 // 1. DRIVE PUBLISHED TO ELIGIBLE STUDENTS
-// =========================================================================
 const renderDrivePublishedTemplate = ({
   studentName,
   companyName,
@@ -276,9 +274,7 @@ const renderDrivePublishedTemplate = ({
   });
 };
 
-// =========================================================================
 // 2. APPLICATIONS CLOSED & ROUND SCHEDULED
-// =========================================================================
 const renderRoundScheduledTemplate = ({
   studentName,
   companyName,
@@ -324,9 +320,7 @@ const renderRoundScheduledTemplate = ({
   });
 };
 
-// =========================================================================
 // 3. INTERVIEW SLOT ASSIGNED (WITH .ICS CALENDAR ATTACHMENT)
-// =========================================================================
 const renderSlotAssignedTemplate = ({
   studentName,
   companyName,
@@ -375,9 +369,7 @@ const renderSlotAssignedTemplate = ({
   });
 };
 
-// =========================================================================
 // 4. REMINDERS (24 HOURS & 1 HOUR BEFORE SLOT OR BATCH)
-// =========================================================================
 const renderReminderTemplate = ({
   studentName,
   companyName,
@@ -432,9 +424,7 @@ const renderReminderTemplate = ({
   });
 };
 
-// =========================================================================
 // 5. YOU ARE CALLED (CALL NEXT IN QUEUE)
-// =========================================================================
 const renderCalledNextTemplate = ({
   studentName,
   companyName,
@@ -474,9 +464,7 @@ const renderCalledNextTemplate = ({
   });
 };
 
-// =========================================================================
 // 6. RESULT DECLARED (CLEARED OR NOT CLEARED)
-// =========================================================================
 const renderResultDeclaredTemplate = ({
   studentName,
   companyName,
@@ -525,9 +513,7 @@ const renderResultDeclaredTemplate = ({
   });
 };
 
-// =========================================================================
 // 7. OFFER RECEIVED
-// =========================================================================
 const renderOfferReceivedTemplate = ({
   studentName,
   companyName,
@@ -567,9 +553,7 @@ const renderOfferReceivedTemplate = ({
   });
 };
 
-// =========================================================================
 // 8. OFFER EXPIRING IN 48 HOURS
-// =========================================================================
 const renderOfferExpiringTemplate = ({
   studentName,
   companyName,
@@ -608,9 +592,7 @@ const renderOfferExpiringTemplate = ({
   });
 };
 
-// =========================================================================
 // 9. CUSTOM ANNOUNCEMENT
-// =========================================================================
 const renderAnnouncementTemplate = ({
   studentName,
   companyName,
@@ -653,9 +635,7 @@ const renderAnnouncementTemplate = ({
   });
 };
 
-// =========================================================================
 // 10. UPDATED SCHEDULE (CHANGE TO DATE, TIME, LINK, VENUE, OR MODE)
-// =========================================================================
 const renderScheduleUpdatedTemplate = ({
   studentName,
   companyName,

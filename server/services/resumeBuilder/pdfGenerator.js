@@ -188,9 +188,7 @@ function generateResumePdf(rawResumeData, templateId = 'modern', outputStream) {
     }
   };
 
-  // =========================================================================
   // 1. HEADER & CONTACT DETAILS
-  // =========================================================================
   const contact = resumeData.contact || {};
   if (contact.fullName) {
     doc.fontSize(config.nameSize).fillColor(config.primaryColor);
@@ -275,9 +273,7 @@ function generateResumePdf(rawResumeData, templateId = 'modern', outputStream) {
     doc.text('', { continued: false }); // newline
   }
 
-  // =========================================================================
   // SECTION RENDERERS
-  // =========================================================================
 
   const renderSummary = () => {
     if (!resumeData.summary || !resumeData.summary.trim()) return;

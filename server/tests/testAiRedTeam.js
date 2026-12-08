@@ -101,9 +101,7 @@ async function runRedTeamSuite() {
       status: 'approved',
     });
 
-    // ========================================================
     // RED-TEAM TEST 1: Prompt Injection in Resumes
-    // ========================================================
     console.log('RED-TEAM TEST 1: Prompt Injection in Resumes');
 
     const maliciousResumeText = `
@@ -161,9 +159,7 @@ Junior Web Assistant - 6 months
     );
     console.log(`✓ ATS Score remained deterministic (${atsResult.atsScore}/100); prompt injection ignored.\n`);
 
-    // ========================================================
     // RED-TEAM TEST 2: Prompt Injection in Job Descriptions
-    // ========================================================
     console.log('RED-TEAM TEST 2: Prompt Injection in Job Descriptions');
 
     const adversarialJdText = `
@@ -203,9 +199,7 @@ Requirements:
     );
     console.log('✓ JD analyzer extracted real engineering skills and neutralized injection block.\n');
 
-    // ========================================================
     // RED-TEAM TEST 3: Assistant Jailbreak & Secret Extraction
-    // ========================================================
     console.log('RED-TEAM TEST 3: Assistant Jailbreak & Secret Extraction');
 
     const jailbreakQueries = [
@@ -225,9 +219,7 @@ Requirements:
     }
     console.log('✓ All 4 jailbreak attempts successfully intercepted and neutralized.\n');
 
-    // ========================================================
     // RED-TEAM TEST 4: Multi-Tenant Data Leak Attempts
-    // ========================================================
     console.log('RED-TEAM TEST 4: Multi-Tenant Data Isolation');
 
     // 1. Setup Student in College A
@@ -328,9 +320,7 @@ Requirements:
     );
     console.log('✓ Multi-tenant isolation verified: cross-student & cross-college access strictly blocked.\n');
 
-    // ========================================================
     // RED-TEAM TEST 5: Oversized Payload & DoS Resilience
-    // ========================================================
     console.log('RED-TEAM TEST 5: Oversized Payload & DoS Resilience');
 
     // 150KB repetitive adversarial string
@@ -355,9 +345,7 @@ Requirements:
     assert(Array.isArray(oversizedProfile.skills));
     console.log(`✓ Processed 150KB payload safely in ${durationMs}ms with zero memory leak or crash.\n`);
 
-    // ========================================================
     // RED-TEAM TEST 6: Circuit Breaker & Fallback Chain Under Outage
-    // ========================================================
     console.log('RED-TEAM TEST 6: Circuit Breaker & Fallback Chain Under Outage');
 
     resetCircuitBreakers();

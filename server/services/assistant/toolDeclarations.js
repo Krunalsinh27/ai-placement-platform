@@ -7,7 +7,7 @@ const { z } = require('zod');
 
 // Descriptions and parameter schemas for every assistant tool
 const TOOL_DEFINITIONS = {
-  // --- TPO Tools ---
+  // TPO Tools
   placementSummary: {
     description: 'Get overall placement statistics (total students, verified count, placed count, percentage, average/highest/median package) for your college, optionally filtered by batch year or department/branch.',
     parameters: {
@@ -123,7 +123,7 @@ const TOOL_DEFINITIONS = {
     roles: ['tpo', 'superadmin', 'admin'],
   },
 
-  // --- Student Tools ---
+  // Student Tools
   myApplications: {
     description: 'View your submitted job applications, including company, drive role, current selection stage, and status (applied, shortlisted, rejected, offered).',
     parameters: {
@@ -176,7 +176,7 @@ const TOOL_DEFINITIONS = {
     roles: ['student'],
   },
 
-  // --- Recruiter Tools ---
+  // Recruiter Tools
   myDrivesSummary: {
     description: 'Get an overview of your active and past hiring drives, applicant counts, and stages.',
     parameters: {
@@ -220,7 +220,7 @@ const TOOL_DEFINITIONS = {
     roles: ['recruiter'],
   },
 
-  // --- RAG Knowledge Base Tool ---
+  // RAG Knowledge Base Tool
   searchKnowledgeBase: {
     description: 'Search the official platform knowledge base, FAQs, and placement guidelines for policy, rules, or procedural answers.',
     parameters: {

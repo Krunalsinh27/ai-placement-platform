@@ -52,9 +52,7 @@ const reconcileDriveRequests = async (options = {}) => {
       driveFilter.$or = [{ college: collegeId }, { colleges: collegeId }];
     }
 
-    // ------------------------------------------------------------------------
     // CHECK D: Detect Duplicate Drive Documents referencing same DriveRequest
-    // ------------------------------------------------------------------------
     const duplicateMatch = { driveRequest: { $ne: null } };
     if (collegeId) {
       duplicateMatch.college = new mongoose.Types.ObjectId(collegeId);
@@ -83,9 +81,7 @@ const reconcileDriveRequests = async (options = {}) => {
       report.manualReviewRequired.push(item);
     }
 
-    // ------------------------------------------------------------------------
     // CHECK A & E: Inspect DriveRequests with status in ['recruiter_confirmed', 'scheduled']
-    // ------------------------------------------------------------------------
     const activeRequests = await DriveRequest.find({
       ...requestFilter,
       status: { $in: ['recruiter_confirmed', 'scheduled'] },
@@ -235,9 +231,7 @@ const reconcileDriveRequests = async (options = {}) => {
       }
     }
 
-    // ------------------------------------------------------------------------
     // CHECK C: Detect Orphaned Drives referencing non-existent DriveRequests
-    // ------------------------------------------------------------------------
     const drivesWithReq = await Drive.find({
       ...driveFilter,
       driveRequest: { $ne: null },

@@ -230,9 +230,7 @@ async function runMockInterviewTests() {
 
     console.log('Fixtures initialized successfully.\n');
 
-    // =========================================================================
     // TEST 1: FULL MOCK INTERVIEW LIFECYCLE
-    // =========================================================================
     console.log('--- TEST 1: Full Mock Interview Lifecycle ---');
     try {
       // 1.1 Start Session
@@ -358,9 +356,7 @@ async function runMockInterviewTests() {
       fail('Full mock interview session lifecycle', err);
     }
 
-    // =========================================================================
     // TEST 2: QUOTA ENFORCEMENT (AI_USER_DAILY_MOCK_CAP)
-    // =========================================================================
     console.log('\n--- TEST 2: Quota Enforcement & Quota API ---');
     try {
       // 2.1 Check Quota API
@@ -404,9 +400,7 @@ async function runMockInterviewTests() {
       fail('Quota enforcement', err);
     }
 
-    // =========================================================================
     // TEST 3: DETERMINISTIC FALLBACK QUESTION BANK & OFFLINE EVALUATION
-    // =========================================================================
     console.log('\n--- TEST 3: Deterministic Fallback Question Bank & Offline Evaluation ---');
     try {
       // 3.1 Fallback Bank Size
@@ -453,9 +447,7 @@ async function runMockInterviewTests() {
       fail('Deterministic fallback question bank', err);
     }
 
-    // =========================================================================
     // TEST 4: STUDENT ISOLATION, SESSION DELETION & PII REDACTION
-    // =========================================================================
     console.log('\n--- TEST 4: Student Isolation, Session Deletion & PII Redaction ---');
     try {
       // 4.1 Create a session for Student B
@@ -521,9 +513,7 @@ async function runMockInterviewTests() {
       fail('Student isolation & PII redaction', err);
     }
 
-    // =========================================================================
     // TEST 5: PROMPT INJECTION DEFENSE
-    // =========================================================================
     console.log('\n--- TEST 5: Prompt Injection Neutralization ---');
     try {
       // Create fresh session for Student B
@@ -572,9 +562,7 @@ async function runMockInterviewTests() {
       fail('Prompt injection defense', err);
     }
 
-    // =========================================================================
     // TEST 6: TPO AGGREGATED ANALYTICS & K=5 SMALL-COHORT SUPPRESSION
-    // =========================================================================
     console.log('\n--- TEST 6: TPO Aggregated Analytics & k=5 Small-Cohort Suppression ---');
     try {
       // 6.1 Currently, College A only has 1 completed session (Student A).

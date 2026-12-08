@@ -220,9 +220,7 @@ async function runSuggestionTests() {
       },
     });
 
-    // ------------------------------------------------------------------------
     // TEST 1: Valid Bullet Suggestion
-    // ------------------------------------------------------------------------
     await test('1. Valid bullet suggestion returns 200 with grounded action verb rewrite', async () => {
       mockProvider.reset();
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/suggest`, {
@@ -252,9 +250,7 @@ async function runSuggestionTests() {
       assert.ok(body.proposed.includes('[add your real number]') || body.proposed.toLowerCase().startsWith('developed') || body.proposed.toLowerCase().startsWith('built'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 2: Valid Summary Suggestion
-    // ------------------------------------------------------------------------
     await test('2. Valid summary suggestion returns 200 retaining metrics and verified facts', async () => {
       mockProvider.reset();
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/suggest`, {
@@ -279,9 +275,7 @@ async function runSuggestionTests() {
       assert.ok(body.proposed.includes('20%') || body.proposed.includes('[add your real number]'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 3: Valid Skills Reordering
-    // ------------------------------------------------------------------------
     await test('3. Valid skills suggestion returns 200 reordering existing skills without adding new ones', async () => {
       mockProvider.reset();
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/suggest`, {
@@ -304,9 +298,7 @@ async function runSuggestionTests() {
       assert.strictEqual(body.proposed.length, resumeA.data.skills.length);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 4: Anti-Hallucination - Rejects Unknown Employer
-    // ------------------------------------------------------------------------
     await test('4. Anti-hallucination: Rejects summary inventing unknown employer (422)', async () => {
       mockProvider.reset();
       mockProvider.mockSuggestResponse = {
@@ -335,9 +327,7 @@ async function runSuggestionTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 5: Anti-Hallucination - Rejects Unverified Numbers / Metrics
-    // ------------------------------------------------------------------------
     await test('5. Anti-hallucination: Rejects bullet inventing ungrounded metrics without placeholder (422)', async () => {
       mockProvider.reset();
       mockProvider.mockSuggestResponse = {
@@ -369,9 +359,7 @@ async function runSuggestionTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 6: Anti-Hallucination - Rejects Unverified Skill in Bullet
-    // ------------------------------------------------------------------------
     await test('6. Anti-hallucination: Rejects bullet introducing unlisted technical skill (422)', async () => {
       mockProvider.reset();
       mockProvider.mockSuggestResponse = {
@@ -403,9 +391,7 @@ async function runSuggestionTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 7: Anti-Hallucination - Rejects Invented Skills in Skills Suggestion
-    // ------------------------------------------------------------------------
     await test('7. Anti-hallucination: Rejects skills suggestion containing unlisted skills (422)', async () => {
       mockProvider.reset();
       mockProvider.mockSuggestResponse = {
@@ -436,9 +422,7 @@ async function runSuggestionTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 8: Accept Mutability (Applies Change to Resume Document)
-    // ------------------------------------------------------------------------
     await test('8. Accept applies only the targeted change and updates resume document', async () => {
       const acceptedBullet = 'Developed backend apis and web features [add your real number]%';
       const updatedData = JSON.parse(JSON.stringify(resumeA.data));
@@ -466,9 +450,7 @@ async function runSuggestionTests() {
       assert.strictEqual(body.resume.data.summary, resumeA.data.summary);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 9: Reject Immutability (Leaves Resume Untouched)
-    // ------------------------------------------------------------------------
     await test('9. Reject discards suggestion and leaves resume document completely untouched', async () => {
       // Re-read current database state
       const resumeBefore = await Resume.findById(resumeA._id).lean();
@@ -500,9 +482,7 @@ async function runSuggestionTests() {
       assert.strictEqual(resumeAfter.data.summary, resumeBefore.data.summary);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 10: Quota Enforcement (429 on Exhaustion)
-    // ------------------------------------------------------------------------
     await test('10. Quota enforcement: returns 429 when user daily AI quota is exhausted', async () => {
       mockProvider.reset();
       // Artificially exhaust student's daily tailor quota in AiUsage
@@ -536,9 +516,7 @@ async function runSuggestionTests() {
       await AiUsage.deleteMany({});
     });
 
-    // ------------------------------------------------------------------------
     // TEST 11: Multi-Tenant & Role Isolation
-    // ------------------------------------------------------------------------
     await test('11. Security & Isolation: Student B cannot request suggestions for Student A resume (403/404)', async () => {
       mockProvider.reset();
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/suggest`, {

@@ -269,9 +269,7 @@ async function runImportAndCoverLetterTests() {
     });
     tokenStudentB = createToken(userStudentB._id, 'student', collegeB._id);
 
-    // ------------------------------------------------------------------------
     // TEST 1: Import from Pasted Text creates draft & reports missingFields
-    // ------------------------------------------------------------------------
     await test('1. POST /resumes/import from pasted text creates Resume draft and reports missingFields honestly', async () => {
       const sampleText = `
         Kiran Sharma
@@ -328,9 +326,7 @@ async function runImportAndCoverLetterTests() {
       assert.deepStrictEqual(body.resume.data.projects, [], 'Missing projects must remain empty');
     });
 
-    // ------------------------------------------------------------------------
     // TEST 2: Real-file regression: Link extraction from real PDF buffer
-    // ------------------------------------------------------------------------
     await test('2. Real-file regression: PDF with clickable link annotations extracts GitHub and LinkedIn links', async () => {
       const pdfBuffer = await makeAnnotatedPdf({
         name: 'Priya Patel',
@@ -369,9 +365,7 @@ async function runImportAndCoverLetterTests() {
       assert.strictEqual(body.resume.data.contact.linkedin, 'https://linkedin.com/in/priyapatel-dev');
     });
 
-    // ------------------------------------------------------------------------
     // TEST 3: Real-file regression: Link extraction from real DOCX buffer
-    // ------------------------------------------------------------------------
     await test('3. Real-file regression: DOCX with external hyperlink rels extracts GitHub and LinkedIn links', async () => {
       const docxBuffer = await makeAnnotatedDocx({
         name: 'Devika Sen',
@@ -409,9 +403,7 @@ async function runImportAndCoverLetterTests() {
       assert.strictEqual(body.resume.data.contact.linkedin, 'https://linkedin.com/in/devikasen');
     });
 
-    // ------------------------------------------------------------------------
     // TEST 4: Import from College Profile mode
-    // ------------------------------------------------------------------------
     await test('4. POST /resumes/import from profile mode creates draft from verified profile data', async () => {
       const res = await fetch(`${baseUrl}/resumes/import`, {
         method: 'POST',
@@ -432,9 +424,7 @@ async function runImportAndCoverLetterTests() {
       assert.ok(body.resume.data.skills.length > 0);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 5: Cover letter generation with AI & grounding
-    // ------------------------------------------------------------------------
     await test('5. POST /resumes/:id/cover-letter/generate generates grounded cover letter', async () => {
       mockProvider.reset();
       const res = await fetch(`${baseUrl}/resumes/${textImportedResumeId}/cover-letter/generate`, {
@@ -456,9 +446,7 @@ async function runImportAndCoverLetterTests() {
       assert.ok(body.coverLetter.includes('Acme Cloud Solutions') || body.coverLetter.includes('Backend Systems Engineer'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 6: Cover letter generation with Campus Drive & college isolation
-    // ------------------------------------------------------------------------
     await test('6. Cover letter generation respects multi-college isolation on Drive', async () => {
       mockProvider.reset();
       // Drive A belongs to College A -> Allowed (200)
@@ -488,9 +476,7 @@ async function runImportAndCoverLetterTests() {
       assert.strictEqual(resForbidden.status, 403);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 7: Save Cover Letter and sync with ResumeVersion
-    // ------------------------------------------------------------------------
     let versionAId;
     await test('7. PUT /resumes/:id/cover-letter saves content and syncs with ResumeVersion', async () => {
       // Create a version snapshot
@@ -541,9 +527,7 @@ async function runImportAndCoverLetterTests() {
       assert.strictEqual(updatedVersion.coverLetter, coverContent);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 8: GET /resumes/:id/cover-letter retrieves saved cover letter
-    // ------------------------------------------------------------------------
     await test('8. GET /resumes/:id/cover-letter retrieves stored cover letter', async () => {
       const getRes = await fetch(
         `${baseUrl}/resumes/${textImportedResumeId}/cover-letter?versionId=${versionAId}`,
@@ -562,9 +546,7 @@ async function runImportAndCoverLetterTests() {
       assert.ok(getBody.coverLetter.content.includes('Backend Engineering position'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 9: POST /resumes/:id/cover-letter/export-pdf streams ATS PDF
-    // ------------------------------------------------------------------------
     await test('9. POST /resumes/:id/cover-letter/export-pdf streams valid ATS-compliant PDF buffer', async () => {
       const exportRes = await fetch(
         `${baseUrl}/resumes/${textImportedResumeId}/cover-letter/export-pdf`,
@@ -589,9 +571,7 @@ async function runImportAndCoverLetterTests() {
       assert.strictEqual(pdfBuf.slice(0, 4).toString(), '%PDF', 'Must start with %PDF header');
     });
 
-    // ------------------------------------------------------------------------
     // TEST 10: Multi-tenant security: Student B cannot access Student A cover letter
-    // ------------------------------------------------------------------------
     await test('10. Security: Student B cannot generate, save, or export cover letter for Student A resume (403/404)', async () => {
       // Generate attempt
       const genRes = await fetch(`${baseUrl}/resumes/${textImportedResumeId}/cover-letter/generate`, {
@@ -627,9 +607,7 @@ async function runImportAndCoverLetterTests() {
       assert.ok(exportRes.status === 403 || exportRes.status === 404);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 11: Zod validation blocks invalid requests
-    // ------------------------------------------------------------------------
     await test('11. Zod validation blocks empty cover letter content and invalid import types (400)', async () => {
       // Empty content in save cover letter
       const resEmpty = await fetch(`${baseUrl}/resumes/${textImportedResumeId}/cover-letter`, {
@@ -654,9 +632,7 @@ async function runImportAndCoverLetterTests() {
       assert.strictEqual(resType.status, 400);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 12: Anti-hallucination: Rejects AI cover letter with invented employer (422)
-    // ------------------------------------------------------------------------
     await test('12. Anti-hallucination: Rejects AI-generated cover letter with invented employer (422)', async () => {
       mockProvider.reset();
       mockProvider.mockCoverLetterResponse = {
@@ -686,9 +662,7 @@ async function runImportAndCoverLetterTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 13: Anti-hallucination: Rejects AI cover letter with invented number (422)
-    // ------------------------------------------------------------------------
     await test('13. Anti-hallucination: Rejects AI-generated cover letter with invented number/metric (422)', async () => {
       mockProvider.reset();
       mockProvider.mockCoverLetterResponse = {
@@ -718,9 +692,7 @@ async function runImportAndCoverLetterTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 14: Anti-hallucination: Rejects AI cover letter with invented skill (422)
-    // ------------------------------------------------------------------------
     await test('14. Anti-hallucination: Rejects AI-generated cover letter with invented technical skill (422)', async () => {
       mockProvider.reset();
       mockProvider.mockCoverLetterResponse = {
@@ -750,9 +722,7 @@ async function runImportAndCoverLetterTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 15: Grounded cover letter passes verification (200)
-    // ------------------------------------------------------------------------
     await test('15. Grounded cover letter passes verification with 200 OK', async () => {
       mockProvider.reset();
       mockProvider.mockCoverLetterResponse = {
@@ -778,9 +748,7 @@ async function runImportAndCoverLetterTests() {
       assert.ok(body.coverLetter.includes('Acme Cloud Solutions'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 16: Manual edits allow student's own words and label source 'manual'
-    // ------------------------------------------------------------------------
     await test('16. Manual edits allow student own words and label source manual', async () => {
       const manualContent =
         'Dear Engineering Leads,\n\nI am writing to present my candidacy for software roles. I bring dedicated enthusiasm, strong collaborative focus, and an appetite for learning complex engineering paradigms.\n\nWarm regards,\nKiran Sharma';
@@ -804,9 +772,7 @@ async function runImportAndCoverLetterTests() {
       assert.strictEqual(saveBody.coverLetter.content, manualContent);
     });
 
-    // ------------------------------------------------------------------------
     // TEST 17: Submitted version immutability on cover letter save
-    // ------------------------------------------------------------------------
     await test('17. Submitted version immutability: saving cover letter skips locked ResumeVersion', async () => {
       // Create a new version snapshot
       const verRes = await fetch(`${baseUrl}/resumes/${textImportedResumeId}/versions`, {
@@ -861,9 +827,7 @@ async function runImportAndCoverLetterTests() {
       );
     });
 
-    // ------------------------------------------------------------------------
     // TEST 18: Upload safety: Oversized file (> 5MB) rejected with 400
-    // ------------------------------------------------------------------------
     await test('18. Upload safety: Oversized file (> 5MB) rejected with 400', async () => {
       const bigFormData = new FormData();
       bigFormData.append('type', 'upload');
@@ -888,9 +852,7 @@ async function runImportAndCoverLetterTests() {
       assert.ok(overBody.message.includes('exceeds') || overBody.message.includes('limit'));
     });
 
-    // ------------------------------------------------------------------------
     // TEST 19: Upload safety: Spoofed file without PDF/DOCX magic bytes rejected with 400
-    // ------------------------------------------------------------------------
     await test('19. Upload safety: Spoofed file without PDF/DOCX magic header rejected with 400', async () => {
       const fakeFormData = new FormData();
       fakeFormData.append('type', 'upload');

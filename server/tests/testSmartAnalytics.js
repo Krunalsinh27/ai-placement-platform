@@ -184,9 +184,7 @@ async function runTests() {
       status: 'approved',
     });
 
-    // ========================================================
     // TEST 1: Smart Drive Recommendations Ranking & Explainability
-    // ========================================================
     console.log('TEST 1: Smart Drive Recommendations Ranking & Explainability');
 
     const studentUser1 = await User.create({
@@ -315,9 +313,7 @@ async function runTests() {
     assert.strictEqual(resAlias.body.drives[0]._id, driveWeb._id.toString());
     console.log('✓ TEST 1 PASSED: Smart drive recommendations rank accurately and explain rationale.\n');
 
-    // ========================================================
     // TEST 2: Skill-Gap Learning Plan (Zod, URL Safety & Fallback)
-    // ========================================================
     console.log('TEST 2: Skill-Gap Learning Plan (Zod, URL Safety & Fallback)');
 
     // 1. Zod validation test: valid plan
@@ -405,9 +401,7 @@ async function runTests() {
     }
     console.log('✓ TEST 2 PASSED: Skill-gap learning plan validates Zod schema and enforces URL allowlist.\n');
 
-    // ========================================================
     // TEST 3: Transparent, Rule-Based At-Risk Student Assessment
-    // ========================================================
     console.log('TEST 3: Transparent, Rule-Based At-Risk Student Assessment');
 
     // Create a high-risk student (low CGPA, active backlogs, no resume, 0 applications)
@@ -485,9 +479,7 @@ async function runTests() {
     );
     console.log('✓ TEST 3 PASSED: Transparent rule-based at-risk assessment correctly flags and suggests actions.\n');
 
-    // ========================================================
     // TEST 4: TPO Weekly Placement Intelligence Summary & Tenant Isolation
-    // ========================================================
     console.log('TEST 4: TPO Weekly Placement Intelligence Summary & Tenant Isolation');
 
     // Create an application and offer in College A
@@ -546,9 +538,7 @@ async function runTests() {
     assert.strictEqual(resWeekly.body.metrics.totalStudents, 2);
     console.log('✓ TEST 4 PASSED: Weekly summary generated strictly from DB metrics with strict tenant isolation.\n');
 
-    // ========================================================
     // TEST 5: Analyst k=5 Small-Cohort Privacy Suppression
-    // ========================================================
     console.log('TEST 5: Analyst k=5 Small-Cohort Privacy Suppression');
 
     // College B has only 1 enrolled student (0 < 1 < 5)
@@ -603,9 +593,7 @@ async function runTests() {
     assert.strictEqual(resAnalystWeekly.body.metrics.totalStudents, 'lt5');
     console.log('✓ TEST 5 PASSED: Analyst views apply k=5 small-cohort suppression reliably.\n');
 
-    // ========================================================
     // TEST 6: Absolute Fairness Verification
-    // ========================================================
     console.log('TEST 6: Absolute Fairness Verification (Mathematical Invariance)');
 
     // Construct Candidate A: Female, Hindu, General category, College A

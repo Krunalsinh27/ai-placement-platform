@@ -122,9 +122,7 @@ async function runTests() {
   console.log('Resume Studio Phase 5: Template & Unicode Tests');
   console.log('========================================\n');
 
-  // --------------------------------------------------------------------------
   // TEST GROUP 1: Registry Parity & Template Definitions
-  // --------------------------------------------------------------------------
   console.log('--- TEST GROUP 1: Server and Client Registry Parity ---');
 
   const EXPECTED_TEMPLATES = [
@@ -176,9 +174,7 @@ async function runTests() {
     assert.strictEqual(minimal.lineColor, 'transparent', 'minimal-ats line color must be transparent');
   });
 
-  // --------------------------------------------------------------------------
   // TEST GROUP 2: PDF Export Across All 8 Templates
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST GROUP 2: PDF Export Across All 8 Templates ---');
 
   for (const templateId of EXPECTED_TEMPLATES) {
@@ -195,9 +191,7 @@ async function runTests() {
     });
   }
 
-  // --------------------------------------------------------------------------
   // TEST GROUP 3: Section Order Precedence (User custom vs Template default)
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST GROUP 3: Section Order Precedence ---');
 
   await itAsync('Template default order applies when resume has no custom sectionOrder (software-engineer)', async () => {
@@ -259,9 +253,7 @@ async function runTests() {
     assert(expIdx < skillsIdx, 'User custom order: EXPERIENCE must appear before SKILLS');
   });
 
-  // --------------------------------------------------------------------------
   // TEST GROUP 4: Unicode & Devanagari Font Rendering
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST GROUP 4: Unicode & Devanagari Font Rendering ---');
 
   await itAsync('Candidate name with accents and Devanagari renders without error', async () => {
@@ -309,9 +301,7 @@ async function runTests() {
     assert(text.includes('सॉफ्टवेयर') || text.includes('इंजीनियर'));
   });
 
-  // --------------------------------------------------------------------------
   // TEST GROUP 5: Placeholder Guard & Safety
-  // --------------------------------------------------------------------------
   console.log('\n--- TEST GROUP 5: Safety Guard Enforcements ---');
 
   it('Anti-placeholder guard blocks export if unresolved placeholder exists', () => {
@@ -331,9 +321,7 @@ async function runTests() {
     );
   });
 
-  // --------------------------------------------------------------------------
   // Summary
-  // --------------------------------------------------------------------------
   console.log('\n========================================');
   console.log(`Phase 5 Template Tests Finished: ${testsPassed} passed, ${testsFailed} failed`);
   console.log('========================================\n');
