@@ -193,6 +193,7 @@ app.use('/api/job-requirements', require('./routes/jobRequirementRoutes'));
 app.use('/api/drive-requests', require('./routes/driveRequestRoutes'));
 app.use('/api/tpo', require('./routes/tpoRoutes'));
 app.use('/api/agent', require('./routes/agentRoutes'));
+app.use('/api/student-agent', require('./routes/studentAgentRoutes'));
 app.use('/api/notifications', require('./routes/notificationRoutes'));
 app.use('/api/rounds', require('./routes/roundRoutes'));
 app.use('/api/panels', require('./routes/panelRoutes'));

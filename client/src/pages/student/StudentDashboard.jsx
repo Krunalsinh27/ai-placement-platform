@@ -27,6 +27,7 @@ import {
 import toast from 'react-hot-toast';
 import { getTestButtonState } from '../../utils/testWindowHelper';
 import { confirmAction } from '../../utils/confirmStore';
+import NextSteps from '../../components/agent/NextSteps';
 
 const StudentDashboard = () => {
   const { user, student } = useAuth();
@@ -215,6 +216,8 @@ const StudentDashboard = () => {
           <span>Explore Eligible Drives</span>
         </Link>
       </div>
+
+      <NextSteps />
 
       {/* PROMINENT ACTIVE OFFERS CARD (if student has pending offer) */}
       {activeOffers.length > 0 && (

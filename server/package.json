@@ -54,6 +54,8 @@
     "test:provider": "node tests/testAiProviderConfig.js",
     "test:queue": "node tests/testQueueReliability.js",
     "test:jwt": "node tests/testJwtConfig.js",
+    "test:student-agent-rules": "node tests/testStudentCareerRules.js",
+    "test:student-agent-explain": "node tests/testStudentCareerExplain.js",
     "test:driveops-rules": "node tests/testDriveOpsRules.js",
     "test:driveops-drafts": "node tests/testDriveOpsDrafts.js",
     "test:seedguard": "node tests/testSeedGuard.js",
