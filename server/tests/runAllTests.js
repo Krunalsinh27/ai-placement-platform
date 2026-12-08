@@ -28,6 +28,7 @@ const testSuites = [
   { name: 'test:prodguard', file: 'tests/testProdGuard.js' },
   { name: 'test:jwt', file: 'tests/testJwtConfig.js' },
   { name: 'test:driveops-rules', file: 'tests/testDriveOpsRules.js' },
+  { name: 'test:driveops-drafts', file: 'tests/testDriveOpsDrafts.js' },
   { name: 'test:reports', file: 'tests/testReports.js' },
   { name: 'test:ai', file: 'tests/testAiFeatures.js' },
   { name: 'test:assistant', file: 'tests/testAssistant.js' },

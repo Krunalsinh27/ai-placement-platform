@@ -10,7 +10,7 @@ const User = require('../../models/User');
 const Application = require('../../models/Application');
 const AgentSuggestion = require('../../models/AgentSuggestion');
 const { runRules } = require('./driveOpsRules');
-const { templateDraft, MAX_MESSAGE_LENGTH } = require('./driveOpsDrafts');
+const { templateDraft, aiDraft, MAX_MESSAGE_LENGTH } = require('./driveOpsDrafts');
 
 const HOUR = 60 * 60 * 1000;
 
@@ -91,7 +91,19 @@ async function runForCollege(collegeId, now = new Date()) {
       },
       { upsert: true }
     );
-    if (res.upsertedCount) created += 1;
+    if (res.upsertedCount) {
+      created += 1;
+      if (s.action.kind === 'notify_students') {
+        // Best effort: swap in an AI-written draft; the template stays if AI is off or its output is rejected.
+        const better = await aiDraft({ ...s, driveLabel: labelById[s.driveId] });
+        if (better) {
+          await AgentSuggestion.updateOne(
+            { college: collegeId, dedupeKey: s.dedupeKey, status: 'pending' },
+            { $set: { draft: { message: better, source: 'ai' } } }
+          );
+        }
+      }
+    }
   }
 
   const activeKeys = suggestions.map((s) => s.dedupeKey);

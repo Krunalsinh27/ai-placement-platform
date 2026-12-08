@@ -55,6 +55,7 @@
     "test:queue": "node tests/testQueueReliability.js",
     "test:jwt": "node tests/testJwtConfig.js",
     "test:driveops-rules": "node tests/testDriveOpsRules.js",
+    "test:driveops-drafts": "node tests/testDriveOpsDrafts.js",
     "test:seedguard": "node tests/testSeedGuard.js",
     "test:redis": "node tests/testRedisDurable.js",
     "test:ratelimit": "node tests/testRedisRateLimitResilience.js",
