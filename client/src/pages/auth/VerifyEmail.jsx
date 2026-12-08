@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
+import AuthShell from '../../components/auth/AuthShell';
 import api from '../../services/api';
-import { Mail, CheckCircle2, AlertCircle, ArrowLeft, RotateCw, ShieldCheck } from 'lucide-react';
+import { Mail, CheckCircle2, AlertCircle, ArrowLeft, RotateCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const VerifyEmail = () => {
@@ -165,25 +166,17 @@ const VerifyEmail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        {/* Brand Icon */}
-        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
-          <ShieldCheck className="w-8 h-8" />
-        </div>
-        <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Verify Your Email
-        </h2>
-        <p className="mt-1.5 text-center text-sm text-slate-600 px-4">
-          Enter the 6-digit code sent to{' '}
-          <span className="font-semibold text-slate-800">{email || 'your email address'}</span>
-        </p>
-      </div>
+    <AuthShell>
+      <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Verify Your Email</h2>
+      <p className="mt-1.5 text-sm text-slate-600">
+        Enter the 6-digit code sent to{' '}
+        <span className="font-semibold text-slate-800">{email || 'your email address'}</span>
+      </p>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 shadow-sm rounded-xl sm:px-10 border border-slate-200/80">
+      <div className="mt-8">
+        <div>
           {devOtp && (
-            <div className="mb-6 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center justify-between gap-2 shadow-xs">
+            <div className="mb-6 p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-extrabold uppercase tracking-wider text-[10px] bg-amber-200 text-amber-800 px-2 py-0.5 rounded shrink-0">
                   Demo Mode
@@ -211,10 +204,10 @@ const VerifyEmail = () => {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Email input (editable if needed) */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+              <label className="mb-1.5 block text-sm font-medium text-slate-700">
                 Email Address
               </label>
-              <div className="relative rounded-xl shadow-xs">
+              <div className="relative rounded-lg">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                   <Mail className="h-4 w-4" />
                 </div>
@@ -224,14 +217,14 @@ const VerifyEmail = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@college.com"
                   required
-                  className="block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none"
+                  className="block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none"
                 />
               </div>
             </div>
 
             {/* 6 Digit OTP Inputs */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2 text-center">
+              <label className="mb-1.5 block text-sm font-medium text-slate-700 text-center">
                 6-Digit Verification Code
               </label>
               <div className="flex justify-between items-center gap-2 sm:gap-2.5" onPaste={handlePaste}>
@@ -245,7 +238,7 @@ const VerifyEmail = () => {
                     value={digit}
                     onChange={(e) => handleChange(idx, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(idx, e)}
-                    className="w-11 h-13 sm:w-12 sm:h-14 text-center text-2xl font-extrabold text-slate-900 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all"
+                    className="w-11 h-13 sm:w-12 sm:h-14 text-center text-2xl font-extrabold text-slate-900 bg-slate-50 border-2 border-slate-200 rounded-lg focus:border-brand-600 focus:bg-white focus:ring-2 focus:ring-brand-500/20 focus:outline-none transition-all"
                   />
                 ))}
               </div>
@@ -256,7 +249,7 @@ const VerifyEmail = () => {
 
             {/* Error Message */}
             {errorMsg && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2 text-rose-700 text-xs">
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-start gap-2 text-rose-700 text-xs">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
@@ -266,7 +259,7 @@ const VerifyEmail = () => {
             <button
               type="submit"
               disabled={submitting || otpDigits.join('').length !== 6}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-md text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg shadow-sm text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all disabled:opacity-50 cursor-pointer"
             >
               {submitting ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -312,7 +305,7 @@ const VerifyEmail = () => {
           </form>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 };
 

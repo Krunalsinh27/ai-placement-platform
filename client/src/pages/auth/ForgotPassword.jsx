@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import AuthShell from '../../components/auth/AuthShell';
 import api from '../../services/api';
-import { Mail, KeyRound, ArrowRight, ArrowLeft, CheckCircle2, AlertCircle, RotateCw } from 'lucide-react';
+import { Mail, ArrowRight, ArrowLeft, CheckCircle2, AlertCircle, RotateCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const ForgotPassword = () => {
@@ -57,29 +58,21 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        {/* Brand Icon */}
-        <div className="mx-auto w-14 h-14 bg-brand-600 rounded-xl flex items-center justify-center text-white shadow-sm">
-          <KeyRound className="w-8 h-8" />
-        </div>
-        <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Forgot Password
-        </h2>
-        <p className="mt-1.5 text-center text-sm text-slate-600 px-4">
-          Enter your registered email and we'll send you a 6-digit password reset code.
-        </p>
-      </div>
+    <AuthShell>
+      <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Forgot Password</h2>
+      <p className="mt-1.5 text-sm text-slate-600">
+        Enter your registered email and we'll send you a 6-digit password reset code.
+      </p>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 shadow-sm rounded-xl sm:px-10 border border-slate-200/80">
+      <div className="mt-8">
+        <div>
           {!sentSuccess ? (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="mb-1.5 block text-sm font-medium text-slate-700">
                   Registered Email Address
                 </label>
-                <div className="relative rounded-xl shadow-xs">
+                <div className="relative rounded-lg">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                     <Mail className="h-4 w-4" />
                   </div>
@@ -92,13 +85,13 @@ const ForgotPassword = () => {
                     }}
                     placeholder="name@college.com"
                     required
-                    className="block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none"
+                    className="block w-full pl-10 pr-3 py-2.5 sm:text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               {errorMsg && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2 text-rose-700 text-xs">
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-start gap-2 text-rose-700 text-xs">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{errorMsg}</span>
                 </div>
@@ -107,7 +100,7 @@ const ForgotPassword = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl shadow-md text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all disabled:opacity-50 cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg shadow-sm text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -121,7 +114,7 @@ const ForgotPassword = () => {
             </form>
           ) : (
             <div className="space-y-5">
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-start gap-3 text-emerald-800 text-xs leading-relaxed">
+              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg flex items-start gap-3 text-emerald-800 text-xs leading-relaxed">
                 <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600 mt-0.5" />
                 <div>
                   <p className="font-bold text-emerald-900 text-sm">Reset Code Sent!</p>
@@ -133,7 +126,7 @@ const ForgotPassword = () => {
 
               <button
                 onClick={() => navigate('/reset-password', { state: { email } })}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl shadow-md text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg shadow-sm text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all cursor-pointer"
               >
                 <span>Enter Reset Code & Set Password</span>
                 <ArrowRight className="w-4 h-4" />
@@ -171,7 +164,7 @@ const ForgotPassword = () => {
           </div>
         </div>
       </div>
-    </div>
+    </AuthShell>
   );
 };
 
