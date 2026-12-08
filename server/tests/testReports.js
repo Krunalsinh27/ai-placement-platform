@@ -984,7 +984,8 @@ async function runReportTests() {
       application: appNull._id,
       role: 'Staff Engineer',
       packageLpa: null,
-      expiryDate: new Date('2026-12-01'),
+      // Must stay in the future so the offer can still be accepted
+      expiryDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       status: 'offered',
     });
     createdOfferIds.push(offerNull._id);
