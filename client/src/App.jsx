@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import ConfirmHost from './components/ui/ConfirmHost';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -143,6 +144,7 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+        <ConfirmHost />
         <ErrorBoundary>
           <React.Suspense fallback={<RouteSuspenseFallback />}>
             <Routes>

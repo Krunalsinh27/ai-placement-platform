@@ -49,6 +49,7 @@ import toast from 'react-hot-toast';
 import { toISTInputValue, formatISTDate, parseISTInputValue } from '../../utils/dateTime';
 import { validateTestWindow, isMissingTestWindow } from '../../utils/recruiterPipelineValidation';
 import RankedApplicantsView from '../../components/recruitment/RankedApplicantsView';
+import { confirmAction } from '../../utils/confirmStore';
 
 const DrivePipeline = () => {
   const { id } = useParams();
@@ -550,7 +551,7 @@ const DrivePipeline = () => {
   };
 
   const handleDeleteQuestion = async (questionId) => {
-    if (!window.confirm('Are you sure you want to delete this question?')) return;
+    if (!(await confirmAction({ title: 'Delete question', message: 'Are you sure you want to delete this question?', confirmLabel: 'Delete', tone: 'danger' }))) return;
     try {
       const res = await api.delete(`/questions/${questionId}`);
       if (res.data.success) {
@@ -705,7 +706,7 @@ const DrivePipeline = () => {
   };
 
   const handleDeletePanel = async (panelId) => {
-    if (!window.confirm('Are you sure you want to delete this panel? Associated scheduled slots may be affected.')) return;
+    if (!(await confirmAction({ title: 'Delete panel', message: 'Are you sure you want to delete this panel? Associated scheduled slots may be affected.', confirmLabel: 'Delete', tone: 'danger' }))) return;
     try {
       const res = await api.delete(`/panels/${panelId}`);
       if (res.data.success) {

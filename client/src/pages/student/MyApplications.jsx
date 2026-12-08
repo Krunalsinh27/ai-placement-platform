@@ -26,6 +26,7 @@ import {
 import toast from 'react-hot-toast';
 import { getTestButtonState } from '../../utils/testWindowHelper';
 import RoundTimelineDetails from './RoundTimelineDetails';
+import { confirmAction } from '../../utils/confirmStore';
 
 const STATUS_BADGES = {
   applied: {
@@ -147,7 +148,7 @@ const MyApplications = () => {
         ? 'Are you sure you want to ACCEPT this employment offer? This will confirm your campus placement!'
         : 'Are you sure you want to DECLINE this employment offer?';
 
-    if (!window.confirm(promptMsg)) return;
+    if (!(await confirmAction({ title: action === 'accept' ? 'Accept offer' : 'Decline offer', message: promptMsg, confirmLabel: action === 'accept' ? 'Accept offer' : 'Decline offer', tone: action === 'accept' ? 'default' : 'danger' }))) return;
 
     setRespondingOffer(true);
     try {

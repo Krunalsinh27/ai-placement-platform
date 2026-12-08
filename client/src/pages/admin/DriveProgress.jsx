@@ -39,6 +39,7 @@ import toast from 'react-hot-toast';
 import { toISTInputValue, formatISTDate } from '../../utils/dateTime';
 import { openResumeInNewTab, openSnapshotResumeInNewTab } from '../../utils/resumeViewer';
 import RankedApplicantsView from '../../components/recruitment/RankedApplicantsView';
+import { confirmAction } from '../../utils/confirmStore';
 
 const DriveProgress = () => {
   const { id } = useParams();
@@ -133,7 +134,7 @@ const DriveProgress = () => {
   };
 
   const handleAllowRetest = async (slotId, studentName) => {
-    if (!window.confirm(`Are you sure you want to allow a re-test for ${studentName || 'this candidate'}? Their slot will be restored to scheduled and status reset to pending.`)) {
+    if (!(await confirmAction({ title: 'Allow re-test', message: `Are you sure you want to allow a re-test for ${studentName || 'this candidate'}? Their slot will be restored to scheduled and status reset to pending.`, confirmLabel: 'Allow re-test' }))) {
       return;
     }
 
@@ -224,7 +225,7 @@ const DriveProgress = () => {
     const activeRound = driveData?.rounds?.[selectedRoundIndex];
     if (!activeRound) return;
 
-    if (!window.confirm(`Are you sure you want to allow a re-test for ${studentName || 'this candidate'}? Their previous attempt will be cleared and they will be able to start the test fresh.`)) {
+    if (!(await confirmAction({ title: 'Allow re-test', message: `Are you sure you want to allow a re-test for ${studentName || 'this candidate'}? Their previous attempt will be cleared and they will be able to start the test fresh.`, confirmLabel: 'Allow re-test' }))) {
       return;
     }
 
@@ -287,7 +288,7 @@ const DriveProgress = () => {
 
   // Handle reopen applications
   const handleReopenApplications = async () => {
-    if (!window.confirm('Are you sure you want to reopen applications for this drive? Candidate list freeze will be undone.')) {
+    if (!(await confirmAction({ title: 'Reopen applications', message: 'Are you sure you want to reopen applications for this drive? Candidate list freeze will be undone.', confirmLabel: 'Reopen' }))) {
       return;
     }
     setReopening(true);
@@ -307,7 +308,7 @@ const DriveProgress = () => {
 
   // Handle exclude applicant before freeze
   const handleExcludeApplicant = async (studentId, studentName) => {
-    if (!window.confirm(`Are you sure you want to exclude ${studentName} from this drive?`)) {
+    if (!(await confirmAction({ title: 'Exclude candidate', message: `Are you sure you want to exclude ${studentName} from this drive?`, confirmLabel: 'Exclude', tone: 'danger' }))) {
       return;
     }
 
