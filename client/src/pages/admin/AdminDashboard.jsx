@@ -38,6 +38,7 @@ import {
   Line,
 } from 'recharts';
 import toast from 'react-hot-toast';
+import TodaysActions from '../../components/agent/TodaysActions';
 import { confirmAction } from '../../utils/confirmStore';
 
 const BRANCH_OPTIONS = [
@@ -349,6 +350,8 @@ const AdminDashboard = () => {
 
   return (
     <div className="space-y-6">
+      <TodaysActions />
+
       {/* Dashboard Top Header & Global Filters */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-slate-200/80">
         <div>

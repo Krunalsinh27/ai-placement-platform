@@ -368,6 +368,10 @@ const executeCronJob = async (jobName) => {
       const { reconcileDriveRequests } = require('../services/driveReconciliationService');
       return await reconcileDriveRequests({ dryRun: false, limit: 100 });
     }
+    case 'drive-ops-agent': {
+      const { runForAllColleges } = require('../services/agent/driveOpsService');
+      return await runForAllColleges();
+    }
     default:
       console.warn(`[CRON] Unknown scheduled job: ${jobName}`);
       return null;
@@ -412,6 +416,13 @@ const registerBullCronSchedulers = async () => {
       { name: 'reconcile-drive-requests' }
     );
 
+    // 5. Every day at 08:00 and 16:00 UTC (~13:30 / 21:30 IST): Drive Operations Agent scan
+    await queue.upsertJobScheduler(
+      'drive-ops-agent',
+      { pattern: '0 8,16 * * *' },
+      { name: 'drive-ops-agent' }
+    );
+
     console.log('[CRON] Registered BullMQ job schedulers (hourly cleanup, 5m reminders, 1m test monitor, 15m drive reconciliation).');
   } catch (err) {
     console.error('[CRON] Error registering BullMQ job schedulers:', err.message);
@@ -449,6 +460,12 @@ const initCronJobs = async () => {
     cron.schedule('*/15 * * * *', async () => {
       const { reconcileDriveRequests } = require('../services/driveReconciliationService');
       await reconcileDriveRequests({ dryRun: false, limit: 100 });
+    });
+
+    // 5. Twice daily: Drive Operations Agent scan (suggest-only)
+    cron.schedule('0 8,16 * * *', async () => {
+      const { runForAllColleges } = require('../services/agent/driveOpsService');
+      await runForAllColleges();
     });
 
     console.log('[CRON] Initialized node-cron: Hourly account cleanup, 5-minute reminder scanner, 1-minute aptitude test monitor, and 15-minute drive reconciliation active.');
