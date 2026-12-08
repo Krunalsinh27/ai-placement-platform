@@ -61,9 +61,7 @@ const {
   ChatLog,
 } = require('../models');
 
-// -------------------------------------------------------------
 // DETERMINISTIC PRNG (Mulberry32) & DISTRIBUTIONS
-// -------------------------------------------------------------
 
 function createPrng(seed = 421337) {
   let s = seed >>> 0;
@@ -90,9 +88,7 @@ function pickRandom(arr, prng) {
   return arr[Math.floor(prng() * arr.length)];
 }
 
-// -------------------------------------------------------------
 // RICH NAME & LOCATION POOLS (Believable, Non-Repeated Indian Data)
-// -------------------------------------------------------------
 
 const FIRST_NAMES = [
   'Aarav', 'Aakash', 'Aayush', 'Abhay', 'Abhinav', 'Abhishek', 'Adarsh', 'Aditi', 'Aditya', 'Ajay',
@@ -401,9 +397,7 @@ const BRANCH_SKILLS_MAP = {
   CIVIL: ['STAAD.Pro', 'AutoCAD', 'Revit', 'ETABS', 'Surveying', 'GIS', 'Project Management', 'Structural Analysis', 'Primavera'],
 };
 
-// -------------------------------------------------------------
 // VALIDATION & SAFETY GUARDS
-// -------------------------------------------------------------
 
 function validateBulkDatabase(rawUri, confirmDbName = null, isApply = false) {
   const parsed = parseMongoUri(rawUri);
@@ -441,9 +435,7 @@ function validateBulkDatabase(rawUri, confirmDbName = null, isApply = false) {
   return { parsed, dbName };
 }
 
-// -------------------------------------------------------------
 // BATCH INSERT HELPER WITH METRICS
-// -------------------------------------------------------------
 
 async function insertInBatches(model, documents, batchSize = 500) {
   const start = Date.now();
@@ -465,9 +457,7 @@ async function insertInBatches(model, documents, batchSize = 500) {
   return { count: insertedCount, durationMs };
 }
 
-// -------------------------------------------------------------
 // RESET BULK DATA ({ isDemo: true, demoSet: 'bulk' })
-// -------------------------------------------------------------
 
 async function resetBulkData(options = {}) {
   const rawUri =
@@ -541,9 +531,7 @@ async function resetBulkData(options = {}) {
   return resetSummary;
 }
 
-// -------------------------------------------------------------
 // DATA GENERATION & BULK SEED RUNNER
-// -------------------------------------------------------------
 
 async function runBulkSeed(options = {}) {
   const prng = createPrng(options.seed || 421337);
@@ -1717,9 +1705,7 @@ async function runBulkSeed(options = {}) {
     );
   }
 
-  // -------------------------------------------------------------
   // DRY RUN OR APPLY WRITES
-  // -------------------------------------------------------------
   const summaryPlan = {
     Colleges: collegesToInsert.length,
     Users: usersToInsert.length,
@@ -1832,9 +1818,7 @@ async function runBulkSeed(options = {}) {
   };
 }
 
-// -------------------------------------------------------------
 // CLI EXECUTION ENTRYPOINT
-// -------------------------------------------------------------
 if (require.main === module) {
   const isReset = process.argv.includes('--reset');
   if (isReset) {

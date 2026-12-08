@@ -79,9 +79,7 @@ const MockInterview = () => {
   const [selectedReportDay, setSelectedReportDay] = useState(1);
   const [expandedTranscriptIdx, setExpandedTranscriptIdx] = useState(null);
 
-  // ---------------------------------------------------------------------------
   // INITIALIZATION & QUOTA
-  // ---------------------------------------------------------------------------
 
   const fetchQuota = async () => {
     try {
@@ -137,9 +135,7 @@ const MockInterview = () => {
     }
   }, [activeTab]);
 
-  // ---------------------------------------------------------------------------
   // TIMER HELPERS
-  // ---------------------------------------------------------------------------
 
   useEffect(() => {
     if (stage === 'live') {
@@ -160,9 +156,7 @@ const MockInterview = () => {
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   };
 
-  // ---------------------------------------------------------------------------
   // WEB SPEECH API (SPEECH-TO-TEXT)
-  // ---------------------------------------------------------------------------
 
   const toggleSpeechRecognition = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -222,9 +216,7 @@ const MockInterview = () => {
     }
   };
 
-  // ---------------------------------------------------------------------------
   // INTERVIEW WORKFLOW ACTIONS
-  // ---------------------------------------------------------------------------
 
   const handleStartInterview = async () => {
     if (quota.remaining <= 0) {
@@ -363,9 +355,7 @@ const MockInterview = () => {
     return 'bg-rose-500';
   };
 
-  // ---------------------------------------------------------------------------
   // RENDER: TOP HEADER & TABS
-  // ---------------------------------------------------------------------------
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-16">

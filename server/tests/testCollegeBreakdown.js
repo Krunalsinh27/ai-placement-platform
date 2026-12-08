@@ -352,9 +352,7 @@ async function runCollegeBreakdownTests() {
 
     console.log('✓ Test data successfully seeded in test database\n');
 
-    // =========================================================================
     // TEST 1: Recruiter A gets valid college breakdown with exact counts & zero PII
-    // =========================================================================
     console.log('--- TEST 1: Recruiter A requests college breakdown (200 OK) ---');
     const resA = await fetch(`${BASE_URL}/job-requirements/${requirementA._id}/college-breakdown`, {
       headers: { Authorization: `Bearer ${tokenRecruiterA}` },
@@ -413,9 +411,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 1 Passed: Totals, rows, ordering, zero applicant handling, and Zero PII verified\n');
 
-    // =========================================================================
     // TEST 2: Recruiter B (another company) is rejected with 403 Forbidden
-    // =========================================================================
     console.log('--- TEST 2: Recruiter B of another company requests breakdown (403 Forbidden) ---');
     const resB = await fetch(`${BASE_URL}/job-requirements/${requirementA._id}/college-breakdown`, {
       headers: { Authorization: `Bearer ${tokenRecruiterB}` },
@@ -429,9 +425,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 2 Passed: Cross-company access rejected with 403 Forbidden\n');
 
-    // =========================================================================
     // TEST 3: TPO is rejected with 403 Forbidden
-    // =========================================================================
     console.log('--- TEST 3: TPO requests breakdown (403 Forbidden) ---');
     const resTpo = await fetch(`${BASE_URL}/job-requirements/${requirementA._id}/college-breakdown`, {
       headers: { Authorization: `Bearer ${tokenTpo}` },
@@ -441,9 +435,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 3 Passed: TPO role rejected with 403 Forbidden\n');
 
-    // =========================================================================
     // TEST 4: Student is rejected with 403 Forbidden
-    // =========================================================================
     console.log('--- TEST 4: Student requests breakdown (403 Forbidden) ---');
     const resStudent = await fetch(`${BASE_URL}/job-requirements/${requirementA._id}/college-breakdown`, {
       headers: { Authorization: `Bearer ${tokenStudent}` },
@@ -453,9 +445,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 4 Passed: Student role rejected with 403 Forbidden\n');
 
-    // =========================================================================
     // TEST 5: Superadmin can access requirement breakdown (200 OK)
-    // =========================================================================
     console.log('--- TEST 5: Superadmin requests breakdown (200 OK) ---');
     const resAdmin = await fetch(`${BASE_URL}/job-requirements/${requirementA._id}/college-breakdown`, {
       headers: { Authorization: `Bearer ${tokenSuperadmin}` },
@@ -469,9 +459,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 5 Passed: Superadmin successfully accessed breakdown\n');
 
-    // =========================================================================
     // TEST 6: Invalid ObjectId parameter returns 400 Bad Request
-    // =========================================================================
     console.log('--- TEST 6: Invalid ObjectId parameter returns 400 Bad Request ---');
     const resInvalid = await fetch(`${BASE_URL}/job-requirements/not-a-valid-object-id/college-breakdown`, {
       headers: { Authorization: `Bearer ${tokenRecruiterA}` },
@@ -481,9 +469,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 6 Passed: Invalid ObjectId rejected with 400 Bad Request\n');
 
-    // =========================================================================
     // TEST 7: Non-existent ObjectId parameter returns 404 Not Found
-    // =========================================================================
     console.log('--- TEST 7: Non-existent ObjectId parameter returns 404 Not Found ---');
     const nonExistentId = new mongoose.Types.ObjectId();
     const resNotFound = await fetch(`${BASE_URL}/job-requirements/${nonExistentId}/college-breakdown`, {
@@ -494,9 +480,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 7 Passed: Non-existent ObjectId returns 404 Not Found\n');
 
-    // =========================================================================
     // TEST 8: CSV Export format returns valid CSV attachment
-    // =========================================================================
     console.log('--- TEST 8: CSV Export format returns 200 OK with text/csv ---');
     const resCsv = await fetch(`${BASE_URL}/job-requirements/${requirementA._id}/college-breakdown?format=csv`, {
       headers: { Authorization: `Bearer ${tokenRecruiterA}` },
@@ -519,9 +503,7 @@ async function runCollegeBreakdownTests() {
     }
     console.log('✓ TEST 8 Passed: CSV export format returned valid CSV structure\n');
 
-    // =========================================================================
     // Cleanup disposable test data
-    // =========================================================================
     console.log('--- Cleaning up disposable test records ---');
     await Application.deleteMany({ drive: { $in: [drive1._id, drive2._id] } });
     await Student.deleteMany({ _id: { $in: [stCol1A._id, stCol1B._id, stCol1C._id, stCol2A._id, stCol2B._id] } });

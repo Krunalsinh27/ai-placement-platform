@@ -84,9 +84,7 @@ async function runEmailTests() {
     console.log('     TASK 31B: EMAIL NOTIFICATIONS & PIPELINE TESTS    ');
     console.log('======================================================\n');
 
-    // ------------------------------------------------------------------------
     // SECTION 1: HTML Email Templates & .ics Calendar Rendering
-    // ------------------------------------------------------------------------
     console.log('--- 1. Testing HTML Templates and .ics Generator ---');
 
     // Test 1A: .ics Calendar File Generation
@@ -276,9 +274,7 @@ async function runEmailTests() {
     }
     console.log('✓ Template 9 (announcement) rendered with custom message');
 
-    // ------------------------------------------------------------------------
     // SETUP FIXTURES (Hermetic test setup)
-    // ------------------------------------------------------------------------
     console.log('\n--- Setting up Hermetic Test Fixtures ---');
     await EmailLog.deleteMany({ recipientEmail: { $in: ['test-retry@domain.com', 'test.email.student@testcollege.edu', 'other@test.com'] } });
     await College.deleteMany({ code: { $in: ['TEST_EMAIL_COLLEGE', 'TEST_EMAIL_OTHER_COLLEGE'] } });
@@ -413,9 +409,7 @@ async function runEmailTests() {
     const recToken = recData.token;
     if (!recToken) throw new Error('Fixture Recruiter login failed');
 
-    // ------------------------------------------------------------------------
     // SECTION 2: Background Queue Retry on Failure
-    // ------------------------------------------------------------------------
     console.log('\n--- 2. Testing Background Queue Worker & 3x Retry Loop ---');
 
     // Temporarily reduce delay for tests and isolate in-process processor when Redis is offline
@@ -472,9 +466,7 @@ async function runEmailTests() {
     emailQueue.resetSenderFunction();
     emailQueue.isRedisMode = origIsRedis;
 
-    // ------------------------------------------------------------------------
     // SECTION 3: Student Reminder Opt-Out vs. Mandatory Emails
-    // ------------------------------------------------------------------------
     console.log('\n--- 3. Testing Student Reminder Opt-Out vs. Mandatory Emails ---');
 
     // Step A: Set student sendReminderEmails = false
@@ -535,9 +527,7 @@ async function runEmailTests() {
     fixtureStudent.sendReminderEmails = true;
     await fixtureStudent.save();
 
-    // ------------------------------------------------------------------------
     // SECTION 4: Automated Cron Reminders & De-Duplication
-    // ------------------------------------------------------------------------
     console.log('\n--- 4. Testing Automated Reminders & Flag De-Duplication ---');
 
     const futureStartTime = new Date(Date.now() + 24 * 60 * 60 * 1000);
@@ -580,9 +570,7 @@ async function runEmailTests() {
     // Cleanup test slot
     await InterviewSlot.findByIdAndDelete(testSlot._id);
 
-    // ------------------------------------------------------------------------
     // SECTION 5: Round Announcement Broadcast & Preview
-    // ------------------------------------------------------------------------
     console.log('\n--- 5. Testing Round Announcement Broadcast & Preview ---');
 
     // Step A: Fetch Preview
@@ -629,9 +617,7 @@ async function runEmailTests() {
       console.log('✓ EmailLog recorded for announcement with college TPO replyTo set');
     }
 
-    // ------------------------------------------------------------------------
     // SECTION 6: 403 Authorization & Cross-Tenant Security Checks
-    // ------------------------------------------------------------------------
     console.log('\n--- 6. Testing 403 Authorization & Cross-College Security ---');
 
     // Create a temporary second college

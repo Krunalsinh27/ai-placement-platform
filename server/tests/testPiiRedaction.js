@@ -66,9 +66,7 @@ async function runPiiRedactionTests() {
   const testUserId = new mongoose.Types.ObjectId();
 
   try {
-    // -------------------------------------------------------------------------
     // SCENARIO 1: Year ranges & dates preserved (no false positive phone redaction)
-    // -------------------------------------------------------------------------
     console.log('1. Testing year ranges and calendar dates are preserved...');
     const yearRangeSample =
       'Education: B.Tech in Computer Engineering (2019-2023) at ABC Institute. Class of 2020 - 2024. Internship: 2018-22. Graduated on 2023-05-12 (or 12-05-2023).';
@@ -118,9 +116,7 @@ async function runPiiRedactionTests() {
 
     console.log('✓ Year ranges, dates, and non-PII technical content preserved without false positives\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 2: Valid Phone numbers properly redacted
-    // -------------------------------------------------------------------------
     console.log('2. Testing valid phone numbers are properly redacted...');
     const phoneSample =
       'Call me at +91 98765 43210 or 98765-43210. US office: +1 (555) 234-5678 or (987) 654-3210. Mobile: 9876543210.';
@@ -136,9 +132,7 @@ async function runPiiRedactionTests() {
     );
     console.log('✓ Valid phone numbers properly redacted\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 3: Email addresses properly redacted
-    // -------------------------------------------------------------------------
     console.log('3. Testing email addresses are properly redacted...');
     const emailSample =
       'Reach student at student.alpha@college.edu or personal dev-test_123@sub.domain.org.';
@@ -149,9 +143,7 @@ async function runPiiRedactionTests() {
     assert.ok(redactedEmails.includes('[EMAIL_REDACTED]'), 'Must contain [EMAIL_REDACTED] placeholder');
     console.log('✓ Email addresses properly redacted\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 4: National IDs (Aadhaar, PAN, SSN) properly redacted
-    // -------------------------------------------------------------------------
     console.log('4. Testing national IDs (Aadhaar, PAN, SSN) are properly redacted...');
     const idSample =
       'Government IDs: Aadhaar 1234 5678 9012, PAN ABCDE1234F, SSN 123-45-6789.';
@@ -163,9 +155,7 @@ async function runPiiRedactionTests() {
     assert.ok(redactedIds.includes('[ID_REDACTED]'), 'Must contain [ID_REDACTED] placeholder');
     console.log('✓ National IDs properly redacted\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 5: API keys and credentials properly redacted
-    // -------------------------------------------------------------------------
     console.log('5. Testing API keys and credentials are properly redacted...');
     const credsSample = [
       'Google Key: AIzaSyD9xYZ123456789012345678901234',
@@ -189,9 +179,7 @@ async function runPiiRedactionTests() {
     assert.ok(redactedCreds.includes('[CREDENTIAL_REDACTED]'), 'Must contain [CREDENTIAL_REDACTED] placeholder');
     console.log('✓ Credentials and API keys properly redacted\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 6: ReDoS safety & bounded execution time (40,000 characters)
-    // -------------------------------------------------------------------------
     console.log('6. Testing ReDoS safety and performance on 40,000-character input...');
     const longDigits = '9'.repeat(40000);
     const startDigits = Date.now();
@@ -216,9 +204,7 @@ async function runPiiRedactionTests() {
     );
     console.log(`✓ ReDoS safety verified (digits: ${durationDigits}ms, alnum: ${durationAlnum}ms)\n`);
 
-    // -------------------------------------------------------------------------
     // SCENARIO 7: Assistant tool outputs sanitized before LLM synthesis
-    // -------------------------------------------------------------------------
     console.log('7. Testing assistant tool output sanitization...');
     const rawToolOutput = {
       collegeName: 'Alpha Engineering College',
@@ -258,9 +244,7 @@ async function runPiiRedactionTests() {
     assert.ok(sanitizedObj.students[0].notes.includes('2019-2023'), 'Year range in notes must be preserved');
     console.log('✓ Assistant tool output sanitized and bounded\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 8: Conversation history privacy during prompt assembly
-    // -------------------------------------------------------------------------
     console.log('8. Testing conversation history PII redaction on prompt context build...');
     const convId = 'test_conv_pii_' + Date.now();
 
@@ -324,9 +308,7 @@ async function runPiiRedactionTests() {
     assert.ok(!titleRes.title.includes('9876543210'), 'Title must not leak phone number');
     console.log('✓ Conversation history and assistant titles PII-redacted during prompt context assembly\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 9: OCR fallback privacy, quota, and file bounds
-    // -------------------------------------------------------------------------
     console.log('9. Testing OCR fallback privacy, quota, and file boundary enforcement...');
 
     // 1. Oversized file (> 5MB)
@@ -365,9 +347,7 @@ async function runPiiRedactionTests() {
     assert.strictEqual(exhaustedOcr, '', 'OCR fallback must return empty when user parse quota is exhausted');
     console.log('✓ OCR fallback validates file size, quota, and telemetry without logging raw buffers\n');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 10: Error and telemetry logging privacy
-    // -------------------------------------------------------------------------
     console.log('10. Testing error and telemetry logging privacy in AiCallLog...');
     const sensitiveErrorMsg =
       'Request failed: Bearer eyJhbGciOiJIUzI1NiJ9.secretToken and API key AIzaSyD9xYZ123456789012345678901234 for user admin@platform.com';

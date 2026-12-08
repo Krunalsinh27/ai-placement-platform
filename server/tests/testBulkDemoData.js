@@ -76,9 +76,7 @@ const runTests = async () => {
   };
 
   try {
-    // -------------------------------------------------------------
     // TEST 1: DATABASE SAFETY GUARDS
-    // -------------------------------------------------------------
     console.log('--- TEST 1: Database Safety Guards ---');
 
     // 1A. Refuse production DB name 'placement_management'
@@ -131,9 +129,7 @@ const runTests = async () => {
     }
     assert(validAccepted, 'validateBulkDatabase accepts local database ending in _test with matching confirm-db');
 
-    // -------------------------------------------------------------
     // TEST 2: EMAIL MODE ENFORCEMENT
-    // -------------------------------------------------------------
     console.log('\n--- TEST 2: Email Mode Enforcement ---');
 
     assert(process.env.EMAIL_MODE === 'console', 'EMAIL_MODE runtime variable is forced to "console"');
@@ -151,9 +147,7 @@ const runTests = async () => {
       'Subprocess prints fatal error refusing non-console EMAIL_MODE'
     );
 
-    // -------------------------------------------------------------
     // TEST 3: DRY RUN SAFETY (Writes 0 records)
-    // -------------------------------------------------------------
     console.log('\n--- TEST 3: Dry Run Mode Safety ---');
 
     await mongoose.connect(TEST_URI);
@@ -181,9 +175,7 @@ const runTests = async () => {
     assert(userCountAfterDry === 0, 'Zero users written during dry run');
     assert(driveCountAfterDry === 0, 'Zero drives written during dry run');
 
-    // -------------------------------------------------------------
     // TEST 4: APPLY WRITES & IDEMPOTENCY
-    // -------------------------------------------------------------
     console.log('\n--- TEST 4: Apply Writes & Idempotency ---');
 
     console.log('Running First Apply Execution...');
@@ -230,9 +222,7 @@ const runTests = async () => {
     }
     assert(countsIdentical, 'Zero duplicate documents created on second run: counts are 100% identical');
 
-    // -------------------------------------------------------------
     // TEST 5: RESET ISOLATION (Preserves Non-Demo Records)
-    // -------------------------------------------------------------
     console.log('\n--- TEST 5: Reset Isolation & Preservation of Non-Demo Data ---');
 
     // Insert non-demo canary record
@@ -276,9 +266,7 @@ const runTests = async () => {
     // Clean up canary
     await User.deleteOne({ _id: canaryUser._id });
 
-    // -------------------------------------------------------------
     // TEST 6: DATA VALIDITY & DISTRIBUTIONS
-    // -------------------------------------------------------------
     console.log('\n--- TEST 6: Data Validity, Distributions & Realism ---');
 
     // Re-seed dataset for distribution checks

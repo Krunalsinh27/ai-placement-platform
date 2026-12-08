@@ -27,9 +27,7 @@ const { extractAllLinksAndContacts } = require('./resumeLinkExtractor');
 const { tokenizeText, detokenize } = require('./tokenMasker');
 const { getResumeStream } = require('../../utils/storage');
 
-// =============================================================================
 // PLACEHOLDER REGEX & CHECKER
-// =============================================================================
 
 const PLACEHOLDER_REGEX = /\[(?:add\s+your\s+real\s+number|add\s+real\s+number|add\s+number|your\s+number|metric|X%|X)\]/i;
 
@@ -83,9 +81,7 @@ function checkUnresolvedPlaceholders(resumeData) {
   };
 }
 
-// =============================================================================
 // REWRITE HONESTY RULES & ALLOW-LISTS
-// =============================================================================
 
 const ALLOW_LISTED_OPENING_VERBS = new Set([
   'built', 'build', 'developed', 'develop', 'implemented', 'implement',
@@ -485,9 +481,7 @@ function computeResumeWarnings(resumeData) {
   return warnings;
 }
 
-// =============================================================================
 // SKILL CATEGORIZATION HELPER
-// =============================================================================
 
 const LANG_FRAMEWORK_SET = new Set([
   'javascript', 'typescript', 'python', 'java', 'c', 'c++', 'c#', 'go', 'golang', 'rust',
@@ -537,9 +531,7 @@ function categorizeSkillsList(skills = []) {
   return result;
 }
 
-// =============================================================================
 // BASE RESUME COMPILATION
-// =============================================================================
 
 /**
  * Compiles a clean baseline resume from Student model + parsed resumeProfile
@@ -1773,9 +1765,7 @@ async function analyzeResumeTarget({ studentUserId, driveId = null, jobDescripti
 
 
 
-// =============================================================================
 // TAILORING ENGINE
-// =============================================================================
 
 const TAILOR_SYSTEM_PROMPT = `You are an executive ATS resume strategist and engineering hiring manager.
 Your task is to analyze candidate resume bullets against target job requirements and suggest truthful, concise bullet rewrites.
@@ -2242,9 +2232,7 @@ Repair bullet: remove ${val1.items.join(', ')}, use allowed verb, use only allow
   };
 }
 
-// =============================================================================
 // TRUTHFUL COVER LETTER GENERATOR
-// =============================================================================
 
 const COVER_LETTER_SYSTEM_PROMPT = `You are an executive talent director.
 Write a professional, truthful 3-paragraph campus placement cover letter based STRICTLY on the candidate's verified profile data.
@@ -2387,9 +2375,7 @@ Real Academic/Personal Projects: ${projects.slice(0, 3).join(', ')}`;
   };
 }
 
-// =============================================================================
 // VERSION CONTROL (MAX 5 VERSIONS PER STUDENT)
-// =============================================================================
 
 const MAX_VERSIONS_PER_STUDENT = 5;
 

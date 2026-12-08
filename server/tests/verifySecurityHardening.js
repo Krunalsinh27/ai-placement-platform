@@ -27,9 +27,7 @@ async function runSecurityProof() {
   const BASE_URL = `http://127.0.0.1:${port}/api`;
 
   try {
-    // -------------------------------------------------------------
     // SETUP TEST FIXTURES
-    // -------------------------------------------------------------
     // College
     let college = await College.findOne({ code: 'PROOF_COL' });
     if (!college) {
@@ -126,9 +124,7 @@ async function runSecurityProof() {
     const loginBData = await loginBRes.json();
     const tokenB = loginBData.token;
 
-    // -------------------------------------------------------------
     // PROOF 1: RESUME ACCESS CONTROL & PRIVACY
-    // -------------------------------------------------------------
     console.log('--- PROOF 1: Resume Authorization (401, 403, 200) ---');
 
     // 1A. Unauthenticated request to resume
@@ -158,9 +154,7 @@ async function runSecurityProof() {
     console.log(`    Content-Disposition: ${ownerContentDisposition}`);
     console.log(`    Magic Bytes: "${ownerHeaderBytes}" (Valid PDF signature: ${ownerHeaderBytes === '%PDF'})`);
 
-    // -------------------------------------------------------------
     // PROOF 2: UNAPPROVED RECRUITER BLOCKED
-    // -------------------------------------------------------------
     console.log('\n--- PROOF 2: Unapproved Recruiter Blocked (403) ---');
     const recruiterLoginRes = await fetch(`${BASE_URL}/auth/login`, {
       method: 'POST',
@@ -171,9 +165,7 @@ async function runSecurityProof() {
     console.log(`2A. Unapproved Recruiter Login -> HTTP Status: ${recruiterLoginRes.status}`);
     console.log(`    Response: ${JSON.stringify(recruiterLoginBody)}`);
 
-    // -------------------------------------------------------------
     // PROOF 3: TOKEN REFRESH & LOGOUT REVOCATION
-    // -------------------------------------------------------------
     console.log('\n--- PROOF 3: Refresh Token Cookie, Refresh, and Logout ---');
 
     // 3A. Login Student A and capture Set-Cookie

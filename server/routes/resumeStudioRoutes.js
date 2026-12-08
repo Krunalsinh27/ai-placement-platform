@@ -74,14 +74,10 @@ const { aiRequestBudget } = require('../middleware/aiTimeoutMiddleware');
 router.use(protect);
 router.use(userApiLimiter);
 
-// ----------------------------------------------------------------------------
 // Templates: Shared (Student, TPO, Admin, Superadmin)
-// ----------------------------------------------------------------------------
 router.get('/templates', getTemplatesHandler);
 
-// ----------------------------------------------------------------------------
 // Phase 11: TPO & Admin Endpoints (/api/resume-studio/tpo/*)
-// ----------------------------------------------------------------------------
 const tpoRouter = express.Router();
 tpoRouter.use(authorize('tpo', 'admin', 'superadmin'));
 
@@ -92,18 +88,14 @@ tpoRouter.post('/resumes/:id/reviews', tpoCreateReviewHandler);
 
 router.use('/tpo', tpoRouter);
 
-// ----------------------------------------------------------------------------
 // Shared Review Read Endpoint (/api/resume-studio/resumes/:id/reviews)
-// ----------------------------------------------------------------------------
 router.get(
   '/resumes/:id/reviews',
   authorize('student', 'tpo', 'admin', 'superadmin'),
   getResumeReviewsHandler
 );
 
-// ----------------------------------------------------------------------------
 // Student-Only Endpoints
-// ----------------------------------------------------------------------------
 const studentRouter = express.Router();
 studentRouter.use(authorize('student'));
 

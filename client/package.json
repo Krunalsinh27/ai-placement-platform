@@ -1,7 +1,7 @@
 {
-  "name": "client",
+  "name": "placement-portal-client",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": "22.x"
@@ -31,9 +31,8 @@
     "vite": "^5.4.11",
     "vitest": "^2.1.9"
   },
-  "description": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
-  "main": "postcss.config.js",
+  "description": "Web client for the Placement Portal (React, Vite and Tailwind)",
   "keywords": [],
-  "author": "",
+  "author": "Krunalsinh27",
   "license": "ISC"
 }

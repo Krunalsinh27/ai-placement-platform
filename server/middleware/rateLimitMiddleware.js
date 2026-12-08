@@ -385,9 +385,7 @@ const normalizeUserKey = (prefix, req) => {
   return `${prefix}:ip:${req.ip || 'unknown'}`;
 };
 
-// ========================================================
 // 1. AUTHENTICATION & SENSITIVE LIMITERS (Fail Secure -> In-Memory Fallback)
-// ========================================================
 
 // Login rate limiter: 15 attempts per 15 minutes per IP
 const loginLimiter = rateLimit({
@@ -463,9 +461,7 @@ const otpResendLimiter = rateLimit({
   legacyHeaders: false,
 });
 
-// ========================================================
 // 2. GENERAL RATE LIMITERS (Fail Open -> passOnStoreError: true)
-// ========================================================
 
 // Public endpoints rate limiter: 100 requests per 15 minutes per IP
 const publicApiLimiter = rateLimit({

@@ -66,9 +66,7 @@ async function runSuperadminTests() {
     await College.deleteMany({ code: { $regex: /^TEST_SA_/ } });
     await Student.deleteMany({ enrollmentNo: { $regex: /^ENROLL_SA_/ } });
 
-    // ------------------------------------------------------------------------
     // SETUP: Superadmin, TPO, Recruiter, Student, Analyst users
-    // ------------------------------------------------------------------------
     const superadminUser = await User.create({
       name: 'Super Admin Test',
       email: 'sa@superadmin-test.com',
@@ -109,9 +107,7 @@ async function runSuperadminTests() {
     });
     const analystToken = createToken(analystUser);
 
-    // ------------------------------------------------------------------------
     // TEST 1: SUPERADMIN RBAC AUTHORIZATION CHECKS
-    // ------------------------------------------------------------------------
     console.log('--- TEST 1: Superadmin Authorization RBAC (Only Superadmin allowed) ---');
 
     // TPO access -> 403
@@ -144,9 +140,7 @@ async function runSuperadminTests() {
 
     console.log('✓ Authorization verified: Only superadmin can access /api/superadmin/*; everyone else gets 403');
 
-    // ------------------------------------------------------------------------
     // TEST 2: NEW COLLEGE REGISTRATION (DEFAULT PENDING & TPO WAITING APPROVAL)
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 2: New College Registration Default Status & TPO Login ---');
 
     // Register a new college via POST /api/auth/register-college
@@ -196,9 +190,7 @@ async function runSuperadminTests() {
     }
     console.log('✓ New TPO sees "Waiting for college approval" on login');
 
-    // ------------------------------------------------------------------------
     // TEST 3: SUPERADMIN APPROVES COLLEGE -> TPO CAN NOW LOG IN
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 3: Superadmin Approves College ---');
 
     // Non-superadmin cannot approve college
@@ -245,9 +237,7 @@ async function runSuperadminTests() {
     }
     console.log('✓ Approved college allows TPO to log in successfully');
 
-    // ------------------------------------------------------------------------
     // TEST 4: PENDING ANALYST APPROVAL WORKFLOW
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 4: Superadmin Approves Pending Analyst ---');
 
     // Create a pending analyst
@@ -300,9 +290,7 @@ async function runSuperadminTests() {
     }
     console.log('✓ Superadmin successfully approved analyst, who can now log in');
 
-    // ------------------------------------------------------------------------
     // TEST 5: COMPANY VERIFY / UNVERIFY TOGGLE
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 5: Company Verify / Unverify Toggle ---');
 
     let testCompany = await Company.findOne({ name: 'Superadmin Test Company' });
@@ -343,9 +331,7 @@ async function runSuperadminTests() {
     }
     console.log('✓ Company verification toggle verified with superadmin-only protection');
 
-    // ------------------------------------------------------------------------
     // TEST 6: PLATFORM OVERVIEW TOTALS
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 6: Platform Overview Totals ---');
 
     const overviewRes = await fetch(`${BASE_URL}/superadmin/overview`, {
@@ -364,9 +350,7 @@ async function runSuperadminTests() {
     }
     console.log('✓ Superadmin overview provides totals for colleges, students, recruiters, drives, placements');
 
-    // ------------------------------------------------------------------------
     // TEST 7: PUBLIC PLACEMENTS ALL-COLLEGES API & PRIVACY
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 7: Public Placements All-Colleges API (No Login Required) ---');
 
     // Fetch public colleges placements without authorization header
@@ -409,9 +393,7 @@ async function runSuperadminTests() {
     }
     console.log('✓ Public compare enforces max 3 limit and returns side-by-side metrics');
 
-    // ------------------------------------------------------------------------
     // TEST 8: SUPERADMIN PENDING ACCOUNTS OVERRIDE & RBAC VERIFICATION
-    // ------------------------------------------------------------------------
     console.log('\n--- TEST 8: Superadmin Pending Accounts Override & RBAC ---');
 
     // Create an approved college that currently has 0 approved TPOs

@@ -92,9 +92,7 @@ async function runAiProviderConfigTests() {
   });
 
   try {
-    // -------------------------------------------------------------------------
     // SCENARIO 1: Request Timeout Bounds & Parsing
-    // -------------------------------------------------------------------------
     console.log('1. Testing timeout bounds clamping (2000ms - 60000ms)...');
     process.env.AI_REQUEST_TIMEOUT_MS = '500'; // Below minimum (2000)
     assert.strictEqual(getRequestTimeoutMs(), 2000, 'Should clamp to MIN_TIMEOUT_MS (2000)');
@@ -109,9 +107,7 @@ async function runAiProviderConfigTests() {
     assert.strictEqual(getRequestTimeoutMs(), 12000, 'Default timeout should be 12000ms');
     console.log('   ✓ Timeout clamping verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 2: Primary Provider Selection & Production Mock Guard
-    // -------------------------------------------------------------------------
     console.log('2. Testing primary provider selection & production mock guard...');
     process.env.AI_PROVIDER = 'groq';
     assert.strictEqual(getPrimaryProvider(), 'groq');
@@ -137,9 +133,7 @@ async function runAiProviderConfigTests() {
     process.env.NODE_ENV = 'test';
     console.log('   ✓ Primary provider selection verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 3: Provider-Specific Credential Segregation
-    // -------------------------------------------------------------------------
     console.log('3. Testing strict credential segregation between Groq and Gemini...');
     delete process.env.AI_API_KEY;
     process.env.GROQ_API_KEY = 'gsk_groq_secret_key_11111';
@@ -166,9 +160,7 @@ async function runAiProviderConfigTests() {
     assert.strictEqual(geminiLegacy.apiKey, '', 'Gemini must NOT inherit AI_API_KEY when AI_PROVIDER=groq');
     console.log('   ✓ Credential segregation verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 4: Model Cross-Pollution Guard & Incompatible Model Refusal
-    // -------------------------------------------------------------------------
     console.log('4. Testing model cross-pollution guards and explicit incompatible model refusal...');
     process.env.GROQ_MODEL = 'llama-3.3-70b-versatile';
     process.env.GEMINI_MODEL = 'gemini-1.5-flash';
@@ -220,9 +212,7 @@ async function runAiProviderConfigTests() {
     }
     console.log('   ✓ Model compatibility guards and refusal verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 5: Separate Models for Chat, OCR/Vision, and Embeddings
-    // -------------------------------------------------------------------------
     console.log('5. Testing model separation for Chat, OCR, and Embeddings...');
     process.env.GEMINI_MODEL = 'gemini-1.5-flash';
     process.env.GEMINI_MODEL_OCR = 'gemini-1.5-flash';
@@ -234,9 +224,7 @@ async function runAiProviderConfigTests() {
     assert.strictEqual(geminiFullConfig.modelEmbedding, 'text-embedding-004');
     console.log('   ✓ Model specialization verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 6: Fallback Precedence & Conflict Resolution
-    // -------------------------------------------------------------------------
     console.log('6. Testing fallback precedence, conflict resolution, and conditional exclusion...');
     process.env.AI_PROVIDER = 'groq';
     process.env.GROQ_API_KEY = 'gsk_groq';
@@ -306,9 +294,7 @@ async function runAiProviderConfigTests() {
 
     console.log('   ✓ Fallback precedence and conflict resolution verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 7: Provider Error Message Sanitization
-    // -------------------------------------------------------------------------
     console.log('7. Testing error sanitization (removes query keys, bearer tokens, configured keys)...');
     process.env.GROQ_API_KEY = 'gsk_real_secret_groq_key_99999';
     process.env.GEMINI_API_KEY = 'AIzaSy_real_secret_gemini_key_88888';
@@ -331,9 +317,7 @@ async function runAiProviderConfigTests() {
     assert.ok(!scrubbedPii.includes('test.user@college.edu'), 'Email in error must be redacted');
     console.log('   ✓ Error message sanitization verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 8: Missing API Key Throws AUTHENTICATION_ERROR (Status 401)
-    // -------------------------------------------------------------------------
     console.log('8. Testing that missing API keys throw AUTHENTICATION_ERROR...');
     delete process.env.GROQ_API_KEY;
     delete process.env.AI_API_KEY;
@@ -359,9 +343,7 @@ async function runAiProviderConfigTests() {
     }
     console.log('   ✓ Authentication error classification verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 9: Mock Provider Integration in aiClient
-    // -------------------------------------------------------------------------
     console.log('9. Testing aiClient structured completion with mock provider...');
     process.env.AI_PROVIDER = 'mock';
     process.env.AI_PROVIDER_CHAIN = 'mock,rules';
@@ -380,9 +362,7 @@ async function runAiProviderConfigTests() {
     assert.ok(mockRes.data.skills.includes('react'));
     console.log('   ✓ Mock completion in aiClient verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 10: Authentication Errors (401/403) FAIL FAST without Fallback
-    // -------------------------------------------------------------------------
     console.log('10. Testing that 401/403 authentication errors FAIL FAST without fallback...');
     resetCircuitBreakers();
 
@@ -422,9 +402,7 @@ async function runAiProviderConfigTests() {
     assert.strictEqual(geminiCalled, false, 'Gemini fallback must NOT be called on 401 authentication error');
     console.log('   ✓ 401 Authentication Fail-Fast verified (zero fallback).');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 11: Invalid Request / Bad Model (400/404) FAILS FAST without Fallback
-    // -------------------------------------------------------------------------
     console.log('11. Testing that 400 Bad Request errors FAIL FAST without fallback...');
     geminiCalled = false;
 
@@ -463,9 +441,7 @@ async function runAiProviderConfigTests() {
     assert.ok(incompatibleModelResult.error.includes('Incompatible model "gemini-1.5-flash" explicitly requested for provider "groq"'));
     console.log('   ✓ 400 Client Error and incompatible model Fail-Fast verified (zero fallback, zero silent substitution).');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 12: Rate Limit (429) & Server Error (5xx) Trigger Sequential Fallback
-    // -------------------------------------------------------------------------
     console.log('12. Testing that 429 and 5xx trigger sequential fallback to Gemini...');
     geminiCalled = false;
     let groqCallCount = 0;
@@ -502,17 +478,13 @@ async function runAiProviderConfigTests() {
     assert.strictEqual(geminiCalled, true, 'Gemini must be invoked as fallback when Groq returns 429');
     console.log('   ✓ Rate-limit sequential fallback to Gemini verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 13: Quota Preservation (No Double-Counting on Fallback)
-    // -------------------------------------------------------------------------
     console.log('13. Testing daily quota is recorded exactly once upon fallback success...');
     const userUsage = await AiUsage.getUserDailyUsage(testUserId);
     assert.strictEqual(userUsage.used, 2, 'Total parse calls should reflect 1 for mock test + 1 for fallback test (no double count)');
     console.log('   ✓ Quota semantics preserved without double-counting.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 14: Telemetry Logging in AiCallLog Records Actual Provider and Model
-    // -------------------------------------------------------------------------
     console.log('14. Testing AiCallLog telemetry records actual provider, model, and status...');
     const recentLogs = await AiCallLog.find({ userId: testUserId }).sort({ createdAt: -1 }).limit(5).lean();
     assert.ok(recentLogs.length >= 2, 'Should have recorded telemetry logs');
@@ -523,9 +495,7 @@ async function runAiProviderConfigTests() {
     assert.strictEqual(lastLog.status, 'fallback');
     console.log('   ✓ Telemetry records actual provider and fallback status.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 15: Reverse Fallback (Gemini Primary -> Groq Secondary)
-    // -------------------------------------------------------------------------
     console.log('15. Testing reverse fallback (Gemini primary -> Groq fallback)...');
     process.env.AI_PROVIDER = 'gemini';
     process.env.GEMINI_API_KEY = 'AIzaSy_gemini_key';
@@ -564,9 +534,7 @@ async function runAiProviderConfigTests() {
     assert.strictEqual(groqFallbackCalled, true, 'Groq fallback must be called when Gemini 503s');
     console.log('   ✓ Reverse fallback (Gemini -> Groq) verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 16: Assistant Multi-Turn Chat with Tools Fallback
-    // -------------------------------------------------------------------------
     console.log('16. Testing assistant multi-turn chat fallback behavior...');
     const originalGroqChat = groqProvider.generateChatCompletionWithTools;
     const originalGeminiChat = geminiProvider.generateChatCompletionWithTools;
@@ -611,9 +579,7 @@ async function runAiProviderConfigTests() {
     groqProvider.generateChatCompletionWithTools = originalGroqChat;
     geminiProvider.generateChatCompletionWithTools = originalGeminiChat;
 
-    // -------------------------------------------------------------------------
     // SCENARIO 17: OCR Fallback Respects Gemini OCR Isolation
-    // -------------------------------------------------------------------------
     console.log('17. Testing OCR fallback adheres to Gemini OCR config isolation...');
     process.env.AI_PROVIDER = 'groq';
     process.env.GROQ_API_KEY = 'gsk_groq_key';
@@ -630,9 +596,7 @@ async function runAiProviderConfigTests() {
     assert.ok(ocrMockResult.includes('Scanned Resume'), 'Mock OCR returns deterministic sample');
     console.log('   ✓ OCR fallback configuration isolation verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 18: Embedding Service Uses Gemini Embedding Model & Isolation
-    // -------------------------------------------------------------------------
     console.log('18. Testing embedding service deterministic fallback and model isolation...');
     delete process.env.GEMINI_API_KEY;
 
@@ -650,9 +614,7 @@ async function runAiProviderConfigTests() {
     assert.ok(simUnrelated < 0.40, `Unrelated skills should have low similarity (got ${simUnrelated})`);
     console.log('   ✓ Embedding service deterministic fallback verified.');
 
-    // -------------------------------------------------------------------------
     // SCENARIO 19: AI_PROVIDER=none Operating Mode
-    // -------------------------------------------------------------------------
     console.log('19. Testing AI_PROVIDER=none operates safely in offline mode...');
     process.env.AI_PROVIDER = 'none';
 

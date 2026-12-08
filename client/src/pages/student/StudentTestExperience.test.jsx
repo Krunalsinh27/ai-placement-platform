@@ -23,9 +23,7 @@ describe('Student Online Test Experience & Architecture Tests', () => {
     vi.restoreAllMocks();
   });
 
-  // =========================================================================
   // 1. ROUTING & DISTRACTION-FREE EXAM MODE VERIFICATION
-  // =========================================================================
   describe('1. Routing Configuration & Standalone Distraction-Free Exam Route', () => {
     it('1A. Standalone /student/test/:roundId route is defined outside Student Layout', () => {
       const appJsxPath = path.resolve(__dirname, '../../App.jsx');
@@ -53,9 +51,7 @@ describe('Student Online Test Experience & Architecture Tests', () => {
     });
   });
 
-  // =========================================================================
   // 2. PRE-START WINDOW STATES (DISABLED BUTTON & USER GUIDANCE)
-  // =========================================================================
   describe('2. Pre-Start Window States', () => {
     it('2A. Test window not scheduled yet: disables Begin Assessment with recruiter notice', () => {
       const state = getTestButtonState({
@@ -111,9 +107,7 @@ describe('Student Online Test Experience & Architecture Tests', () => {
     });
   });
 
-  // =========================================================================
   // 3. TIMELINE CLEANUP: PLATFORM TEST VS OFFLINE ROUNDS
-  // =========================================================================
   describe('3. Application Timeline Round Rendering', () => {
     it('3A. Platform test round: hides batch timing and venue text, displays test window', () => {
       const platformRound = {

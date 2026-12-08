@@ -58,7 +58,7 @@ const TOOL_NAMES = Array.from(
 
 // Strict Zod parameter schemas for each tool
 const ToolParamsSchemas = {
-  // --- TPO Tools ---
+  // TPO Tools
   placementSummary: z
     .object({
       batch: z.union([z.number(), z.string().regex(/^\d{4}$/).transform(Number)]).optional(),
@@ -138,7 +138,7 @@ const ToolParamsSchemas = {
     })
     .passthrough(),
 
-  // --- Student Tools ---
+  // Student Tools
   myApplications: z
     .object({
       status: z.string().max(30).optional(),
@@ -177,7 +177,7 @@ const ToolParamsSchemas = {
     .optional()
     .default({}),
 
-  // --- Recruiter Tools ---
+  // Recruiter Tools
   myDrivesSummary: z
     .object({})
     .passthrough()
@@ -216,7 +216,7 @@ const ToolParamsSchemas = {
     .optional()
     .default({}),
 
-  // --- Common Tools ---
+  // Common Tools
   help: z
     .object({
       topicId: z.string().max(80).optional(),
@@ -1083,7 +1083,7 @@ function formatAssistantAnswer(tool, params, data, role = 'tpo') {
   if (!data) return 'No data available for this query.';
 
   switch (tool) {
-    // --- TPO Tools ---
+    // TPO Tools
     case 'placementSummary': {
       const {
         totalStudents = 0,
@@ -1179,7 +1179,7 @@ function formatAssistantAnswer(tool, params, data, role = 'tpo') {
       return `Top ${data.length} placement packages at your college range up to ${data[0].packageLpa ? data[0].packageLpa + ' LPA' : 'N/A'}. Top offer is held by ${data[0].studentName} at ${data[0].company}.`;
     }
 
-    // --- Student Tools ---
+    // Student Tools
     case 'myApplications': {
       const count = data.count || 0;
       if (count === 0) {
@@ -1238,7 +1238,7 @@ function formatAssistantAnswer(tool, params, data, role = 'tpo') {
       return `Your resume is analyzed via ${method} (${data.skillsCount} skills extracted, ${data.confirmedSkillsCount} confirmed). ${scoreText}${missingText}`;
     }
 
-    // --- Recruiter Tools ---
+    // Recruiter Tools
     case 'myDrivesSummary': {
       return `Drives Overview: You have ${data.totalDrives || 0} total drive(s) (${data.activeDrivesCount || 0} active, ${data.completedDrivesCount || 0} completed) with ${data.totalApplicants || 0} total applicants and ${data.totalOffers || 0} accepted offers across campus partners.`;
     }
@@ -1269,7 +1269,7 @@ function formatAssistantAnswer(tool, params, data, role = 'tpo') {
       return `Drive Requests: ${data.totalRequests || 0} total requests (${counts.pending || 0} pending, ${counts.accepted || 0} accepted, ${counts.rejected || 0} rejected, ${counts.reschedule_proposed || 0} reschedule proposed).`;
     }
 
-    // --- Help Mode Tool ---
+    // Help Mode Tool
     case 'help': {
       const topic = findHelpTopicById(role, params.topicId) || matchHelpTopicByKeywords(role, params.topicId);
       if (topic) {
@@ -1278,7 +1278,7 @@ function formatAssistantAnswer(tool, params, data, role = 'tpo') {
       return 'Here is the platform guide for your inquiry.';
     }
 
-    // --- General Mode Tool ---
+    // General Mode Tool
     case 'general': {
       return data.answer || 'General career advisory response.';
     }

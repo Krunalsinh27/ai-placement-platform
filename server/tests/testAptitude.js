@@ -65,9 +65,7 @@ async function runAptitudeTests() {
     console.log('       TASK 32B: ON-PLATFORM APTITUDE TEST TESTS       ');
     console.log('======================================================\n');
 
-    // ------------------------------------------------------------------------
     // SETUP: Users, Tokens, Test Drive, Rounds, Participants
-    // ------------------------------------------------------------------------
     console.log('--- Setting up Test Data ---');
     let collegeA = await College.findOne({ code: 'NITD' });
     if (!collegeA) {
@@ -250,9 +248,7 @@ async function runAptitudeTests() {
 
     console.log('✓ Test data setup complete');
 
-    // ------------------------------------------------------------------------
     // TEST 1: CSV Question Import with Validation Report & Question CRUD
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 1: CSV Import with Validation Report & Question CRUD ---');
 
     // Temporarily set window in the future so questions can be added before lock
@@ -325,9 +321,7 @@ async function runAptitudeTests() {
     }
     console.log(`✓ 1D: Question bank contains ${getQData.questionCount} questions, totalMarks: ${getQData.totalMarks}`);
 
-    // ------------------------------------------------------------------------
     // TEST 2: Lock Questions Once Window Opens
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 2: Lock Questions Once Window Opens ---');
 
     // Open the test window (window opened 5 minutes ago)
@@ -351,9 +345,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ Test 2: Question modifications strictly blocked once test window opens');
 
-    // ------------------------------------------------------------------------
     // TEST 3: Window Rules & Single Attempt
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 3: Window Rules & Single Attempt Enforcement ---');
 
     // 3A: Window not opened yet
@@ -396,9 +388,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ 3C: Calling start again resumes existing active session with remaining timer');
 
-    // ------------------------------------------------------------------------
     // TEST 4: Answers Never Leaked to Candidates
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 4: Verify Candidate Never Receives correctIndex ---');
 
     const attemptRes = await fetch(`${BASE_URL}/tests/${round._id}/attempt`, {
@@ -416,9 +406,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ Test 4: Verified: All questions returned to candidate completely omit correctIndex');
 
-    // ------------------------------------------------------------------------
     // TEST 5: Autosave Answers & Tab-Switch Monitoring
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 5: Autosave Answers & Tab-Switch Monitoring ---');
 
     const q1 = attemptData.questions[0];
@@ -450,9 +438,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ 5B: Tab-switch counter incremented to 1');
 
-    // ------------------------------------------------------------------------
     // TEST 6: Server-Enforced Deadline (Reject Answers After Deadline)
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 6: Server-Enforced Deadline ---');
 
     // Manually push deadline to past
@@ -475,9 +461,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ Test 6: Server strictly rejects answers submitted after deadline and auto-submits attempt');
 
-    // ------------------------------------------------------------------------
     // TEST 7: Scoring with Negative Marking & RoundParticipant Sync
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 7: Scoring Calculation with Negative Marking ---');
 
     // Set up Student 2 with a clean attempt to verify scoring
@@ -519,9 +503,7 @@ async function runAptitudeTests() {
     }
     console.log(`✓ Test 7: Scoring verified with negative marking: score = ${submitData.score}, participant updated to present`);
 
-    // ------------------------------------------------------------------------
     // TEST 8: Auto-Submit Cron Job
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 8: Auto-Submit Cron Job for Expired Attempts ---');
 
     // Create a mock expired in_progress attempt
@@ -546,9 +528,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ Test 8: Auto-submit cron job successfully auto-submitted and scored expired attempt');
 
-    // ------------------------------------------------------------------------
     // TEST 9: Absent Handling on Test Window End
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 9: Window-End Absent Handling ---');
 
     // Delete any attempts for student3 and create an enrolled student who never started the test
@@ -577,9 +557,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ Test 9: Students who never started marked absent & rejected upon window close');
 
-    // ------------------------------------------------------------------------
     // TEST 10: TPO Re-test Permission
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 10: TPO Re-test Flow ---');
 
     // Ensure active test window for testing active re-test grant
@@ -624,9 +602,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ Test 10B: Retest on ended/completed round is strictly blocked with 400');
 
-    // ------------------------------------------------------------------------
     // TEST 11: RBAC & 403 Forbidden Cases
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 11: RBAC & 403 Forbidden Checks ---');
 
     // 11A: Recruiter B (Microsoft) attempts to view or edit questions of Google drive -> 403
@@ -662,9 +638,7 @@ async function runAptitudeTests() {
     }
     console.log('✓ 11C: Unenrolled student blocked with 403');
 
-    // ------------------------------------------------------------------------
     // TEST 12: Recruiter Results Table Summary
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 12: Recruiter Results Table Summary ---');
     const resultsRes = await fetch(`${BASE_URL}/rounds/${round._id}/test-results`, {
       headers: { Authorization: `Bearer ${recAToken}` },
@@ -675,9 +649,7 @@ async function runAptitudeTests() {
     }
     console.log(`✓ Test 12: Recruiter results table verified: ${resultsData.results.length} candidate rows, summary available`);
 
-    // ------------------------------------------------------------------------
     // TEST 13: Student Platform Tests Entry Point (GET /api/students/my-tests)
-    // ------------------------------------------------------------------------
     console.log('\n--- Test 13: GET /api/students/my-tests Entry Point ---');
 
     // (a) Enrolled student (Student 1) sees only their own enrolled test
@@ -837,7 +809,7 @@ async function runAptitudeTests() {
     await RoundParticipant.deleteMany({ round: { $in: [futureRound._id, pastRound._id] } });
     await Round.deleteMany({ _id: { $in: [futureRound._id, pastRound._id] } });
 
-    // --- Test 14: Submitted / Result View for Already-Submitted Student ---
+    // Test 14: Submitted / Result View for Already-Submitted Student
     console.log('\n--- Test 14: View Result & Post-Submission Integrity ---');
 
     // Create an open platform_test round with showScoreToStudents = true

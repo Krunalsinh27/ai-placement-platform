@@ -194,9 +194,7 @@ async function runSecurityAuditTests() {
       proposedDates: [new Date(Date.now() + 86400000)],
     });
 
-    // ------------------------------------------------------------------------
     console.log('\n--- AUDIT 1: Early TPO Finalization Guard ---');
-    // ------------------------------------------------------------------------
     const finalizePayload = {
       finalDriveDate: new Date(Date.now() + 86400000).toISOString(),
       venueOrMeetingLink: 'Campus Auditorium',
@@ -243,9 +241,7 @@ async function runSecurityAuditTests() {
     assert.strictEqual(earlyFinalizeRes.status, 400, 'TPO should not be able to finalize accepted request before recruiter confirms');
     console.log('✓ Guard verified: TPO blocked with 400 when attempting to finalize accepted (unconfirmed) request');
 
-    // ------------------------------------------------------------------------
     console.log('\n--- AUDIT 2: Cross-Tenant Isolation Security ---');
-    // ------------------------------------------------------------------------
     // Recruiter 2 (from Company 2) attempts to confirm Company 1's request
     const crossRecConfirmRes = await fetch(`${BASE_URL}/drive-requests/${driveReq._id}/confirm-schedule`, {
       method: 'PUT',
@@ -273,9 +269,7 @@ async function runSecurityAuditTests() {
     assert.strictEqual(crossTpoFinalizeRes.status, 403, 'Cross-college TPO finalize must be rejected with 403');
     console.log('✓ Cross-tenant check passed: Unauthorized TPO blocked with 403');
 
-    // ------------------------------------------------------------------------
     console.log('\n--- AUDIT 3: Finalize Idempotency & Drive Publication ---');
-    // ------------------------------------------------------------------------
     // TPO A finalizes legitimately
     const legitFinalizeRes = await fetch(`${BASE_URL}/drive-requests/${driveReq._id}/finalize`, {
       method: 'PUT',
@@ -306,9 +300,7 @@ async function runSecurityAuditTests() {
     assert.strictEqual(driveCount, 1, 'Only exactly 1 drive should exist for this request');
     console.log('✓ Idempotency verified: Repeat finalize call returned existing drive without duplicates');
 
-    // ------------------------------------------------------------------------
     console.log('\n--- AUDIT 4: Drive Publication Safety Filter ---');
-    // ------------------------------------------------------------------------
     // Create an unpublished draft drive (isPublished: false)
     const draftDrive = await Drive.create({
       company: company2._id,
@@ -365,9 +357,7 @@ async function runSecurityAuditTests() {
     );
     console.log('✓ Publication safety verified: isPublished:false is hidden; isPublished:true and legacy records are visible');
 
-    // ------------------------------------------------------------------------
     console.log('\n--- AUDIT 5: Application Deadline vs Enrolled Assessment Window ---');
-    // ------------------------------------------------------------------------
     // Apply student to the published drive
     const applyRes = await fetch(`${BASE_URL}/applications`, {
       method: 'POST',
@@ -478,9 +468,7 @@ async function runSecurityAuditTests() {
     assert.strictEqual(submitRes.status, 200, 'Test submission must succeed');
     console.log('✓ Boundary check passed: Enrolled student submitted test successfully');
 
-    // ------------------------------------------------------------------------
     console.log('\n--- AUDIT 6: Student Score Privacy & Results Publication Guard ---');
-    // ------------------------------------------------------------------------
     // Student checks tests
     const myTestsRes = await fetch(`${BASE_URL}/students/my-tests`, {
       headers: headersStudent,

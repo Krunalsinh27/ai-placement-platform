@@ -59,9 +59,7 @@ async function runConcurrencyTests() {
     isApproved: true,
   });
 
-  // -------------------------------------------------------------------------
   // SECTION 1: Client Interceptor Single In-Flight Promise Simulation
-  // -------------------------------------------------------------------------
   console.log('--- Testing 1: Client Interceptor 10 Concurrent Expired Requests ---');
   {
     let refreshNetworkCalls = 0;
@@ -97,9 +95,7 @@ async function runConcurrencyTests() {
     assert(results.every((r) => r.token === firstToken), 'All 10 requests shared identical refreshed token');
   }
 
-  // -------------------------------------------------------------------------
   // SECTION 2: Initial Rotation, DB State & Cookie Verification
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing 2: Initial Refresh Token Rotation & Cookie Setup ---');
   const tokenA = generateRefreshToken(testUser._id);
   testUser.refreshTokenHash = hashToken(tokenA);
@@ -154,9 +150,7 @@ async function runConcurrencyTests() {
     assert(graceWindowMs > 5000 && graceWindowMs <= 16000, `Grace window is approx 15 seconds (${graceWindowMs}ms remaining)`);
   }
 
-  // -------------------------------------------------------------------------
   // SECTION 3: 10 Concurrent Requests During 15-Second Grace Window
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing 3: 10 Concurrent Requests During Grace Window (Cookie Safety) ---');
   {
     // Simulate 10 simultaneous requests arriving at the backend using the PREVIOUS token A
@@ -227,9 +221,7 @@ async function runConcurrencyTests() {
     );
   }
 
-  // -------------------------------------------------------------------------
   // SECTION 4: Expired Grace Window & Reuse Detection Revocation
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing 4: Expired Grace Window Rejection & Reuse Revocation ---');
   {
     // Artificially expire the grace window by setting previousRefreshTokenExpiresAt to 1 second in the past
@@ -288,9 +280,7 @@ async function runConcurrencyTests() {
     }
   }
 
-  // -------------------------------------------------------------------------
   // SECTION 5: Logout Revocation & Cookie Clearing
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing 5: User Logout Revocation & Cookie Clearing ---');
   {
     // Set a fresh active token on user

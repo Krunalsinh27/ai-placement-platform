@@ -1,5 +1,5 @@
 {
-  "name": "server",
+  "name": "placement-portal-server",
   "version": "1.0.0",
   "description": "Backend API for College Placement Record Management System",
   "engines": {
@@ -56,10 +56,10 @@
     "test:seedguard": "node tests/testSeedGuard.js",
     "test:redis": "node tests/testRedisDurable.js",
     "test:ratelimit": "node tests/testRedisRateLimitResilience.js",
-    "test:phase-b": "node tests/testPhaseBReliability.js",
-    "test:phase-c": "node tests/testPhaseCPlatformTestFlow.js",
-    "test:phase-d": "node tests/testPhaseDAnalytics.js",
-    "test:phase-e": "node tests/testPhaseEExport.js",
+    "test:reliability": "node tests/testReliability.js",
+    "test:platform-test": "node tests/testPlatformTestFlow.js",
+    "test:analytics-engine": "node tests/testAnalyticsEngine.js",
+    "test:export": "node tests/testExport.js",
     "test:concurrency": "node tests/testRefreshTokenConcurrency.js",
     "test:all": "node tests/runAllTests.js",
     "test:fresh": "node tests/dropTestDb.js && node tests/runAllTests.js",
@@ -74,7 +74,7 @@
     "express",
     "mongodb"
   ],
-  "author": "",
+  "author": "Krunalsinh27",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^2.4.3",

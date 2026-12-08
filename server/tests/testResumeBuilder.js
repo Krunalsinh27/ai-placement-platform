@@ -274,9 +274,7 @@ async function runResumeBuilderTests() {
 
     console.log('Fixtures initialized successfully.\n');
 
-    // =========================================================================
     // TEST 1: BASE RESUME COMPILATION
-    // =========================================================================
     console.log('--- TEST 1: Base Resume Compilation ---');
     try {
       const res = await fetch(`${BASE_URL}/students/me/resume-builder/base`, {
@@ -314,9 +312,7 @@ async function runResumeBuilderTests() {
       fail('Base resume compilation', err);
     }
 
-    // =========================================================================
     // TEST 2: TAILORING AGAINST DRIVE & JD WITH BEFORE/AFTER ATS SCORES
-    // =========================================================================
     console.log('\n--- TEST 2: Tailoring against Drive & Before/After ATS Scores ---');
     try {
       const tailorRes = await fetch(`${BASE_URL}/students/me/resume-builder/tailor`, {
@@ -358,9 +354,7 @@ async function runResumeBuilderTests() {
       fail('Resume tailoring against drive', err);
     }
 
-    // =========================================================================
     // TEST 3: ANTI-HALLUCINATION GUARD (validateBulletRewrite)
-    // =========================================================================
     console.log('\n--- TEST 3: Anti-Hallucination Guard (validateBulletRewrite) ---');
     try {
       const existingBullets = ['Worked on backend apis and web features'];
@@ -416,9 +410,7 @@ async function runResumeBuilderTests() {
       fail('Anti-hallucination guard', err);
     }
 
-    // =========================================================================
     // TEST 4: HARD EXPORT BLOCKER ON PLACEHOLDERS & SUCCESSFUL PDFKIT EXPORT
-    // =========================================================================
     console.log('\n--- TEST 4: Export Blocker on Placeholders & PDFKit Export ---');
     try {
       const baseResume = await compileBaseResume(userA._id);
@@ -478,9 +470,7 @@ async function runResumeBuilderTests() {
       fail('Export blocker & PDFKit export', err);
     }
 
-    // =========================================================================
     // TEST 5: VERSION CONTROL (MAX 5 VERSIONS PER STUDENT)
-    // =========================================================================
     console.log('\n--- TEST 5: Version Control & Max 5 Snapshots Enforced ---');
     try {
       const baseResume = await compileBaseResume(userA._id);
@@ -567,9 +557,7 @@ async function runResumeBuilderTests() {
       fail('Version control', err);
     }
 
-    // =========================================================================
     // TEST 6: TRUTHFUL COVER LETTER GENERATOR
-    // =========================================================================
     console.log('\n--- TEST 6: Truthful Cover Letter Generator ---');
     try {
       const coverRes = await fetch(`${BASE_URL}/students/me/resume-builder/cover-letter`, {
@@ -601,9 +589,7 @@ async function runResumeBuilderTests() {
       fail('Cover letter generator', err);
     }
 
-    // =========================================================================
     // TEST 7: OFFLINE DETERMINISTIC FALLBACK
-    // =========================================================================
     console.log('\n--- TEST 7: Offline Deterministic Fallback ---');
     try {
       // Force rate limit in mock provider to simulate complete AI provider downtime
@@ -641,9 +627,7 @@ async function runResumeBuilderTests() {
       resetCircuitBreakers();
     }
 
-    // =========================================================================
     // TEST 8: GUIDED WIZARD STEPS 1, 2, AND 3 ENDPOINTS & NORMALIZATION
-    // =========================================================================
     console.log('\n--- TEST 8: Guided Wizard Steps 1, 2, and 3 Endpoints ---');
     try {
       // Step 1: POST /api/resume-builder/source with type: 'profile'
@@ -736,9 +720,7 @@ async function runResumeBuilderTests() {
       fail('Guided wizard endpoints', err);
     }
 
-    // =========================================================================
     // TEST 9: CROSS-STUDENT ISOLATION (source=upload) & PII LOGGING PROTECTION
-    // =========================================================================
     console.log('\n--- TEST 9: Cross-Student Isolation & Zero PII Logging ---');
     try {
       // 1. Create Student B
@@ -877,9 +859,7 @@ async function runResumeBuilderTests() {
       fail('Cross-student isolation & zero PII logging', err);
     }
 
-    // =========================================================================
     // TEST 10: ZERO AI QUOTA ON STEPS 1-3, ONLY STEP 4 CONSUMES TAILOR QUOTA
-    // =========================================================================
     console.log('\n--- TEST 10: AI Quota Consumption Verification ---');
     try {
       const usageBefore = await AiUsage.getUserDailyUsage(userA._id, 'student');
@@ -956,9 +936,7 @@ async function runResumeBuilderTests() {
       fail('AI quota consumption', err);
     }
 
-    // =========================================================================
     // TEST 11: GENERAL RESUME MODE & ANTI-HALLUCINATION ACROSS SUMMARY, BULLETS, AND SKILLS
-    // =========================================================================
     console.log('\n--- TEST 11: General Resume Mode & Anti-Hallucination Guard ---');
     try {
       // 1. General Mode Target Analysis
@@ -1065,9 +1043,7 @@ async function runResumeBuilderTests() {
       fail('General mode & anti-hallucination guard', err);
     }
 
-    // =========================================================================
     // TEST 12: BANNED INFLATION WORDS, SUMMARY NUMBER RETENTION, & NUMERIC MATCH REPORT
-    // =========================================================================
     console.log('\n--- TEST 12: Banned Inflation Words, Summary Retention, & Numeric Match Report ---');
     try {
       const originalBullet = 'Developed backend apis and web features with Node.js and MongoDB.';
@@ -1206,9 +1182,7 @@ async function runResumeBuilderTests() {
       fail('Banned inflation words & summary retention', err);
     }
 
-    // =========================================================================
     // TEST 13: SOURCE MERGING, PARSER REUSE, & UNTICKED SKILLS HONESTY
-    // =========================================================================
     console.log('\n--- TEST 13: Source Merging, Parser Reuse, & Unticked Skills Honesty ---');
     try {
       // 1. source=upload reuses parseStudentResume without writing a second parser
@@ -1346,9 +1320,7 @@ async function runResumeBuilderTests() {
       fail('Source merging & unticked skills honesty', err);
     }
 
-    // =========================================================================
     // TEST 14: VISIBLE LINKS EXTRACTION, NORMALIZATION, & CLASSIFICATION
-    // =========================================================================
     console.log('\n--- TEST 14: Visible Links Extraction, Normalization, & Classification ---');
     try {
       const sampleText = `
@@ -1398,9 +1370,7 @@ async function runResumeBuilderTests() {
       fail('Visible links extraction & classification', err);
     }
 
-    // =========================================================================
     // TEST 15: HYPERLINK ANNOTATIONS IN PDF BUFFER & DOCX BUFFER
-    // =========================================================================
     console.log('\n--- TEST 15: Hyperlink Annotations in PDF & DOCX Buffers ---');
     try {
       // 1. PDF Link Annotations with PDFKit
@@ -1466,9 +1436,7 @@ async function runResumeBuilderTests() {
       fail('Hyperlink annotations in PDF & DOCX', err);
     }
 
-    // =========================================================================
     // TEST 16: ADDITIONAL SECTIONS PRESERVATION & PDFKIT EXPORT
-    // =========================================================================
     console.log('\n--- TEST 16: Additional Sections Preservation & PDFKit Export ---');
     try {
       const baseResume = await compileBaseResume(userA._id);
@@ -1532,9 +1500,7 @@ async function runResumeBuilderTests() {
       fail('Additional sections preservation & PDFKit export', err);
     }
 
-    // =========================================================================
     // TEST 17: PHONE MISMATCH ISOLATION & PROFILE NON-LEAKAGE SPY
-    // =========================================================================
     console.log('\n--- TEST 17: Phone Mismatch Isolation & Profile Non-Leakage Spy ---');
     try {
       // 1. Student A profile has phone '9876501234'
@@ -1596,9 +1562,7 @@ Skills: nodejs, mongodb, redis
       fail('Phone mismatch isolation & profile non-leakage', err);
     }
 
-    // =========================================================================
     // TEST 18: SOURCE VERIFICATION DROPS INVENTED COMPANIES & SKILLS
-    // =========================================================================
     console.log('\n--- TEST 18: Source Verification Drops Invented Companies & Skills ---');
     try {
       const rawSourceCorpus = `
@@ -1677,9 +1641,7 @@ Skills: nodejs, mongodb, redis
       fail('Source verification guard', err);
     }
 
-    // =========================================================================
     // TEST 19: REVERSIBLE PII TOKENIZATION & PROVIDER PRIVACY SPY
-    // =========================================================================
     console.log('\n--- TEST 19: Reversible PII Tokenization & Provider Privacy Spy ---');
     try {
       const confidentialText = `
@@ -1751,9 +1713,7 @@ Skills: nodejs, mongodb, redis
       fail('Reversible PII tokenization spy', err);
     }
 
-    // =========================================================================
     // TEST 20: SECTION TIMEOUT FALLBACK & SAFE RECOVERY
-    // =========================================================================
     console.log('\n--- TEST 20: Section Timeout Fallback & Safe Recovery ---');
     try {
       resetCircuitBreakers();
@@ -1794,9 +1754,7 @@ Skills: nodejs, mongodb, redis
       fail('Section timeout fallback', err);
     }
 
-    // =========================================================================
     // TEST 21: ONE REPAIR CALL ON REJECTION FOR INVENTED SKILL & QUOTA SAFETY
-    // =========================================================================
     console.log('\n--- TEST 21: One Repair Call on Rejection for Invented Skill ---');
     try {
       resetCircuitBreakers();
@@ -1861,9 +1819,7 @@ Skills: nodejs, mongodb, redis
       fail('Repair call on rejection', err);
     }
 
-    // =========================================================================
     // TEST 22: SAMPLE PASS RATE BENCHMARK (>= 90% PASS RATE OVER 10 RESUMES)
-    // =========================================================================
     console.log('\n--- TEST 22: Sample Pass Rate Benchmark (10 Resumes + JDs) ---');
     try {
       const benchmarkSamples = [
@@ -2085,9 +2041,7 @@ Skills: nodejs, mongodb, redis
       fail('Sample pass rate benchmark', err);
     }
 
-    // =========================================================================
     // TEST 23: COMPILEBASERESUME AUDIT: NEAR-EMPTY VS FULL PROFILE HONESTY
-    // =========================================================================
     console.log('\n--- TEST 23: Audit compileBaseResume (Near-Empty vs Full Profile Honesty) ---');
     try {
       // 23.1 Near-empty student profile: must NOT invent ANY text, and must return missingFields[]
@@ -2164,9 +2118,7 @@ Skills: nodejs, mongodb, redis
       fail('compileBaseResume audit', err);
     }
 
-    // =========================================================================
     // TEST 24: RULE PARSER COMPARISON: extractComprehensiveWithRules vs extractWithRules
-    // =========================================================================
     console.log('\n--- TEST 24: Rule Parsers Comparison ---');
     try {
       // 24.1 Near-empty input produces zero invented content in extractComprehensiveWithRules
@@ -2238,9 +2190,7 @@ VOLUNTEER INITIATIVES
       fail('Rule parsers comparison', err);
     }
 
-    // =========================================================================
     // TEST 25: ZOD VALIDATION ACROSS RESUME BUILDER ENDPOINTS
-    // =========================================================================
     console.log('\n--- TEST 25: Zod Validation Across Resume Builder Endpoints ---');
     try {
       // 25.1 POST /api/resume-builder/source with invalid type enum
@@ -2316,9 +2266,7 @@ VOLUNTEER INITIATIVES
       fail('Zod validation endpoints', err);
     }
 
-    // =========================================================================
     // 26. PHASE 12b: EDUCATION PATTERN RECOGNITION & SUMMARY PROVENANCE
-    // =========================================================================
     console.log('\n--- 26. PHASE 12b: EDUCATION PATTERN RECOGNITION & SUMMARY PROVENANCE ---');
     try {
       // 26.1 Sample Layout from user specification:

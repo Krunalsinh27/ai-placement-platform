@@ -114,9 +114,7 @@ describe('Student My Tests Page & Sidebar Badge Tests', () => {
     },
   ];
 
-  // =========================================================================
   // 1. TABS CATEGORIZATION TESTS
-  // =========================================================================
   describe('1. Test Categorization across the 4 Tabs', () => {
     it('1A. Correctly categorizes open tests into "open" tab', () => {
       const cat1 = categorizeTest(fakeTests[0], { now: baseNow });
@@ -145,9 +143,7 @@ describe('Student My Tests Page & Sidebar Badge Tests', () => {
     });
   });
 
-  // =========================================================================
   // 2. EMPTY STATE TESTS
-  // =========================================================================
   describe('2. Empty State Handling', () => {
     it('2A. Empty state message "No online tests scheduled" is defined for empty lists', () => {
       const myTestsPath = path.resolve(__dirname, './MyTests.jsx');
@@ -163,9 +159,7 @@ describe('Student My Tests Page & Sidebar Badge Tests', () => {
     });
   });
 
-  // =========================================================================
   // 3. SIDEBAR BADGE & REFRESH SPECIFICATION TESTS
-  // =========================================================================
   describe('3. Sidebar Item & Open Now Badge', () => {
     it('3A. countOpenNowTests accurately counts only currently open or active tests', () => {
       const openCount = countOpenNowTests(fakeTests, { now: baseNow });
@@ -220,9 +214,7 @@ describe('Student My Tests Page & Sidebar Badge Tests', () => {
     });
   });
 
-  // =========================================================================
   // 4. DASHBOARD "VIEW ALL" LINK & TEST ENGINE SAFETY
-  // =========================================================================
   describe('4. Dashboard Link & Test Engine Safety', () => {
     it('4A. Student Dashboard contains "View all" link to /student/tests', () => {
       const dashPath = path.resolve(__dirname, './StudentDashboard.jsx');

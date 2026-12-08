@@ -6,9 +6,7 @@
  */
 
 const FALLBACK_QUESTIONS = [
-  // =========================================================================
   // 1. FRONTEND & WEB DEVELOPMENT (Technical)
-  // =========================================================================
   {
     id: 'q_fe_01',
     question: 'How does React Virtual DOM reconciliation work, and when should you optimize rendering with useMemo or useCallback?',
@@ -65,9 +63,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'Distinguish server cache (React Query/RTK Query) from local UI state. Mention normalized state, avoiding redundant re-renders, local storage persistence for cart, and optimistic UI updates.',
   },
 
-  // =========================================================================
   // 2. BACKEND & DISTRIBUTED SYSTEMS (Technical)
-  // =========================================================================
   {
     id: 'q_be_01',
     question: 'What are the key trade-offs between REST APIs and gRPC for microservice communications, and when is each appropriate?',
@@ -124,9 +120,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'Explain TCP handshake and authentication overhead for each query. Discuss pool limits (min/max), timeout configs, proper connection release (try/finally or ORM disposal) to avoid leaks.',
   },
 
-  // =========================================================================
   // 3. FULL STACK SDE & GENERAL SOFTWARE ENGINEERING (Technical)
-  // =========================================================================
   {
     id: 'q_fs_01',
     question: 'Explain how JWT authentication works across client and server, where tokens should be stored securely, and how refresh token rotation operates.',
@@ -172,9 +166,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'Explain the Expand and Contract pattern (add column/table, deploy dual-write code, backfill data, switch reads, remove old schema). Emphasize avoiding blocking table locks.',
   },
 
-  // =========================================================================
   // 4. DATA SCIENCE & MACHINE LEARNING (Technical)
-  // =========================================================================
   {
     id: 'q_ds_01',
     question: 'Explain the Bias-Variance tradeoff in machine learning models and how techniques like regularization and cross-validation address it.',
@@ -220,9 +212,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'Explain train-test contamination (fitting scalers/imputers on test set). Discuss target leakage through proxy features available only post-event. Recommend strict pipeline encapsulation and temporal splits.',
   },
 
-  // =========================================================================
   // 5. DEVOPS & CLOUD INFRASTRUCTURE (Technical)
-  // =========================================================================
   {
     id: 'q_devops_01',
     question: 'How do Docker Linux container primitives (namespaces and cgroups) isolate processes, and how does containerization differ from Hypervisor virtualization?',
@@ -257,9 +247,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'Define idempotency (running code multiple times produces identical target state). Explain Terraform state file mapping real resources to declared configuration, state locking, and drift detection.',
   },
 
-  // =========================================================================
   // 6. CORE COMPUTER SCIENCE FUNDAMENTALS (Technical)
-  // =========================================================================
   {
     id: 'q_cs_01',
     question: 'Explain the four Coffman conditions necessary for a Deadlock in an Operating System, and how modern systems prevent or recover from deadlocks.',
@@ -316,9 +304,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'BFS uses a Queue and explores level-by-level (finds unweighted shortest path). DFS uses a Stack/recursion and explores branch to leaf. Both operate with O(V+E) time complexity.',
   },
 
-  // =========================================================================
   // 7. HR, PROFESSIONALISM & CULTURAL FIT (HR)
-  // =========================================================================
   {
     id: 'q_hr_01',
     question: 'Tell me about yourself: highlight your technical trajectory, your core engineering passions, and what drives your career ambitions.',
@@ -408,9 +394,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'Demonstrate mature habits: physical exercise, structured time boundaries, unplugging during downtime, and maintaining sustainable productivity without chronic burnout.',
   },
 
-  // =========================================================================
   // 8. BEHAVIORAL & STAR SCENARIOS (Behavioral)
-  // =========================================================================
   {
     id: 'q_beh_01',
     question: 'Describe a situation where a major project or deadline was at critical risk. What specific actions did you take, and what was the outcome? (Use STAR method)',
@@ -500,9 +484,7 @@ const FALLBACK_QUESTIONS = [
     idealAnswerGuidelines: 'Describe documenting explicit assumptions, building a quick minimal proof-of-concept, establishing fast feedback loops with stakeholders, and adjusting direction adaptively.',
   },
 
-  // =========================================================================
   // 9. MOBILE & QA / TEST AUTOMATION (Technical)
-  // =========================================================================
   {
     id: 'q_mob_01',
     question: 'How do Flutter or React Native bridge the gap between cross-platform code and native OEM components, and how do you optimize rendering FPS?',
@@ -536,9 +518,7 @@ const FALLBACK_QUESTIONS = [
     expectedKeywords: ['mock server', 'webhook', 'idempotency', 'polling', 'wiremock', 'async'],
     idealAnswerGuidelines: 'Discuss using mock servers (WireMock/Nock) to simulate third-party payloads, testing retries and idempotency keys, verifying database state updates, and handling async timeout delays.',
   },
-  // =========================================================================
   // 9. CYBERSECURITY, MOBILE & ADVANCED ARCHITECTURE
-  // =========================================================================
   {
     id: 'q_sec_01',
     question: 'Explain how Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF) vulnerabilities occur in web applications and how modern defenses mitigate them.',

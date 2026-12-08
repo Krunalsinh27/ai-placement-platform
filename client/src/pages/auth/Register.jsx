@@ -627,9 +627,7 @@ const Register = () => {
     }
   };
 
-  // =========================================================================
   // VIEW 1: FIRST SCREEN "I am a..." ROLE SELECTION CARDS
-  // =========================================================================
   if (!selectedRole) {
     const roles = [
       {
@@ -757,9 +755,7 @@ const Register = () => {
     );
   }
 
-  // =========================================================================
   // VIEW 2: SINGLE ROLE FORM WITH TOP "← Change role" BUTTON
-  // =========================================================================
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-2xl">

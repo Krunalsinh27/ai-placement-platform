@@ -108,7 +108,7 @@ const autoCompletePlatformTestRounds = async (options = {}) => {
       }
 
       try {
-        // --- STEP 1: COMPUTE EVERYTHING IN MEMORY FIRST ---
+        // STEP 1: COMPUTE EVERYTHING IN MEMORY FIRST
         const questions = await Question.find({ round: round._id });
 
         // Evaluate in-progress attempts
@@ -205,7 +205,7 @@ const autoCompletePlatformTestRounds = async (options = {}) => {
         round.isFinalizing = false;
         round.finalizingStartedAt = null;
 
-        // --- STEP 2: APPLY UPDATES ATOMICALLY THROUGH VALIDATED PATH ---
+        // STEP 2: APPLY UPDATES ATOMICALLY THROUGH VALIDATED PATH
         const executeAtomicCommit = async () => {
           const applyWrites = async (activeSession) => {
             const sessionOpts = activeSession ? { session: activeSession } : {};

@@ -39,9 +39,7 @@ async function runSecurityHardeningTests() {
     process.env.JWT_SECRET = 'mock_dummy_jwt_secret_for_local_tests_only_32_chars';
   }
 
-  // ==========================================
   // SECTION 1: CORS Configuration Validation Tests
-  // ==========================================
   console.log('1. Testing CORS configuration security rules...');
   
   // Rule 1: Production MUST reject wildcard '*'
@@ -82,9 +80,7 @@ async function runSecurityHardeningTests() {
   assert(devOrigins.length >= 2, 'Development should accept local origins and patterns');
   console.log('✓ CORS production and development security constraints verified\n');
 
-  // ==========================================
   // SECTION 2: Upload Hardening & Magic Bytes Tests
-  // ==========================================
   console.log('2. Testing upload hardening & filename sanitization...');
   
   // Sanitization tests
@@ -114,9 +110,7 @@ async function runSecurityHardeningTests() {
   assert.strictEqual(validatePdfMagicBytes(emptyBuffer), false, 'Empty buffer must fail');
   console.log('✓ Filename sanitization & PDF magic byte validation verified\n');
 
-  // ==========================================
   // SECTION 3: Account-Keyed Rate Limiter Normalization Tests
-  // ==========================================
   console.log('3. Testing account-keyed rate limiter email normalization...');
   
   // Trimming, lowercase, and formatting
@@ -235,9 +229,7 @@ async function runSecurityHardeningTests() {
   assert.strictEqual(user1Blocked.status, 429, 'User 1 exceeding cap must receive 429 Too Many Requests');
   console.log('✓ Authenticated user rate limiter buckets and IP coexistence verified\n');
 
-  // ==========================================
   // SECTION 4: Explainable Match Demographic Neutrality Fairness Tests
-  // ==========================================
   console.log('4. Testing demographic neutrality and algorithmic fairness in match score...');
 
   const testDriveSpec = {
@@ -323,9 +315,7 @@ async function runSecurityHardeningTests() {
   assert.deepStrictEqual(matchResA.eligibility, matchResB.eligibility, 'Eligibility must be identical');
   console.log('✓ 100% Demographic neutrality and fairness in match scoring verified\n');
 
-  // ==========================================
   // SECTION 5: Multi-Tenant & Role Isolation Tests
-  // ==========================================
   console.log('5. Connecting to test DB and setting up test server...');
   await mongoose.connect(getTestDbUri());
 
@@ -951,9 +941,7 @@ async function runSecurityHardeningTests() {
     assert.strictEqual(aspirantPlacementsRes.status, 403, 'Aspirant must be blocked from /api/placements');
     console.log('✓ Analyst & Aspirant role boundary restrictions verified\n');
 
-    // ==========================================
     // SECTION 12: Broad Endpoints Data Scrubbing & College Creation Guard
-    // ==========================================
     console.log('12. Testing broad endpoints data scrubbing & college creation guard...');
     
     // College endpoints must not leak sensitive contact info or internal settings
@@ -1056,9 +1044,7 @@ async function runSecurityHardeningTests() {
     await User.findByIdAndDelete(unassociatedTpoUser._id);
     console.log('✓ Broad endpoints field scrubbing & college creation authorization verified\n');
 
-    // ==========================================
     // SECTION 13: NoSQL Injection Resistance Tests
-    // ==========================================
     console.log('13. Testing NoSQL injection resistance (objects in auth payloads and query params)...');
 
     // 13.1 Auth endpoints with object payloads
@@ -1104,9 +1090,7 @@ async function runSecurityHardeningTests() {
     assert.strictEqual(queryInjectionRes2.status, 400, 'GET /placements with query object injection must return 400');
     console.log('✓ NoSQL injection attempts cleanly rejected with 400 across auth and query endpoints\n');
 
-    // ==========================================
     // SECTION 14: Resume Access Control Boundary Verification
-    // ==========================================
     console.log('14. Testing Resume Access Control Boundary (/api/students/:studentId/resume)...');
 
     // Analyst gets 403
@@ -1152,9 +1136,7 @@ async function runSecurityHardeningTests() {
     assert.notStrictEqual(tpoAResumeRes.status, 403, 'TPO of same college must NOT receive 403 when accessing student resume');
     console.log('✓ Resume access boundary verified: Analyst (403), Aspirant (403), Foreign Recruiter (403), Foreign TPO (403), Student (allowed), Native TPO (allowed)\n');
 
-    // ==========================================
     // SECTION 15: Client Cold Start Retry & Backoff Logic Contract
-    // ==========================================
     console.log('15. Testing Client Cold Start Retry & Backoff Logic Contract...');
     const computeBackoff = (attempt) => Math.min(5000, 2000 + attempt * 1000);
     assert.strictEqual(computeBackoff(0), 2000, 'Attempt 0 must wait 2000ms');
@@ -1181,9 +1163,7 @@ async function runSecurityHardeningTests() {
     assert.strictEqual(shouldRetryColdStart(503, 76000), false, '503 past budget must stop retrying');
     console.log('✓ Cold start backoff timing and status code dispatch contract verified\n');
 
-    // ==========================================
     // SECTION 16: Request Idempotency & Retry Scope Restrictions (Item 1)
-    // ==========================================
     console.log('16. Testing Request Idempotency & Retry Scope Restrictions (Item 1)...');
     const isIdempotentMethodTest = (method) => {
       if (!method || typeof method !== 'string') return true;
@@ -1206,9 +1186,7 @@ async function runSecurityHardeningTests() {
     assert.strictEqual(isIdempotentMethodTest('DELETE'), false, 'DELETE must NEVER be marked idempotent');
     console.log('✓ Idempotency restrictions verified: only GET/HEAD are retryable; POST/PUT/PATCH/DELETE are strictly excluded\n');
 
-    // ==========================================
     // SECTION 17: Request Timeouts Classification (Item 2)
-    // ==========================================
     console.log('17. Testing Request Timeouts Classification (Item 2)...');
     const isSlowEndpointTest = (config = {}) => {
       const url = (config.url || '').toLowerCase();
@@ -1247,9 +1225,7 @@ async function runSecurityHardeningTests() {
     assert.strictEqual(resolveTimeout({ url: '/api/notifications' }), 15000, 'Notifications must receive 15s');
     console.log('✓ Endpoint timeout assignment verified: 90s for AI/exports/uploads, 15s for standard endpoints\n');
 
-    // ==========================================
     // SECTION 18: Test Database Safety Guard Verification (Item 4)
-    // ==========================================
     console.log('18. Testing Database Safety Guard Verification (Item 4)...');
     const { assertTestDatabase } = require('./testHelper');
 
@@ -1282,9 +1258,7 @@ async function runSecurityHardeningTests() {
     );
     console.log('✓ Test database safety guard verified: strictly rejects non-_test databases with fatal exception\n');
 
-    // ==========================================
     // SECTION 19: Authenticated API Responses Cache-Control: no-store Header Verification
-    // ==========================================
     console.log('19. Testing Cache-Control: no-store on Authenticated API Responses...');
     const tpoToken = generateAuthToken(tpoAUser);
 

@@ -123,9 +123,7 @@ describe('Privacy and Session Security Test Suite', () => {
     vi.restoreAllMocks();
   });
 
-  // =========================================================================
   // TEST 1: User A loads Resume AI, logs out: storage and state are completely empty
-  // =========================================================================
   it('1. User A loads Resume AI, logs out: localStorage, sessionStorage, tokens, and state are empty', () => {
     // Simulate User A active session
     const userA = { _id: 'user_a_123', name: 'Alice Student', role: 'student' };
@@ -170,9 +168,7 @@ describe('Privacy and Session Security Test Suite', () => {
     unregister();
   });
 
-  // =========================================================================
   // TEST 2: User B logs in and sees none of User A's data
-  // =========================================================================
   it("2. User B logs in and sees none of User A's data: scoped storage refuses and purges mismatched keys", () => {
     const userAId = 'user_a_123';
     const userBId = 'user_b_456';
@@ -213,9 +209,7 @@ describe('Privacy and Session Security Test Suite', () => {
     expect(bobData.skills).toEqual(['Python', 'Django']);
   });
 
-  // =========================================================================
   // TEST 3: Back button after logout (bfcache) triggers redirect to /login
-  // =========================================================================
   it('3. Back after logout restores from bfcache without session: triggers clearSessionData and redirects to /login', () => {
     initSessionSecurity();
 
@@ -238,9 +232,7 @@ describe('Privacy and Session Security Test Suite', () => {
     expect(mockLocation.pathname).toBe('/login');
   });
 
-  // =========================================================================
   // TEST 4: Logout in Tab 1 clears Tab 2 and redirects
-  // =========================================================================
   it('4. Logout in Tab 1 clears Tab 2 via BroadcastChannel and redirects to /login', () => {
     // Setup Tab 2: currently authenticated on /student/resume-ai
     const tab2Location = {
@@ -276,9 +268,7 @@ describe('Privacy and Session Security Test Suite', () => {
     expect(tab2Location.pathname).toBe('/login');
   });
 
-  // =========================================================================
   // TEST 5: Fallback cross-tab logout via storage event
-  // =========================================================================
   it('5. Logout in Tab 1 triggers storage event fallback in Tab 2 when BroadcastChannel is unsupported', () => {
     initSessionSecurity();
 
@@ -297,9 +287,7 @@ describe('Privacy and Session Security Test Suite', () => {
     expect(mockLocation.replace).toHaveBeenCalledWith('/login');
   });
 
-  // =========================================================================
   // TEST 6: Protected path boundary and guest key refusal
-  // =========================================================================
   it('6. Route guard helper correctly classifies protected vs public paths and rejects guest keys', () => {
     // Protected paths
     expect(isProtectedPath('/student/dashboard')).toBe(true);
@@ -325,9 +313,7 @@ describe('Privacy and Session Security Test Suite', () => {
     expect(loadScopedData('draft', null)).toBeNull();
   });
 
-  // =========================================================================
   // RELOAD & BFCACHE REGRESSION TESTS: AVOID PREMATURE LOGOUT ON REFRESH
-  // =========================================================================
 
   it('7. (a) pageshow with persisted false on a protected path with no in-memory token does NOT clear data or redirect', () => {
     initSessionSecurity();

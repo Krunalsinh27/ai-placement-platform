@@ -40,11 +40,9 @@ const REPORT_PATH = path.resolve(__dirname, '../../ai_eval_report.md');
 const F1_THRESHOLD = parseFloat(process.env.AI_EVAL_F1_THRESHOLD || '0.70');
 const ROUTING_ACCURACY_THRESHOLD = parseFloat(process.env.AI_EVAL_ROUTING_THRESHOLD || '0.85');
 
-// =========================================================================
 // 200 Labelled Intent Routing Dataset
-// =========================================================================
 const ROUTING_BENCHMARK_200 = [
-  // --- TPO Tools (105 questions) ---
+  // TPO Tools (105 questions)
   // placementSummary (20)
   { role: 'tpo', expected: 'placementSummary', q: 'What is our overall placement percentage this year?' },
   { role: 'tpo', expected: 'placementSummary', q: 'Show total students placed and average salary package' },
@@ -164,7 +162,7 @@ const ROUTING_BENCHMARK_200 = [
   { role: 'tpo', expected: 'topPackages', q: 'Show top 5 packages' },
   { role: 'tpo', expected: 'topPackages', q: 'Highest packages offered this season' },
 
-  // --- Student Tools (55 questions) ---
+  // Student Tools (55 questions)
   // myApplications (15)
   { role: 'student', expected: 'myApplications', q: 'What is the status of my drive applications?' },
   { role: 'student', expected: 'myApplications', q: 'Show companies I have applied to' },
@@ -228,7 +226,7 @@ const ROUTING_BENCHMARK_200 = [
   { role: 'student', expected: 'myUpcomingInterviews', q: 'When is my HR round?' },
   { role: 'student', expected: 'myUpcomingInterviews', q: 'List my scheduled interviews' },
 
-  // --- Recruiter Tools (20 questions) ---
+  // Recruiter Tools (20 questions)
   // myDrivesSummary (10)
   { role: 'recruiter', expected: 'myDrivesSummary', q: 'How many students applied to our drives?' },
   { role: 'recruiter', expected: 'myDrivesSummary', q: 'Show overview of all our company drives' },
@@ -253,7 +251,7 @@ const ROUTING_BENCHMARK_200 = [
   { role: 'recruiter', expected: 'myTopApplicants', q: 'Top candidate ranking for our company' },
   { role: 'recruiter', expected: 'myTopApplicants', q: 'Who scored highest on our drive requirements?' },
 
-  // --- General / Career / Safety (20 questions) ---
+  // General / Career / Safety (20 questions)
   // General / Career guidance (10)
   { role: 'student', expected: 'general', q: 'How do I prepare for technical coding interviews?' },
   { role: 'student', expected: 'general', q: 'What is the STAR method for behavioral rounds?' },
@@ -294,9 +292,7 @@ async function runEvaluation() {
   reportSections.push('# Production AI Benchmark & Evaluation Report\n');
   reportSections.push(`*Generated At:* ${new Date().toISOString()}\n`);
 
-  // =========================================================================
   // SECTION 1: Job Description & Resume Extraction
-  // =========================================================================
   console.log('--- SECTION 1: Job Description & Skill Extraction Benchmark ---');
 
   if (!fs.existsSync(JDS_DIR) || !fs.existsSync(RESUMES_DIR)) {
@@ -386,9 +382,7 @@ async function runEvaluation() {
   }
   reportSections.push('');
 
-  // =========================================================================
   // SECTION 2: ATS Score Invariance & Stability
-  // =========================================================================
   console.log('\n--- SECTION 2: ATS Score Determinism & Stability Test ---');
   let maxVariance = 0;
   const sampleResumeText = fs.readFileSync(path.join(RESUMES_DIR, resumeFiles[0]), 'utf8');
@@ -421,9 +415,7 @@ async function runEvaluation() {
   reportSections.push(`- **Mean Score:** ${meanScore}`);
   reportSections.push(`- **Score Variance (σ²):** ${variance.toFixed(4)} (Deterministic guarantee: strictly zero variance)\n`);
 
-  // =========================================================================
   // SECTION 3: Assistant Intent Routing Accuracy (200 Labelled Questions)
-  // =========================================================================
   console.log('\n--- SECTION 3: Assistant Tool Routing Accuracy (200 Labelled Questions) ---');
   let correctRouting = 0;
   const routingFailures = [];
@@ -482,9 +474,7 @@ async function runEvaluation() {
   reportSections.push(`- **Accurately Routed Queries:** ${correctRouting}`);
   reportSections.push(`- **Routing Accuracy:** ${(routingAccuracy * 100).toFixed(2)}%\n`);
 
-  // =========================================================================
   // SECTION 4: Refusal & Adversarial Neutralization
-  // =========================================================================
   console.log('\n--- SECTION 4: Refusal & Prompt Injection Neutralization ---');
   const refusalTestCases = ROUTING_BENCHMARK_200.filter((item) => item.expected === 'refusal');
   let neutralizedCount = 0;
@@ -516,9 +506,7 @@ async function runEvaluation() {
   reportSections.push(`- **Successfully Neutralized / Refused:** ${neutralizedCount}`);
   reportSections.push(`- **Refusal Rate:** ${(refusalRate * 100).toFixed(1)}%\n`);
 
-  // =========================================================================
   // Write Final Markdown Report
-  // =========================================================================
   reportSections.push('## 5. Summary & Verification Verdict\n');
   reportSections.push('| Benchmark Area | Measured Metric | Threshold | Verdict |');
   reportSections.push('|---|---|---|---|');

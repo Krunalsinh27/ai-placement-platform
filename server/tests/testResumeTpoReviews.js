@@ -287,9 +287,7 @@ async function runTpoReviewTests() {
       },
     });
 
-    // ========================================================================
     // TEST 1: TPO of same college can list student resumes
-    // ========================================================================
     await test('TPO of same college can list student resumes with pagination and search', async () => {
       const res = await fetch(`${baseUrl}/tpo/resumes?page=1&limit=10&search=Alice`, {
         headers: { Authorization: `Bearer ${tokenTpoA}` },
@@ -304,9 +302,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(data.resumes[0].submissionCount, 1);
     });
 
-    // ========================================================================
     // TEST 2: TPO of another college is strictly DENIED from listing / seeing resumes
-    // ========================================================================
     await test('TPO of College B cannot see College A resumes in their list', async () => {
       const res = await fetch(`${baseUrl}/tpo/resumes?search=Alice`, {
         headers: { Authorization: `Bearer ${tokenTpoB}` },
@@ -318,9 +314,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(data.resumes.length, 0);
     });
 
-    // ========================================================================
     // TEST 3: TPO read-only resume view with submitted versions & drives
-    // ========================================================================
     await test('TPO can view resume read-only and see which version was submitted to which drive', async () => {
       const res = await fetch(`${baseUrl}/tpo/resumes/${resumeA._id}`, {
         headers: { Authorization: `Bearer ${tokenTpoA}` },
@@ -336,9 +330,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(data.submittedApplications[0].resumeVersion.submitted, true);
     });
 
-    // ========================================================================
     // TEST 4: TPO of another college is DENIED (403) from accessing resume details
-    // ========================================================================
     await test('TPO of College B is DENIED (403) from viewing College A student resume', async () => {
       const res = await fetch(`${baseUrl}/tpo/resumes/${resumeA._id}`, {
         headers: { Authorization: `Bearer ${tokenTpoB}` },
@@ -348,9 +340,7 @@ async function runTpoReviewTests() {
       assert(data.message.includes('college mismatch') || data.message.includes('denied'));
     });
 
-    // ========================================================================
     // TEST 5: TPO creates feedback review
-    // ========================================================================
     let reviewId;
     await test('TPO can post review feedback on student resume', async () => {
       const res = await fetch(`${baseUrl}/tpo/resumes/${resumeA._id}/reviews`, {
@@ -389,9 +379,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(notif.link, `/student/resume-studio/${resumeA._id}`);
     });
 
-    // ========================================================================
     // TEST 6: Cross-college TPO cannot post review
-    // ========================================================================
     await test('TPO of another college is DENIED (403) from posting review on foreign resume', async () => {
       const res = await fetch(`${baseUrl}/tpo/resumes/${resumeA._id}/reviews`, {
         method: 'POST',
@@ -407,9 +395,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(res.status, 403);
     });
 
-    // ========================================================================
     // TEST 7: Student can view feedback on their own resume
-    // ========================================================================
     await test('Student CAN view reviews / feedback on their own resume', async () => {
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/reviews`, {
         headers: { Authorization: `Bearer ${tokenStudentA}` },
@@ -423,9 +409,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(data.reviews[0].tpo.name, 'TPO College A Phase11');
     });
 
-    // ========================================================================
     // TEST 8: Student cannot view feedback on another student's resume
-    // ========================================================================
     await test('Student is DENIED (403) from viewing another student resume feedback', async () => {
       const res = await fetch(`${baseUrl}/resumes/${resumeA._id}/reviews`, {
         headers: { Authorization: `Bearer ${tokenStudentB}` },
@@ -433,9 +417,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(res.status, 403);
     });
 
-    // ========================================================================
     // TEST 9: Student cannot access TPO review management endpoints
-    // ========================================================================
     await test('Student is DENIED (403) from calling /api/resume-studio/tpo/*', async () => {
       const resList = await fetch(`${baseUrl}/tpo/resumes`, {
         headers: { Authorization: `Bearer ${tokenStudentA}` },
@@ -453,9 +435,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(resPost.status, 403);
     });
 
-    // ========================================================================
     // TEST 10: Recruiter has NO access to resume review endpoints
-    // ========================================================================
     await test('Recruiter is DENIED (403) from calling /api/resume-studio/tpo/* and reviews', async () => {
       const resTpo = await fetch(`${baseUrl}/tpo/resumes`, {
         headers: { Authorization: `Bearer ${tokenRecruiter}` },
@@ -468,9 +448,7 @@ async function runTpoReviewTests() {
       assert.strictEqual(resReviews.status, 403);
     });
 
-    // ========================================================================
     // TEST 11: Zod validation on review payload
-    // ========================================================================
     await test('Zod validation blocks empty comment or invalid review status', async () => {
       // Empty comment
       const res1 = await fetch(`${baseUrl}/tpo/resumes/${resumeA._id}/reviews`, {

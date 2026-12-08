@@ -203,9 +203,7 @@ async function runMutualApprovalAndAssessmentTests() {
 
     console.log('✓ Seeded test entities: 1 Company, 2 Colleges, 5 Users, 1 Published JobRequirement');
 
-    // =========================================================================
     // STEP 1: Recruiter creates drive request for College A and College B
-    // =========================================================================
     console.log('\n--- Step 1: Recruiter sends drive request to College A and College B ---');
     const proposedDate1 = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     const proposedDate2 = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000);
@@ -237,10 +235,8 @@ async function runMutualApprovalAndAssessmentTests() {
     assert.strictEqual(reqB.status, 'pending', 'College B request should be pending');
     console.log('✓ Created 2 isolated requests with status "pending"');
 
-    // =========================================================================
     // STEP 2: Strict Multi-College Isolation & Mutual Approval
     // TPO of College A accepts the request
-    // =========================================================================
     console.log('\n--- Step 2: TPO of College A accepts proposed date ---');
     const selectedDriveDate = proposedDate1;
 
@@ -271,9 +267,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert(!prematureDrive, 'No open Drive should be published before recruiter confirmation and TPO publication');
     console.log('✓ Safeguard verified: No live drive created on initial TPO acceptance');
 
-    // =========================================================================
     // STEP 3: Recruiter Confirms Schedule
-    // =========================================================================
     console.log('\n--- Step 3: Recruiter confirms schedule with College A ---');
     const confirmScheduleRes = await fetch(`${BASE_URL}/drive-requests/${reqA._id}/confirm-schedule`, {
       method: 'PUT',
@@ -293,9 +287,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert(confirmScheduleData.request.recruiterConfirmedAt, 'recruiterConfirmedAt must be set');
     console.log('✓ Recruiter confirmed schedule: status moved to "recruiter_confirmed"');
 
-    // =========================================================================
     // STEP 4: TPO Finalizes & Publishes Drive to Students
-    // =========================================================================
     console.log('\n--- Step 4: TPO of College A finalizes and publishes drive to students ---');
     const deadlineDate = new Date(selectedDriveDate.getTime() - 2 * 24 * 60 * 60 * 1000);
 
@@ -327,9 +319,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert.strictEqual(publishedDrive.minCgpa, 7.5, 'Stricter CGPA cutoff preserved');
     console.log('✓ TPO published drive: Drive is live (status="open", isPublished=true)');
 
-    // =========================================================================
     // STEP 5: Student A Applies to the Drive
-    // =========================================================================
     console.log('\n--- Step 5: Student A applies to the newly published drive ---');
     const applyRes = await fetch(`${BASE_URL}/applications`, {
       method: 'POST',
@@ -360,9 +350,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert.notStrictEqual(applyStudentBRes.status, 201, 'Cross-college or non-student apply rejected');
     console.log('✓ Multi-college student isolation verified');
 
-    // =========================================================================
     // STEP 6: Recruiter Configures Round 1 as On-Platform Test & Publishes Assessment
-    // =========================================================================
     console.log('\n--- Step 6: Recruiter configures Round 1 as on-platform test & publishes assessment ---');
     // Create Round 1
     const testStart = new Date(Date.now() - 5 * 60 * 1000); // 5 mins ago (open now)
@@ -424,9 +412,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert.strictEqual(participantA.result, 'pending', 'Initial result is pending');
     console.log('✓ Assessment published and candidate auto-enrolled as RoundParticipant');
 
-    // =========================================================================
     // STEP 7: Student Views Tests & Application Timeline
-    // =========================================================================
     console.log('\n--- Step 7: Student views /api/students/my-tests and application timeline ---');
     const myTestsRes = await fetch(`${BASE_URL}/students/my-tests`, {
       headers: { Authorization: `Bearer ${studentAToken}` },
@@ -452,9 +438,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert.strictEqual(roundTimeline.attemptStatus, 'not_started', 'Before attempt, attemptStatus must be not_started');
     console.log('✓ Timeline verified: candidate isEnrolled=true, attemptStatus="not_started" (Fixes Evaluation Pending bug)');
 
-    // =========================================================================
     // STEP 8: Student Takes and Submits Test
-    // =========================================================================
     console.log('\n--- Step 8: Student starts, answers, and submits the test ---');
     const startRes = await fetch(`${BASE_URL}/tests/${round1._id}/start`, {
       method: 'POST',
@@ -508,9 +492,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert(updatedPartA.score >= 2, 'Participant score recorded');
     console.log('✓ Test submitted and evaluated with deterministic score');
 
-    // =========================================================================
     // STEP 9: Recruiter Publishes Results and Advances to Round 2
-    // =========================================================================
     console.log('\n--- Step 9: Recruiter publishes Round 1 results & advances to Round 2 ---');
     // Create Round 2 (Technical Interview)
     const round2 = await Round.create({
@@ -543,9 +525,7 @@ async function runMutualApprovalAndAssessmentTests() {
     assert(partRound2, 'Cleared student must be advanced to Round 2');
     console.log('✓ Round 1 results published and cleared candidate advanced to Round 2');
 
-    // =========================================================================
     // STEP 10: Active Drives vs Previous Drives & Requirement Soft-Delete Snapshot
-    // =========================================================================
     console.log('\n--- Step 10: Section active vs previous & requirement soft-delete preservation ---');
     // Active query
     const activeReqRes = await fetch(`${BASE_URL}/drive-requests?section=active`, {

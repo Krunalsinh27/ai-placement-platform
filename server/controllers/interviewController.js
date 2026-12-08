@@ -70,9 +70,7 @@ const verifyDriveAccess = (drive, user) => {
   return false;
 };
 
-// =========================================================================
 // 1. PANEL MANAGEMENT
-// =========================================================================
 
 /**
  * Create a new interview panel for an interview round
@@ -246,9 +244,7 @@ const deletePanel = async (req, res, next) => {
   }
 };
 
-// =========================================================================
 // 2. AUTO-SCHEDULING SLOTS & CLASH DETECTION
-// =========================================================================
 
 /**
  * Auto-distribute round participants across panels in time slots with clash detection & Jitsi link generation
@@ -571,9 +567,7 @@ const getStudentMyInterviewSlots = async (req, res, next) => {
   }
 };
 
-// =========================================================================
 // 3. QUEUE STATUS, "CALL NEXT", & NO-SHOW MANAGEMENT
-// =========================================================================
 
 /**
  * Update slot status (check-in, in-progress, completed, no-show)
@@ -800,9 +794,7 @@ const allowSlotRetest = async (req, res, next) => {
   }
 };
 
-// =========================================================================
 // 4. EVALUATION SUBMISSION & RESULT SUGGESTIONS
-// =========================================================================
 
 /**
  * Recruiter submits criteria evaluation for an interview slot

@@ -44,9 +44,7 @@ async function runSeedGuardTests() {
   console.log('       TEST: SEED & MIGRATION SAFETY GUARD SUITE      ');
   console.log('======================================================\n');
 
-  // ========================================================
   // 1. URI Parser & Credential Redaction Tests
-  // ========================================================
   console.log('1. Testing parseMongoUri safe host & db parsing and credential redaction...');
 
   const localRes = parseMongoUri('mongodb://localhost:27017/placement_management');
@@ -87,9 +85,7 @@ async function runSeedGuardTests() {
 
   console.log('✓ parseMongoUri extracts clean host and db names with zero credential leakage\n');
 
-  // ========================================================
   // 2. Rule Enforcement Tests (Unit)
-  // ========================================================
   console.log('2. Testing isSafeSeedEnvironment rule matrix...');
 
   // (a) Localhost / 127.0.0.1
@@ -142,9 +138,7 @@ async function runSeedGuardTests() {
 
   console.log('✓ Rule matrix verified: local allowed, _test/_dev allowed, remote refused unless yes-i-am-sure\n');
 
-  // ========================================================
   // 3. assertSafeSeedEnvironment Exception & Message Content Tests
-  // ========================================================
   console.log('3. Testing assertSafeSeedEnvironment exception details...');
 
   const remoteSecretPass = 'my_confidential_mongo_atlas_pass';
@@ -167,9 +161,7 @@ async function runSeedGuardTests() {
 
   console.log('✓ assertSafeSeedEnvironment prints clear host message with 0 credentials\n');
 
-  // ========================================================
   // 4. Subprocess Execution Tests on Seed & Migration Scripts
-  // ========================================================
   console.log('4. Testing child process guards on server/utils scripts...');
 
   const unsafeRemoteUri = 'mongodb+srv://app_user:secret_pwd_99@remote-db.production.net/enterprise_portal';
@@ -240,9 +232,7 @@ async function runSeedGuardTests() {
   assert(!migrateResumesRes.combined.includes('secret_pwd_99'));
   console.log('  ✓ migrateResumesToGridfs.js refused execution and logged clear host message');
 
-  // ========================================================
   // 5. Override Execution Test with ALLOW_REMOTE_SEED
-  // ========================================================
   console.log('\n5. Testing ALLOW_REMOTE_SEED=yes-i-am-sure override in child process...');
   // Point to a local port with unreachable dummy DB to verify guard did NOT block it
   const dummyRemoteUri = 'mongodb://127.0.0.1:27017/production_db'; // 127.0.0.1 with production_db
@@ -254,9 +244,7 @@ async function runSeedGuardTests() {
   assert(!overrideRes.combined.includes('Remote database write prevented by seed/migration safety guard'));
   console.log('✓ Verified guard does NOT block when ALLOW_REMOTE_SEED=yes-i-am-sure is set');
 
-  // ========================================================
   // 6. Production Startup & migrateAuth Isolation Tests
-  // ========================================================
   console.log('\n6. Testing Production Startup & migrateAuth Isolation from seedGuard...');
 
   // (a) migrateAuthUsers() exported function on remote MONGO_URI with stubbed DB: must not throw or exit

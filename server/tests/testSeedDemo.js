@@ -61,9 +61,7 @@ const runTests = async () => {
   };
 
   try {
-    // -------------------------------------------------------------
     // TEST 1: DATABASE SAFETY GUARD
-    // -------------------------------------------------------------
     console.log('--- TEST 1: Database Safety Guard ---');
 
     // 1A. Remote Atlas URI must be refused
@@ -96,9 +94,7 @@ const runTests = async () => {
     }
     assert(validAccepted, 'validateTargetDatabase accepts local database ending in _dev');
 
-    // -------------------------------------------------------------
     // TEST 2: EMAIL MODE ENFORCEMENT
-    // -------------------------------------------------------------
     console.log('\n--- TEST 2: Email Mode Enforcement ---');
 
     assert(process.env.EMAIL_MODE === 'console', 'EMAIL_MODE is set to console in runtime');
@@ -116,9 +112,7 @@ const runTests = async () => {
       'Subprocess prints fatal error refusing non-console EMAIL_MODE'
     );
 
-    // -------------------------------------------------------------
     // TEST 3: INITIAL SEED RUN & IDEMPOTENCY
-    // -------------------------------------------------------------
     console.log('\n--- TEST 3: Initial Seed & Idempotency ---');
     await mongoose.connect(TEST_URI);
 
@@ -182,9 +176,7 @@ const runTests = async () => {
     }
     assert(countsIdentical, 'Zero duplicates created on second run: counts are 100% identical');
 
-    // -------------------------------------------------------------
     // TEST 4: SAFE RESET (Deletes ONLY demo records)
-    // -------------------------------------------------------------
     console.log('\n--- TEST 4: Safe Reset Isolation ---');
     await resetDemoData({ mongoUri: TEST_URI, skipDisconnect: true });
 

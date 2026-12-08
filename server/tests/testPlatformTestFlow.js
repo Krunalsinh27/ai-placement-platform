@@ -191,9 +191,7 @@ async function runPhaseCTests() {
     result: 'pending',
   });
 
-  // -------------------------------------------------------------------------
   // SECTION 1: CSV Question Import & Format Detection
-  // -------------------------------------------------------------------------
   console.log('--- Testing 1: CSV Question Import & Correct-Answer Parsing ---');
 
   // Test 1.1: Letter format import (A, B, C, D)
@@ -533,9 +531,7 @@ async function runPhaseCTests() {
   assert(updatedRound.questionCount === actualCount && actualCount === 16, 'Round questionCount reflects actual persisted questions (16 total)');
   assert(updatedRound.totalMarks >= 16, 'Round totalMarks updated correctly');
 
-  // -------------------------------------------------------------------------
   // SECTION 2: Student Test Visibility & Security Isolation
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing 2: Student Test Visibility & Security Isolation ---');
 
   // Now open the test window for student testing

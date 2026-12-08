@@ -41,10 +41,10 @@ const testSuites = [
   { name: 'test:seedguard', file: 'tests/testSeedGuard.js' },
   { name: 'test:redis', file: 'tests/testRedisDurable.js' },
   { name: 'test:ratelimit', file: 'tests/testRedisRateLimitResilience.js' },
-  { name: 'test:phase-b-reliability', file: 'tests/testPhaseBReliability.js' },
-  { name: 'test:phase-c-platform-test', file: 'tests/testPhaseCPlatformTestFlow.js' },
-  { name: 'test:phase-d-analytics', file: 'tests/testPhaseDAnalytics.js' },
-  { name: 'test:phase-e-export', file: 'tests/testPhaseEExport.js' },
+  { name: 'test:reliability', file: 'tests/testReliability.js' },
+  { name: 'test:platform-test', file: 'tests/testPlatformTestFlow.js' },
+  { name: 'test:analytics-engine', file: 'tests/testAnalyticsEngine.js' },
+  { name: 'test:export', file: 'tests/testExport.js' },
   { name: 'test:concurrency', file: 'tests/testRefreshTokenConcurrency.js' },
 ];
 

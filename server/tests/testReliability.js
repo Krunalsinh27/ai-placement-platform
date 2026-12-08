@@ -64,9 +64,7 @@ async function runPhaseBTests() {
     isEmailVerified: true,
   });
 
-  // -------------------------------------------------------------------------
   // SECTION 1: B2 - MongoDB Error vs JWT Error in Auth Middleware
-  // -------------------------------------------------------------------------
   console.log('--- Testing B2: Auth Middleware DB Connectivity vs Invalid JWT ---');
 
   // Test 1.1: Missing token returns 401
@@ -169,9 +167,7 @@ async function runPhaseBTests() {
     assert(req.user && req.user._id.toString() === testUser._id.toString(), 'req.user correctly attached');
   }
 
-  // -------------------------------------------------------------------------
   // SECTION 2: B3 - Refresh Token Rotation, Grace Window, and Reuse Detection
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing B3: Refresh Token Rotation & Grace Window ---');
 
   const { refreshToken, logout } = require('../controllers/authController');
@@ -314,9 +310,7 @@ async function runPhaseBTests() {
     assert(loggedOutUser.previousRefreshTokenHash === null, 'previousRefreshTokenHash cleared on logout');
   }
 
-  // -------------------------------------------------------------------------
   // SECTION 3: B4 - ConversationMeta Duplicate "null" Prevention
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing B4: ConversationMeta "null" Key Prevention ---');
 
   // Test 3.1: ConversationMeta rejects literal string "null"
@@ -373,9 +367,7 @@ async function runPhaseBTests() {
     await ConversationMeta.deleteMany({ _id: { $in: [meta1._id, meta2._id] } });
   }
 
-  // -------------------------------------------------------------------------
   // SECTION 4: B1 - EmailQueue Redis Mode Queue Unavailable Handling
-  // -------------------------------------------------------------------------
   console.log('\n--- Testing B1: EmailQueue Redis Unavailable Safe Failure ---');
 
   {

@@ -35,9 +35,7 @@ async function runEmailGuardTests() {
   await startTestWorkers();
 
   try {
-    // -----------------------------------------------------------------
     // TEST 1: Blocked Domain Verification (never sent, even in production)
-    // -----------------------------------------------------------------
     console.log('--- TEST 1: Blocked Domains (Never passed to SMTP) ---');
     for (const domain of BLOCKED_DOMAINS) {
       const email = `candidate@${domain}`;
@@ -67,9 +65,7 @@ async function runEmailGuardTests() {
 
     console.log('✓ Blocked domains (portal.com, college.com, example.com, etc.) are strictly rejected in all environments.');
 
-    // -----------------------------------------------------------------
     // TEST 2: Environment Guards (test env & dev allowlist)
-    // -----------------------------------------------------------------
     console.log('\n--- TEST 2: Environment Guard & EMAIL_DEV_ALLOWLIST ---');
 
     // In NODE_ENV=test, never allow real SMTP
@@ -98,9 +94,7 @@ async function runEmailGuardTests() {
 
     console.log('✓ Non-production delivery requires recipient to be in EMAIL_DEV_ALLOWLIST.');
 
-    // -----------------------------------------------------------------
     // TEST 3: Mock Transporter Check (Verify nodemailer is never called for fake domains)
-    // -----------------------------------------------------------------
     console.log('\n--- TEST 3: sendRawEmail Guard Execution ---');
     // Call sendRawEmail with fake domain
     const result = await sendRawEmail({
@@ -116,9 +110,7 @@ async function runEmailGuardTests() {
     process.env.NODE_ENV = 'test';
     process.env.EMAIL_MODE = 'console';
 
-    // -----------------------------------------------------------------
     // TEST 4: Permanent Failure Classification & Non-retry in EmailQueue
-    // -----------------------------------------------------------------
     console.log('\n--- TEST 4: Permanent Failures (5xx, address not found) are NOT Retried ---');
     const isPermanent = emailQueue.isPermanentSmtpError;
 
@@ -168,9 +160,7 @@ async function runEmailGuardTests() {
     emailQueue.resetSenderFunction();
     emailQueue.isRedisMode = origIsRedis;
 
-    // -----------------------------------------------------------------
     // TEST 5: Real SMTP Per-Minute Rate Cap
-    // -----------------------------------------------------------------
     console.log('\n--- TEST 5: Per-Minute Rate Cap (EMAIL_MAX_PER_MINUTE) ---');
     const { shouldSendRealSmtp: checkRateLimit, resetSmtpRateLimit: resetLimit } = require('../utils/emailService');
     resetLimit();
