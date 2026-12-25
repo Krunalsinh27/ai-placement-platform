@@ -217,11 +217,11 @@ describe('Resume Studio Dashboard & Component Tests (Phase 3)', () => {
       </MemoryRouter>
     );
 
-    expect(html).toContain('Resume Builder');
+    expect(html).toContain('Build Resume');
     expect(html).toContain('href="/student/resume-studio"');
-    const resumeBuilderMatches = html.match(/Resume Builder/g) || [];
+    const resumeBuilderMatches = html.match(/Build Resume/g) || [];
     expect(resumeBuilderMatches.length).toBe(1);
-    expect(html).toContain('Resume AI');
+    expect(html).toContain('Improve Resume (AI)');
     expect(html).toContain('href="/student/resume-ai"');
     // Ensure old 'Resume Studio' name and duplicate '/student/resume-builder' link are absent
     expect(html).not.toContain('Resume Studio');
