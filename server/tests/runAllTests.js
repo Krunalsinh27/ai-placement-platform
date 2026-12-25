@@ -31,6 +31,7 @@ const testSuites = [
   { name: 'test:student-agent-explain', file: 'tests/testStudentCareerExplain.js' },
   { name: 'test:driveops-rules', file: 'tests/testDriveOpsRules.js' },
   { name: 'test:driveops-drafts', file: 'tests/testDriveOpsDrafts.js' },
+  { name: 'test:application-progress', file: 'tests/testApplicationProgress.js' },
   { name: 'test:reports', file: 'tests/testReports.js' },
   { name: 'test:ai', file: 'tests/testAiFeatures.js' },
   { name: 'test:assistant', file: 'tests/testAssistant.js' },

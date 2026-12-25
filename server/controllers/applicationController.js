@@ -1,5 +1,6 @@
 const crypto = require('crypto');
-const { Application, Drive, Student, Placement, Resume, ResumeVersion, CoverLetter } = require('../models');
+const { Application, Drive, Student, Placement, Resume, ResumeVersion, CoverLetter, Round, RoundParticipant } = require('../models');
+const { summarizeRounds } = require('../services/applicationProgress');
 const {
   notifyNewApplicant,
   notifyApplicationStatusChange,
@@ -318,7 +319,30 @@ const getMyApplications = async (req, res, next) => {
       })
       .sort({ appliedOn: -1 })
       .skip(skip)
-      .limit(limitNum);
+      .limit(limitNum)
+      .lean();
+
+    // Round progress for each application: two batched queries, not one per row.
+    const driveIds = [...new Set(applications.map((a) => String(a.drive?._id || a.drive)).filter(Boolean))];
+    const allRounds = driveIds.length
+      ? await Round.find({ drive: { $in: driveIds } }).select('drive order name').lean()
+      : [];
+    const roundIds = allRounds.map((r) => r._id);
+    const participants = roundIds.length
+      ? await RoundParticipant.find({ student: student._id, round: { $in: roundIds } })
+          .select('round result')
+          .lean()
+      : [];
+    const resultByRound = new Map(participants.map((p) => [String(p.round), p.result]));
+    const roundsByDrive = new Map();
+    allRounds.forEach((r) => {
+      const key = String(r.drive);
+      if (!roundsByDrive.has(key)) roundsByDrive.set(key, []);
+      roundsByDrive.get(key).push(r);
+    });
+    applications.forEach((a) => {
+      a.roundSummary = summarizeRounds(roundsByDrive.get(String(a.drive?._id || a.drive)) || [], resultByRound);
+    });
 
     res.status(200).json({
       success: true,
