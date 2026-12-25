@@ -58,6 +58,7 @@
     "test:student-agent-explain": "node tests/testStudentCareerExplain.js",
     "test:driveops-rules": "node tests/testDriveOpsRules.js",
     "test:driveops-drafts": "node tests/testDriveOpsDrafts.js",
+    "test:application-progress": "node tests/testApplicationProgress.js",
     "test:seedguard": "node tests/testSeedGuard.js",
     "test:redis": "node tests/testRedisDurable.js",
     "test:ratelimit": "node tests/testRedisRateLimitResilience.js",
