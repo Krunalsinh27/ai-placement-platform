@@ -88,19 +88,43 @@ const Sidebar = ({ isOpen, onClose }) => {
     return defaultActive;
   };
 
-  const adminLinks = [
-    { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
-    { name: 'Drives', path: '/admin/drives', icon: Briefcase },
-    { name: 'Drive Requests', path: '/admin/drive-requests', icon: CalendarCheck },
-    { name: 'Companies', path: '/admin/companies', icon: Building2 },
-    { name: 'Students', path: '/admin/students', icon: Users },
-    { name: 'Applications', path: '/admin/applications', icon: FileCheck2 },
-    { name: 'Resume Reviews', path: '/admin/resumes', icon: FileText },
-    { name: 'Placements', path: '/admin/placements', icon: Award },
-    { name: 'Placement Report', path: '/admin/reports', icon: FileSpreadsheet },
-    { name: 'Analytics', path: '/admin/analytics', icon: BarChart3 },
-    { name: 'Ask AI', path: '/admin/assistant', icon: Sparkles },
-    { name: 'Email Logs', path: '/admin/email-logs', icon: Mail },
+  // TPO / admin menu, grouped by the job being done.
+  const adminGroups = [
+    {
+      label: null,
+      links: [{ name: 'Home', path: '/admin/dashboard', icon: LayoutDashboard }],
+    },
+    {
+      label: 'Run drives',
+      links: [
+        { name: 'Drive Requests', path: '/admin/drive-requests', icon: CalendarCheck },
+        { name: 'Drives', path: '/admin/drives', icon: Briefcase },
+        { name: 'Applications', path: '/admin/applications', icon: FileCheck2 },
+      ],
+    },
+    {
+      label: 'People & companies',
+      links: [
+        { name: 'Students', path: '/admin/students', icon: Users },
+        { name: 'Companies', path: '/admin/companies', icon: Building2 },
+        { name: 'Resume Reviews', path: '/admin/resumes', icon: FileText },
+      ],
+    },
+    {
+      label: 'Results',
+      links: [
+        { name: 'Placements', path: '/admin/placements', icon: Award },
+        { name: 'Placement Report', path: '/admin/reports', icon: FileSpreadsheet },
+        { name: 'Analytics', path: '/admin/analytics', icon: BarChart3 },
+      ],
+    },
+    {
+      label: 'Tools',
+      links: [
+        { name: 'Ask AI', path: '/admin/assistant', icon: Sparkles },
+        { name: 'Email Logs', path: '/admin/email-logs', icon: Mail },
+      ],
+    },
   ];
 
   // Student menu, grouped by what the student is trying to do.
@@ -135,7 +159,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     },
   ];
 
-  const groups = isAdmin ? [{ label: null, links: adminLinks }] : studentGroups;
+  const groups = isAdmin ? adminGroups : studentGroups;
 
   return (
     <>

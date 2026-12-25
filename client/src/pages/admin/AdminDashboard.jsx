@@ -555,61 +555,6 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* College Settings Section */}
-      <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-brand-50 text-brand-600 shrink-0 border border-brand-100">
-              <Building2 className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-slate-900">
-                  College Settings
-                </h3>
-                {savingSettings && (
-                  <span className="text-[11px] font-medium text-brand-600 inline-flex items-center gap-1">
-                    <RotateCw className="w-3 h-3 animate-spin" /> Saving...
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Manage institutional verification rules and security controls for your college.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Setting Switch Row */}
-        <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50/70 border border-slate-200/60">
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-slate-900">
-              Require TPO approval for new students
-            </span>
-            <p className="text-xs text-slate-500 leading-relaxed max-w-2xl">
-              When enabled, newly registered students from your college must be approved by a TPO administrator before they can log in.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={requireStudentApproval}
-            disabled={savingSettings || loadingSettings}
-            onClick={handleToggleStudentApproval}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 disabled:opacity-50 ${
-              requireStudentApproval ? 'bg-brand-600' : 'bg-slate-300'
-            }`}
-          >
-            <span
-              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                requireStudentApproval ? 'translate-x-5' : 'translate-x-0'
-              }`}
-            />
-          </button>
-        </div>
-      </div>
-
       {/* Pending TPO Colleague Approvals */}
       <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -1106,6 +1051,61 @@ const AdminDashboard = () => {
           </table>
         </div>
       </div>
+      {/* College Settings Section */}
+      <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-brand-50 text-brand-600 shrink-0 border border-brand-100">
+              <Building2 className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm font-bold text-slate-900">
+                  College Settings
+                </h3>
+                {savingSettings && (
+                  <span className="text-[11px] font-medium text-brand-600 inline-flex items-center gap-1">
+                    <RotateCw className="w-3 h-3 animate-spin" /> Saving...
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Manage institutional verification rules and security controls for your college.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Setting Switch Row */}
+        <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50/70 border border-slate-200/60">
+          <div className="space-y-1">
+            <span className="text-xs font-bold text-slate-900">
+              Require TPO approval for new students
+            </span>
+            <p className="text-xs text-slate-500 leading-relaxed max-w-2xl">
+              When enabled, newly registered students from your college must be approved by a TPO administrator before they can log in.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={requireStudentApproval}
+            disabled={savingSettings || loadingSettings}
+            onClick={handleToggleStudentApproval}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 disabled:opacity-50 ${
+              requireStudentApproval ? 'bg-brand-600' : 'bg-slate-300'
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                requireStudentApproval ? 'translate-x-5' : 'translate-x-0'
+              }`}
+            />
+          </button>
+        </div>
+      </div>
+
     </div>
   );
 };
