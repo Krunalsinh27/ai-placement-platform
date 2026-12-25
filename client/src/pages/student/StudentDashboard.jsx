@@ -213,7 +213,7 @@ const StudentDashboard = () => {
           className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-colors self-start sm:self-auto"
         >
           <Briefcase className="w-4 h-4" />
-          <span>Explore Eligible Drives</span>
+          <span>Find Drives</span>
         </Link>
       </div>
 
@@ -278,6 +278,61 @@ const StudentDashboard = () => {
           ))}
         </div>
       )}
+
+      {/* Summary Stat Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Applied */}
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <FileCheck2 className="w-6 h-6" />
+          </div>
+          <div>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              Applied
+            </span>
+            <span className="text-2xl font-extrabold text-slate-900">{counts.applied}</span>
+          </div>
+        </div>
+
+        {/* Shortlisted / Interview */}
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <Clock className="w-6 h-6" />
+          </div>
+          <div>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              In Review
+            </span>
+            <span className="text-2xl font-extrabold text-slate-900">{counts.shortlisted}</span>
+          </div>
+        </div>
+
+        {/* Selected */}
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-6 h-6" />
+          </div>
+          <div>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              Selected
+            </span>
+            <span className="text-2xl font-extrabold text-slate-900">{counts.selected}</span>
+          </div>
+        </div>
+
+        {/* Rejected */}
+        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <XCircle className="w-6 h-6" />
+          </div>
+          <div>
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              Rejected
+            </span>
+            <span className="text-2xl font-extrabold text-slate-900">{counts.rejected}</span>
+          </div>
+        </div>
+      </div>
 
       {/* Placement Status Banner */}
       {isPlaced ? (
@@ -704,61 +759,6 @@ const StudentDashboard = () => {
           </div>
         );
       })()}
-
-      {/* Summary Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Applied */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <FileCheck2 className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-              Applied
-            </span>
-            <span className="text-2xl font-extrabold text-slate-900">{counts.applied}</span>
-          </div>
-        </div>
-
-        {/* Shortlisted / Interview */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-            <Clock className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-              In Review
-            </span>
-            <span className="text-2xl font-extrabold text-slate-900">{counts.shortlisted}</span>
-          </div>
-        </div>
-
-        {/* Selected */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-              Selected
-            </span>
-            <span className="text-2xl font-extrabold text-slate-900">{counts.selected}</span>
-          </div>
-        </div>
-
-        {/* Rejected */}
-        <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-            <XCircle className="w-6 h-6" />
-          </div>
-          <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-              Rejected
-            </span>
-            <span className="text-2xl font-extrabold text-slate-900">{counts.rejected}</span>
-          </div>
-        </div>
-      </div>
 
       {/* Grid: Recent Applications & Eligible Drives Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

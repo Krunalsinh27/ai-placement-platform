@@ -103,20 +103,39 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'Email Logs', path: '/admin/email-logs', icon: Mail },
   ];
 
-  const studentLinks = [
-    { name: 'Dashboard', path: '/student/dashboard', icon: LayoutDashboard },
-    { name: 'Eligible Drives', path: '/student/drives', icon: Briefcase },
-    { name: 'My Applications', path: '/student/applications', icon: FileCheck2 },
-    { name: 'My Tests', path: '/student/tests', icon: FileText, badge: openTestsCount },
-    { name: 'Mock Interview', path: '/student/mock-interview', icon: Bot },
-    { name: 'Ask AI', path: '/student/assistant', icon: Sparkles },
-    { name: 'Resume Builder', path: '/student/resume-studio', icon: FileText },
-    { name: 'Resume AI', path: '/student/resume-ai', icon: Sparkles },
-    { name: 'My Placements', path: '/student/placements', icon: Award },
-    { name: 'My Profile', path: '/student/profile', icon: UserCheck },
+  // Student menu, grouped by what the student is trying to do.
+  const studentGroups = [
+    {
+      label: null,
+      links: [{ name: 'Home', path: '/student/dashboard', icon: LayoutDashboard }],
+    },
+    {
+      label: 'Get hired',
+      links: [
+        { name: 'Find Drives', path: '/student/drives', icon: Briefcase },
+        { name: 'My Applications', path: '/student/applications', icon: FileCheck2 },
+        { name: 'My Tests', path: '/student/tests', icon: FileText, badge: openTestsCount },
+        { name: 'My Offers', path: '/student/placements', icon: Award },
+      ],
+    },
+    {
+      label: 'Prepare',
+      links: [
+        { name: 'Build Resume', path: '/student/resume-studio', icon: FileText },
+        { name: 'Improve Resume (AI)', path: '/student/resume-ai', icon: Sparkles },
+        { name: 'Mock Interview', path: '/student/mock-interview', icon: Bot },
+      ],
+    },
+    {
+      label: 'Help & profile',
+      links: [
+        { name: 'Ask AI', path: '/student/assistant', icon: Sparkles },
+        { name: 'My Profile', path: '/student/profile', icon: UserCheck },
+      ],
+    },
   ];
 
-  const links = isAdmin ? adminLinks : studentLinks;
+  const groups = isAdmin ? [{ label: null, links: adminLinks }] : studentGroups;
 
   return (
     <>
@@ -159,7 +178,15 @@ const Sidebar = ({ isOpen, onClose }) => {
 
         {/* Navigation Links */}
         <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
-          {links.map((link) => {
+          {groups.map((group, gi) => (
+            <div key={group.label || gi} className={gi > 0 ? 'pt-4' : ''}>
+              {group.label && (
+                <p className="px-3.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-brand-300/80">
+                  {group.label}
+                </p>
+              )}
+              <div className="space-y-1">
+              {group.links.map((link) => {
             const Icon = link.icon;
             return (
               <NavLink
@@ -188,7 +215,10 @@ const Sidebar = ({ isOpen, onClose }) => {
                 )}
               </NavLink>
             );
-          })}
+              })}
+              </div>
+            </div>
+          ))}
         </nav>
 
         {/* User Card at bottom of sidebar */}

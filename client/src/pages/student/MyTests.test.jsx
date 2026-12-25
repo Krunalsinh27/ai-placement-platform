@@ -167,11 +167,11 @@ describe('Student My Tests Page & Sidebar Badge Tests', () => {
       expect(openCount).toBe(2);
     });
 
-    it('3B. Sidebar links include "My Tests" between "My Applications" and "Ask AI"', () => {
+    it('3B. Sidebar links put "My Tests" after "My Applications" and before "Ask AI"', () => {
       const sidebarPath = path.resolve(__dirname, '../../components/layout/Sidebar.jsx');
       const content = fs.readFileSync(sidebarPath, 'utf-8');
 
-      const studentLinksMatch = content.match(/const studentLinks = \[([\s\S]*?)\];/);
+      const studentLinksMatch = content.match(/const studentGroups = \[([\s\S]*?)\n  \];/);
       expect(studentLinksMatch).toBeTruthy();
       const studentLinksStr = studentLinksMatch[1];
 
