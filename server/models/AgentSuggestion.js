@@ -17,7 +17,7 @@ const agentSuggestionSchema = new mongoose.Schema(
     evidence: { type: mongoose.Schema.Types.Mixed, default: {} },
     link: { type: String, default: '' },
     action: {
-      kind: { type: String, enum: ['notify_students', 'acknowledge'], required: true },
+      kind: { type: String, enum: ['notify_students', 'acknowledge', 'resolve_drive'], required: true },
       payload: { type: mongoose.Schema.Types.Mixed, default: {} },
     },
     draft: {

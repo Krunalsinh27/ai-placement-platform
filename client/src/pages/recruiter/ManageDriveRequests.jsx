@@ -35,6 +35,13 @@ import {
 import toast from 'react-hot-toast';
 import { toISTInputValue } from '../../utils/dateTime';
 
+// A published drive whose date passed more than a day ago and has not been closed out yet.
+const DAY_MS = 24 * 60 * 60 * 1000;
+const isStaleDrive = (r) =>
+  ['accepted', 'recruiter_confirmed', 'scheduled'].includes(r.status) &&
+  r.confirmedDate &&
+  Date.now() - new Date(r.confirmedDate).getTime() > DAY_MS;
+
 const ManageDriveRequests = () => {
   const [requests, setRequests] = useState([]);
   const [groupedRequirements, setGroupedRequirements] = useState([]);
@@ -119,7 +126,9 @@ const ManageDriveRequests = () => {
   }, [section]);
 
   // Filter requests for list view
+  const hideStale = (r) => section === 'active' && isStaleDrive(r);
   const filteredRequests = requests.filter((r) => {
+    if (hideStale(r)) return false;
     const matchesStatus =
       statusFilter === 'all' ||
       (statusFilter === 'scheduled'
@@ -139,6 +148,7 @@ const ManageDriveRequests = () => {
   const filteredGrouped = groupedRequirements
     .map((grp) => {
       const matchingColleges = grp.collegeRequests.filter((r) => {
+        if (hideStale(r)) return false;
         const matchesStatus =
           statusFilter === 'all' ||
           (statusFilter === 'scheduled'
@@ -574,14 +584,14 @@ const ManageDriveRequests = () => {
           {/* Status Tabs */}
           <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
             {[
-              { id: 'all', label: 'All', count: requests.length },
+              { id: 'all', label: 'All', count: requests.filter((r) => !hideStale(r)).length },
               ...(section === 'active'
                 ? [
                     { id: 'pending', label: 'Pending TPO', count: summary.pendingTpoReview ?? 0 },
                     { id: 'accepted', label: 'Awaiting Your Confirmation', count: summary.awaitingRecruiterConfirmation ?? 0 },
                     { id: 'reschedule_proposed', label: 'Reschedule Proposed', count: summary.rescheduleProposed ?? 0 },
                     { id: 'recruiter_confirmed', label: 'Ready to Publish', count: summary.recruiterConfirmed ?? 0 },
-                    { id: 'scheduled', label: 'Published & Live', count: summary.publishedDrives ?? 0 },
+                    { id: 'scheduled', label: 'Published & Live', count: requests.filter((r) => ['scheduled'].includes(r.status) && !hideStale(r)).length },
                   ]
                 : [
                     { id: 'completed', label: 'Completed Drives', count: requests.filter((r) => r.status === 'completed').length },

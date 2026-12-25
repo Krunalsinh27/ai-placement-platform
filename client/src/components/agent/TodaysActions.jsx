@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Sparkles, RotateCw, ChevronRight, Send, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
+import { confirmAction } from '../../utils/confirmStore';
 
 const SEVERITY_STYLES = {
   high: 'bg-red-50 text-red-700 border-red-200',
@@ -17,8 +18,34 @@ const SuggestionRow = ({ item, onDone }) => {
   const [message, setMessage] = useState(item.draft?.message || '');
   const [busy, setBusy] = useState(false);
   const isNotify = item.action?.kind === 'notify_students';
+  const isResolve = item.action?.kind === 'resolve_drive';
+  const suggested = item.action?.payload?.suggestedOutcome;
+  const appliedCount = item.evidence?.applicationCount ?? 0;
   const recipients = item.evidence?.notAppliedCount ?? item.action?.payload?.userIds?.length ?? 0;
   const capped = isNotify && recipients > (item.action?.payload?.userIds?.length || 0);
+
+  const resolveDrive = async (outcome) => {
+    if (outcome === 'cancelled') {
+      const ok = await confirmAction({
+        title: 'Cancel this drive?',
+        message: `${appliedCount > 0 ? `${appliedCount} student${appliedCount === 1 ? ' has' : 's have'} applied and will be told it was cancelled. ` : ''}The recruiter will be notified too. This cannot be undone.`,
+        confirmLabel: 'Cancel drive',
+        tone: 'danger',
+      });
+      if (!ok) return;
+    }
+    setBusy(true);
+    try {
+      await api.post(`/agent/suggestions/${item._id}/approve`, { outcome });
+      toast.success(outcome === 'completed' ? 'Drive marked as completed' : 'Drive cancelled and people notified');
+      onDone(item._id);
+    } catch (err) {
+      toast.error(errorText(err, 'Something went wrong'));
+      if (err?.response?.status === 404) onDone(item._id);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const act = async (kind) => {
     setBusy(true);
@@ -81,12 +108,33 @@ const SuggestionRow = ({ item, onDone }) => {
                 <Send className="w-3.5 h-3.5" /> {busy ? 'Sending...' : 'Send now'}
               </button>
             )}
-            {!isNotify && (
+            {isResolve && (
+              <>
+                {[['completed', 'Mark completed'], ['cancelled', 'Cancel drive']].map(([outcome, label]) => (
+                  <button
+                    key={outcome}
+                    disabled={busy}
+                    onClick={() => resolveDrive(outcome)}
+                    className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg disabled:opacity-60 cursor-pointer ${
+                      suggested === outcome
+                        ? 'bg-brand-600 hover:bg-brand-700 text-white'
+                        : 'border border-slate-300 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {label}{suggested === outcome ? ' (suggested)' : ''}
+                  </button>
+                ))}
+                <Link to={item.link} className="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">
+                  Reschedule
+                </Link>
+              </>
+            )}
+            {!isNotify && !isResolve && (
               <button disabled={busy} onClick={() => act('approve')} className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white disabled:opacity-60 cursor-pointer">
                 Mark as done
               </button>
             )}
-            {item.link && (
+            {item.link && !isResolve && (
               <Link to={item.link} className="text-xs font-semibold text-brand-700 hover:underline">Open</Link>
             )}
             <button disabled={busy} onClick={() => act('dismiss')} className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-700 cursor-pointer disabled:opacity-60">

@@ -37,7 +37,9 @@ const refresh = withCollege(async (req, res, collegeId) => {
 const approve = withCollege(async (req, res, collegeId) => {
   if (!validId(req, res)) return;
   const message = typeof req.body?.message === 'string' ? req.body.message : undefined;
-  const done = await svc.approve(collegeId, req.params.id, req.user, message);
+  const outcome = typeof req.body?.outcome === 'string' ? req.body.outcome : undefined;
+  const done = await svc.approve(collegeId, req.params.id, req.user, message, outcome);
+  if (done?.validationError) return res.status(400).json({ success: false, message: done.validationError });
   if (!done) return res.status(404).json({ success: false, message: 'Suggestion not found or already handled' });
   res.json({ success: true, data: done });
 });

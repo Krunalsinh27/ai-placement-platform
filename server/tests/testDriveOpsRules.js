@@ -9,6 +9,8 @@ const {
   detectTestRoundNotReady,
   detectListNotFrozen,
   detectPendingApprovalsAging,
+  detectDrivePassed,
+  AUTO_CLOSE_DAYS,
   MAX_NOTIFY_RECIPIENTS,
 } = require('../services/agent/driveOpsRules');
 
@@ -96,6 +98,31 @@ const baseRound = (over = {}) => ({
   assert.strictEqual(detectPendingApprovalsAging({ now: NOW, pendingStudents: { count: 5, oldestCreatedAt: hours(-24) } }).length, 0, 'recent');
   assert.strictEqual(detectPendingApprovalsAging({ now: NOW, pendingStudents: { count: 0 } }).length, 0, 'none pending');
   assert.strictEqual(detectPendingApprovalsAging({ now: NOW }).length, 0, 'missing data');
+}
+
+// ---- drive_date_passed
+{
+  const dr = (o = {}) => ({ id: 'req1', driveId: 'd1', label: 'Acme - SDE', confirmedDate: hours(-24 * 3), applicationCount: 12, ...o });
+  const [held] = detectDrivePassed({ now: NOW, driveRequests: [dr()] });
+  assert.strictEqual(held.type, 'drive_date_passed');
+  assert.strictEqual(held.action.kind, 'resolve_drive');
+  assert.strictEqual(held.action.payload.suggestedOutcome, 'completed', 'applications mean it was probably held');
+  assert.strictEqual(held.action.payload.requestId, 'req1');
+  assert.strictEqual(held.severity, 'high', '3 days or more is high');
+  assert.match(held.title, /3 days ago/);
+  assert.match(held.reason, new RegExp(`after ${AUTO_CLOSE_DAYS} days`));
+  assert.strictEqual(held.dedupeKey, 'drive-passed:req1');
+
+  const [none] = detectDrivePassed({ now: NOW, driveRequests: [dr({ applicationCount: 0, confirmedDate: hours(-30) })] });
+  assert.strictEqual(none.action.payload.suggestedOutcome, 'cancelled', 'no applications means it may never have run');
+  assert.strictEqual(none.severity, 'medium');
+  assert.match(none.title, /1 day ago/);
+
+  assert.strictEqual(detectDrivePassed({ now: NOW, driveRequests: [dr({ confirmedDate: hours(-10) })] }).length, 0, 'inside the 24h grace');
+  assert.strictEqual(detectDrivePassed({ now: NOW, driveRequests: [dr({ confirmedDate: hours(48) })] }).length, 0, 'future drive');
+  assert.strictEqual(detectDrivePassed({ now: NOW, driveRequests: [dr({ confirmedDate: null })] }).length, 0);
+  assert.strictEqual(detectDrivePassed({ now: NOW }).length, 0);
+  assert.ok(runRules({ now: NOW, driveRequests: [dr()] }).some((r) => r.type === 'drive_date_passed'), 'runRules includes it');
 }
 
 // ---- runRules: ordering, determinism, empty input
