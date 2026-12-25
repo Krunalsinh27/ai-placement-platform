@@ -8,20 +8,13 @@ import {
   Briefcase,
   TrendingUp,
   FileSpreadsheet,
-  LogOut,
   X,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
-import toast from 'react-hot-toast';
 
 const AnalystSidebar = ({ isOpen, onClose }) => {
-  const { user, logout } = useAuth();
-
-  const handleLogout = () => {
-    logout();
-    toast.success('Signed out successfully');
-  };
+  const { user } = useAuth();
 
   const navLinks = [
     {
@@ -117,39 +110,6 @@ const AnalystSidebar = ({ isOpen, onClose }) => {
           })}
         </div>
 
-        {/* User Card & Logout */}
-        <div className="p-3 border-t border-brand-800 bg-black/10">
-          <div className="p-2.5 rounded-lg bg-brand-800/60 border border-brand-700/50 mb-2">
-            <div className="flex items-center gap-2 mb-1">
-              <div className="w-7 h-7 rounded-full bg-brand-600/30 text-brand-400 flex items-center justify-center font-bold text-xs">
-                {user?.name?.[0] || 'A'}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-white truncate">{user?.name}</p>
-                <p className="text-[10px] text-brand-200 truncate">
-                  {user?.organisation || user?.email}
-                </p>
-              </div>
-            </div>
-            {user?.designation && (
-              <p className="text-[10px] text-brand-300 font-medium truncate mt-1">
-                {user.designation}
-              </p>
-            )}
-            <div className="mt-1.5 flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
-              <ShieldCheck className="w-3 h-3 text-emerald-400" />
-              <span>Observer / Read-Only</span>
-            </div>
-          </div>
-
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-950/30 transition-colors cursor-pointer"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign Out</span>
-          </button>
-        </div>
       </aside>
     </>
   );

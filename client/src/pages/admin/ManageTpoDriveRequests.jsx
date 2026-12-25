@@ -30,6 +30,13 @@ import {
 import toast from 'react-hot-toast';
 import { toISTInputValue, formatISTDate } from '../../utils/dateTime';
 
+// A published drive whose date passed more than a day ago and has not been closed out yet.
+const DAY_MS = 24 * 60 * 60 * 1000;
+const isStaleDrive = (r) =>
+  ['accepted', 'recruiter_confirmed', 'scheduled'].includes(r.status) &&
+  r.confirmedDate &&
+  Date.now() - new Date(r.confirmedDate).getTime() > DAY_MS;
+
 const ManageTpoDriveRequests = () => {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -89,13 +96,18 @@ const ManageTpoDriveRequests = () => {
     fetchIncomingRequests();
   }, []);
 
-  // Filtered requests list
+  // Filtered requests list. Past drives (date gone, completed or cancelled) live under their own tab.
+  const isPast = (r) => ['completed', 'cancelled'].includes(r.status) || isStaleDrive(r);
   const filteredRequests = requests.filter((r) => {
     const matchesStatus =
-      statusFilter === 'all' ||
-      (statusFilter === 'scheduled'
-        ? ['accepted', 'scheduled'].includes(r.status)
-        : r.status === statusFilter);
+      statusFilter === 'past'
+        ? isPast(r)
+        : isPast(r)
+          ? false
+          : statusFilter === 'all' ||
+            (statusFilter === 'scheduled'
+              ? ['accepted', 'scheduled'].includes(r.status)
+              : r.status === statusFilter);
 
     const matchesSearch =
       r.company?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -107,7 +119,9 @@ const ManageTpoDriveRequests = () => {
   // KPI counts
   const pendingCount = requests.filter((r) => r.status === 'pending').length;
   const rescheduleCount = requests.filter((r) => r.status === 'reschedule_proposed').length;
-  const scheduledCount = requests.filter((r) => ['accepted', 'scheduled'].includes(r.status)).length;
+  const scheduledCount = requests.filter((r) => ['accepted', 'scheduled'].includes(r.status) && !isPast(r)).length;
+  const pastCount = requests.filter(isPast).length;
+  const upcomingCount = requests.length - pastCount;
   const totalCount = requests.length;
 
   // Currently active request selected in Schedule Drive Form
@@ -529,7 +543,7 @@ const ManageTpoDriveRequests = () => {
               {/* Status Tabs */}
               <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
                 {[
-                  { id: 'all', label: 'All Requests', count: requests.length },
+                  { id: 'all', label: 'Upcoming & Active', count: upcomingCount },
                   { id: 'pending', label: 'Needs Review', count: pendingCount },
                   { id: 'reschedule_proposed', label: 'Reschedule', count: rescheduleCount },
                   { id: 'scheduled', label: 'Published & Open', count: scheduledCount },
@@ -538,6 +552,7 @@ const ManageTpoDriveRequests = () => {
                     label: 'Declined',
                     count: requests.filter((r) => r.status === 'rejected').length,
                   },
+                  { id: 'past', label: 'Past', count: pastCount },
                 ].map((tab) => (
                   <button
                     key={tab.id}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import RecruiterSidebar from './RecruiterSidebar';
+import UserMenu from './UserMenu';
 import NotificationDropdown from './NotificationDropdown';
 import { useAuth } from '../../context/AuthContext';
 import { Menu, LogOut, Building2, CheckCircle2 } from 'lucide-react';
@@ -58,25 +59,7 @@ const RecruiterLayout = () => {
               <span>Verified Employer</span>
             </span>
 
-            {/* User Info */}
-            <div className="hidden md:flex flex-col text-right">
-              <span className="text-xs font-semibold text-slate-800 leading-tight">
-                {user?.name}
-              </span>
-              <span className="text-[11px] text-slate-500 leading-tight">
-                {user?.email}
-              </span>
-            </div>
-
-            {/* Logout button */}
-            <button
-              onClick={handleLogout}
-              title="Sign Out"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-colors cursor-pointer"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Sign Out</span>
-            </button>
+            <UserMenu user={user} roleLabel="Recruiter" profilePath="/recruiter/profile" onLogout={handleLogout} />
           </div>
         </header>
 

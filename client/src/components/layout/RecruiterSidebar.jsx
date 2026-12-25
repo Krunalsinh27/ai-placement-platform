@@ -7,7 +7,6 @@ import {
   Building2,
   Briefcase,
   Award,
-  LogOut,
   X,
   CheckCircle2,
   ExternalLink,
@@ -16,10 +15,9 @@ import {
   GitBranch,
   Sparkles,
 } from 'lucide-react';
-import toast from 'react-hot-toast';
 
 const RecruiterSidebar = ({ isOpen, onClose }) => {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const location = useLocation();
   const company = user?.company;
 
@@ -39,11 +37,6 @@ const RecruiterSidebar = ({ isOpen, onClose }) => {
     { name: 'Company Profile', path: '/recruiter/profile', icon: Building2 },
     { name: 'Public Placement Record', path: '/placements', icon: Award },
   ];
-
-  const handleLogout = () => {
-    logout();
-    toast.success('Signed out successfully');
-  };
 
   return (
     <>
@@ -125,29 +118,6 @@ const RecruiterSidebar = ({ isOpen, onClose }) => {
           })}
         </nav>
 
-        {/* Recruiter User Footer */}
-        <div className="p-4 border-t border-brand-800 bg-black/10">
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col min-w-0 pr-2">
-              <span className="text-xs font-semibold text-slate-200 truncate leading-tight">
-                {user?.name}
-              </span>
-              <span className="text-[11px] text-brand-200 truncate leading-tight">
-                {user?.email}
-              </span>
-              <span className="text-[10px] text-brand-300 mt-0.5 font-medium">
-                Talent Partner
-              </span>
-            </div>
-            <button
-              onClick={handleLogout}
-              title="Sign Out"
-              className="p-2 rounded-lg text-brand-200 hover:text-rose-400 hover:bg-rose-950/30 transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
       </aside>
     </>
   );

@@ -162,11 +162,43 @@ function detectPendingApprovalsAging(snapshot) {
   ];
 }
 
+/** 5. A published drive's date has passed but it is still open. TPO decides: completed, cancelled or rescheduled. */
+const DRIVE_PASSED_GRACE_HOURS = 24;
+const AUTO_CLOSE_DAYS = 5;
+
+function detectDrivePassed(snapshot) {
+  const out = [];
+  for (const dr of snapshot.driveRequests || []) {
+    const date = toDate(dr.confirmedDate);
+    if (!date) continue;
+    const hoursSince = hoursBetween(snapshot.now, date);
+    if (hoursSince < DRIVE_PASSED_GRACE_HOURS) continue;
+
+    const days = Math.floor(hoursSince / 24);
+    const applications = dr.applicationCount || 0;
+    // A drive that drew applications most likely happened; one with none most likely never ran.
+    const suggestedOutcome = applications > 0 ? 'completed' : 'cancelled';
+    out.push({
+      type: 'drive_date_passed',
+      severity: days >= 3 ? 'high' : 'medium',
+      dedupeKey: `drive-passed:${dr.id}`,
+      driveId: dr.driveId || undefined,
+      title: `${dr.label} was scheduled ${days} day${days === 1 ? '' : 's'} ago. What happened?`,
+      reason: `${applications > 0 ? `${applications} student${applications === 1 ? '' : 's'} applied, so it was probably held.` : 'Nobody applied, so it may never have run.'} Mark it completed or cancelled, or reschedule it. If you don't respond it will be closed as "${suggestedOutcome}" after ${AUTO_CLOSE_DAYS} days.`,
+      evidence: { daysSinceDriveDate: days, applicationCount: applications, suggestedOutcome, driveDate: date.toISOString() },
+      action: { kind: 'resolve_drive', payload: { requestId: dr.id, driveId: dr.driveId || null, suggestedOutcome } },
+      link: '/admin/drive-requests',
+    });
+  }
+  return out;
+}
+
 const DETECTORS = [
   detectDeadlineApproaching,
   detectTestRoundNotReady,
   detectListNotFrozen,
   detectPendingApprovalsAging,
+  detectDrivePassed,
 ];
 
 /** Run every rule and return suggestions, most urgent first. */
@@ -186,5 +218,7 @@ module.exports = {
   detectTestRoundNotReady,
   detectListNotFrozen,
   detectPendingApprovalsAging,
+  detectDrivePassed,
+  AUTO_CLOSE_DAYS,
   MAX_NOTIFY_RECIPIENTS,
 };
