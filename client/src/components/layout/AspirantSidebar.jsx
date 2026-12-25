@@ -6,19 +6,12 @@ import {
   BookmarkCheck,
   ArrowRightLeft,
   Sliders,
-  LogOut,
   X,
   GraduationCap,
 } from 'lucide-react';
-import toast from 'react-hot-toast';
 
 const AspirantSidebar = ({ isOpen, onClose }) => {
-  const { user, logout } = useAuth();
-
-  const handleLogout = () => {
-    logout();
-    toast.success('Signed out successfully');
-  };
+  const { user } = useAuth();
 
   const navLinks = [
     {
@@ -109,22 +102,6 @@ const AspirantSidebar = ({ isOpen, onClose }) => {
           })}
         </div>
 
-        {/* User Card & Sign Out */}
-        <div className="p-3 border-t border-brand-800/80 bg-black/10">
-          <div className="flex items-center justify-between p-2 rounded-lg bg-brand-800/50 border border-brand-700/50">
-            <div className="min-w-0 flex-1 mr-2">
-              <p className="text-xs font-semibold text-white truncate">{user?.name || 'Prospective Student'}</p>
-              <p className="text-[10px] text-brand-200 truncate">{user?.email || '-'}</p>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="p-1.5 rounded-lg text-brand-200 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
-              title="Sign Out"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
       </aside>
     </>
   );

@@ -7,7 +7,6 @@ import {
   Users,
   Briefcase,
   TrendingUp,
-  LogOut,
   X,
   ShieldAlert,
   ChevronDown,
@@ -20,20 +19,14 @@ import {
   UserCheck,
   Sparkles,
 } from 'lucide-react';
-import toast from 'react-hot-toast';
 
 const SuperadminSidebar = ({ isOpen, onClose }) => {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const location = useLocation();
 
   // Keep analytics sub-menu expanded if currently on an analytics page
   const isAnalyticsActive = location.pathname.startsWith('/superadmin/analytics');
   const [analyticsOpen, setAnalyticsOpen] = useState(true);
-
-  const handleLogout = () => {
-    logout();
-    toast.success('Signed out successfully');
-  };
 
   const primaryNavLinks = [
     {
@@ -210,28 +203,6 @@ const SuperadminSidebar = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        {/* User Card & Logout */}
-        <div className="p-3 border-t border-slate-800 bg-black/50">
-          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 mb-2">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-rose-600/30 text-rose-400 flex items-center justify-center font-bold text-xs">
-                SA
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-white truncate">{user?.name || 'Superadmin'}</p>
-                <p className="text-[10px] text-slate-400 truncate">{user?.email}</p>
-              </div>
-            </div>
-          </div>
-
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 transition-colors cursor-pointer"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign Out</span>
-          </button>
-        </div>
       </aside>
     </>
   );

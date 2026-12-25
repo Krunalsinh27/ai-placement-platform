@@ -4,6 +4,7 @@ import SuperadminSidebar from './SuperadminSidebar';
 import { useAuth } from '../../context/AuthContext';
 import { Menu, ShieldAlert, LogOut } from 'lucide-react';
 import toast from 'react-hot-toast';
+import UserMenu from './UserMenu';
 
 const SuperadminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -45,18 +46,7 @@ const SuperadminLayout = () => {
 
           {/* Right Header Controls */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="hidden md:flex flex-col text-right">
-              <span className="text-xs font-bold text-slate-800">{user?.name}</span>
-              <span className="text-[10px] text-rose-600 font-semibold">Root Superadmin</span>
-            </div>
-
-            <button
-              onClick={handleLogout}
-              className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
-              title="Sign Out"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+            <UserMenu user={user} roleLabel="Superadmin" onLogout={handleLogout} />
           </div>
         </header>
 

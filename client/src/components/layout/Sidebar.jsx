@@ -245,18 +245,6 @@ const Sidebar = ({ isOpen, onClose }) => {
           ))}
         </nav>
 
-        {/* User Card at bottom of sidebar */}
-        <div className="p-4 border-t border-brand-800">
-          <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-800/60">
-            <div className="w-8 h-8 rounded-full bg-brand-500/20 text-brand-400 font-bold flex items-center justify-center text-xs">
-              {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
-              <p className="text-[11px] text-brand-200 truncate">{user?.email}</p>
-            </div>
-          </div>
-        </div>
       </aside>
     </>
   );

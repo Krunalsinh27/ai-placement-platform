@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Menu, LogOut, Shield, User as UserIcon } from 'lucide-react';
+import UserMenu from './UserMenu';
 import NotificationDropdown from './NotificationDropdown';
 import toast from 'react-hot-toast';
 
@@ -51,25 +52,12 @@ const Navbar = ({ onOpenSidebar }) => {
           )}
         </span>
 
-        {/* User Info */}
-        <div className="hidden md:flex flex-col text-right">
-          <span className="text-xs font-semibold text-slate-800 leading-tight">
-            {user?.name}
-          </span>
-          <span className="text-[11px] text-slate-500 leading-tight">
-            {user?.email}
-          </span>
-        </div>
-
-        {/* Logout button */}
-        <button
-          onClick={handleLogout}
-          title="Sign Out"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-colors"
-        >
-          <LogOut className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Logout</span>
-        </button>
+        <UserMenu
+          user={user}
+          roleLabel={isAdmin ? (user?.role === 'tpo' ? 'TPO' : 'Admin') : 'Student'}
+          profilePath={isAdmin ? undefined : '/student/profile'}
+          onLogout={handleLogout}
+        />
       </div>
     </header>
   );
