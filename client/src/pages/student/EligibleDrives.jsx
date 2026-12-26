@@ -1,20 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import api from '../../services/api';
 import {
   Building2,
-  MapPin,
-  Calendar,
-  Award,
-  CheckCircle2,
-  Clock,
   Search,
   ExternalLink,
-  AlertCircle,
   Briefcase,
-  Sparkles,
-  Lightbulb,
   Zap,
-  BookOpen,
   X,
   ArrowUpDown,
   BookMarked,
@@ -24,6 +15,8 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import StudioPreview from './resume-studio/components/StudioPreview';
+import DriveRow from '../../components/drives/DriveRow';
+import { DRIVE_FILTERS, driveFilterCounts, matchesDriveFilter, matchesDriveSearch } from '../../utils/driveList';
 
 const EligibleDrives = () => {
   const [loading, setLoading] = useState(true);
@@ -31,6 +24,7 @@ const EligibleDrives = () => {
   const [appliedDriveIds, setAppliedDriveIds] = useState(new Set());
   const [applyingId, setApplyingId] = useState(null);
   const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('all');
   const [studentCriteria, setStudentCriteria] = useState(null);
   const [sortBy, setSortBy] = useState('recommended'); // 'recommended' | 'deadline' | 'package'
 
@@ -145,289 +139,112 @@ const EligibleDrives = () => {
     }
   };
 
-  const filteredDrives = drives.filter((d) => {
-    const term = search.toLowerCase();
-    const compName = d.company?.name?.toLowerCase() || '';
-    const role = d.role?.toLowerCase() || '';
-    const location = d.location?.toLowerCase() || '';
-    return compName.includes(term) || role.includes(term) || location.includes(term);
-  });
+  const counts = useMemo(() => driveFilterCounts(drives, { appliedIds: appliedDriveIds }), [drives, appliedDriveIds]);
+  const filteredDrives = drives.filter(
+    (d) => matchesDriveFilter(d, filter, { appliedIds: appliedDriveIds }) && matchesDriveSearch(d, search)
+  );
 
   return (
     <div className="space-y-6">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <span>Eligible Placement Drives</span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-brand-50 text-brand-700 border border-brand-200">
-              Smart Ranked
-            </span>
-          </h1>
+          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Find Drives</h1>
           <p className="text-sm text-slate-500">
-            Drives matching your academic qualifications, branch, and current backlog status.
+            {studentCriteria
+              ? `Drives you are eligible for: ${studentCriteria.branch} · CGPA ${studentCriteria.cgpa} · ${studentCriteria.backlogs} backlogs`
+              : 'Drives matching your branch, CGPA and backlog status.'}
           </p>
         </div>
 
-        {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Skill Gap Learning Plan Button */}
           <button
             type="button"
             onClick={handleOpenSkillGapPlan}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-all cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
-            <span>Skill-Gap Learning Plan</span>
+            <span>Skill-gap learning plan</span>
           </button>
 
-          {/* Sort Selector */}
           <div className="relative inline-flex items-center">
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort drives"
               className="text-xs font-medium pl-8 pr-7 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 focus:outline-none appearance-none cursor-pointer text-slate-700"
             >
-              <option value="recommended">🌟 Recommended (Best Match)</option>
-              <option value="deadline">⏰ Application Deadline</option>
-              <option value="package">💰 Highest CTC (LPA)</option>
+              <option value="recommended">Best match first</option>
+              <option value="deadline">Deadline (soonest)</option>
+              <option value="package">Highest CTC</option>
             </select>
             <ArrowUpDown className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
           </div>
 
-          {/* Search Input */}
           <div className="relative w-full sm:w-56">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search company or role..."
+              placeholder="Search company, role or place..."
+              aria-label="Search drives"
               className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white"
             />
           </div>
         </div>
       </div>
 
-      {/* Criteria Info Banner */}
-      {studentCriteria && (
-        <div className="p-4 bg-brand-50/80 border border-brand-100 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-brand-900 font-medium">
-            <Award className="w-4 h-4 text-brand-600" />
-            <span>
-              Your Profile Filter: <strong>Branch:</strong> {studentCriteria.branch} •{' '}
-              <strong>CGPA:</strong> {studentCriteria.cgpa} •{' '}
-              <strong>Backlogs:</strong> {studentCriteria.backlogs}
-            </span>
-          </div>
-          <span className="text-brand-600 font-semibold">
-            {filteredDrives.length} active matching opportunity(ies)
-          </span>
-        </div>
-      )}
-
       {loading ? (
         <div className="flex items-center justify-center min-h-[40vh]">
           <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
         </div>
-      ) : filteredDrives.length === 0 ? (
-        <div className="bg-white rounded-xl border border-slate-200/80 p-12 text-center">
-          <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
-            <Briefcase className="w-6 h-6" />
-          </div>
-          <h3 className="text-base font-bold text-slate-800">No Eligible Drives Found</h3>
-          <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-            {search
-              ? 'No drives match your search query.'
-              : 'There are currently no active drives matching your eligibility criteria or deadlines have passed.'}
-          </p>
-        </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredDrives.map((drive) => {
-            const hasApplied = appliedDriveIds.has(drive._id);
-            const isApplying = applyingId === drive._id;
-            const daysRemaining = Math.ceil(
-              (new Date(drive.lastDateToApply) - new Date()) / (1000 * 60 * 60 * 24)
-            );
+        <section className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div className="p-4 border-b border-slate-100 flex flex-wrap items-center gap-2">
+            {DRIVE_FILTERS.map((f) => {
+              const on = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  onClick={() => setFilter(f.key)}
+                  aria-pressed={on}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+                    on ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  {f.label} <span className={on ? 'text-white/80' : 'text-slate-400'}>{counts[f.key]}</span>
+                </button>
+              );
+            })}
+          </div>
 
-            return (
-              <div
-                key={drive._id}
-                className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-slate-300 transition-all"
-              >
-                <div className="space-y-3">
-                  {/* Company Header */}
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 font-extrabold flex items-center justify-center text-sm shrink-0">
-                        {drive.company?.name?.charAt(0) || 'C'}
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-sm text-slate-900 leading-snug">
-                          {drive.company?.name}
-                        </h3>
-                        <p className="text-[11px] text-slate-500">{drive.company?.industry}</p>
-                      </div>
-                    </div>
-                    {drive.company?.website && (
-                      <a
-                        href={drive.company.website}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-slate-400 hover:text-slate-600 p-1"
-                        title="Visit company website"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-
-                  {/* Role & Package */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                    <div>
-                      <h4 className="font-semibold text-sm text-slate-800">{drive.role}</h4>
-                      <div className="flex items-baseline gap-1 mt-0.5 text-emerald-600 font-extrabold text-base">
-                        <span>{drive.packageLpa} LPA</span>
-                        <span className="text-[11px] font-normal text-slate-400">CTC</span>
-                      </div>
-                    </div>
-                    {drive.match?.score !== null && drive.match?.score !== undefined && (
-                      <span
-                        className={`px-2.5 py-1 rounded-full text-xs font-extrabold ${
-                          drive.match.score >= 80
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : drive.match.score >= 60
-                            ? 'bg-brand-100 text-brand-800'
-                            : drive.match.score >= 40
-                            ? 'bg-amber-100 text-amber-800'
-                            : 'bg-slate-100 text-slate-600'
-                        }`}
-                      >
-                        {drive.match.score}% Match
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Explainable Why Recommended Card */}
-                  {(drive.whyRecommended || drive.match?.whyRecommended) && (
-                    <div className="p-3 bg-amber-50/60 border border-amber-200/50 rounded-xl text-xs space-y-1">
-                      <div className="flex items-center gap-1 font-bold text-amber-900">
-                        <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                        <span>Why Recommended</span>
-                      </div>
-                      <p className="text-slate-700 text-[11px] leading-relaxed">
-                        {drive.whyRecommended || drive.match?.whyRecommended}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* Skills Breakdown */}
-                  {drive.match && (
-                    <div className="p-2.5 bg-slate-50 border border-slate-200/70 rounded-xl space-y-1.5 text-xs">
-                      {drive.match.missingSkills && drive.match.missingSkills.length > 0 ? (
-                        <div className="text-[11px] text-slate-600 flex flex-wrap items-center gap-1">
-                          <span className="font-semibold text-rose-600">Missing Skills:</span>
-                          {drive.match.missingSkills.slice(0, 4).map((sk) => (
-                            <span
-                              key={sk}
-                              className="px-1.5 py-0.5 rounded bg-white text-rose-700 border border-rose-200 text-[10px] font-medium"
-                            >
-                              {sk}
-                            </span>
-                          ))}
-                          <button
-                            type="button"
-                            onClick={handleOpenSkillGapPlan}
-                            className="text-[10px] font-bold text-brand-600 hover:text-brand-800 ml-1 underline cursor-pointer"
-                          >
-                            Bridge gap →
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>All core technical requirements matched!</span>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Criteria & Details */}
-                  <div className="space-y-1.5 text-xs text-slate-600 pt-1">
-                    <div className="flex items-center gap-2 text-slate-500">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span className="truncate">{drive.location}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-slate-500">
-                      <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span>
-                        Deadline:{' '}
-                        <strong className="text-slate-700">
-                          {new Date(drive.lastDateToApply).toLocaleDateString()}
-                        </strong>{' '}
-                        ({daysRemaining > 0 ? `${daysRemaining}d left` : 'Today'})
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2 text-slate-500">
-                      <Award className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span>
-                        Min CGPA: <strong>{drive.minCgpa}</strong> • Max Backlogs:{' '}
-                        <strong>{drive.maxBacklogs}</strong>
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Allowed Branches Tags */}
-                  <div className="pt-2 flex flex-wrap gap-1">
-                    {drive.allowedBranches?.map((b) => (
-                      <span
-                        key={b}
-                        className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold text-[10px]"
-                      >
-                        {b}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Apply Button */}
-                <div className="pt-4 mt-3 border-t border-slate-100">
-                  {hasApplied ? (
-                    <button
-                      disabled
-                      className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 text-slate-500 text-xs font-semibold cursor-not-allowed"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>Applied</span>
-                    </button>
-                  ) : drive.applicationsClosed ? (
-                    <button
-                      disabled
-                      className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 text-slate-400 text-xs font-semibold cursor-not-allowed"
-                    >
-                      <Clock className="w-4 h-4 text-slate-400" />
-                      <span>Applications closed</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenApplyModal(drive)}
-                      disabled={isApplying}
-                      className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors shadow-xs disabled:opacity-60 cursor-pointer"
-                    >
-                      {isApplying ? (
-                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      ) : (
-                        <span>Apply Now</span>
-                      )}
-                    </button>
-                  )}
-                </div>
+          {filteredDrives.length === 0 ? (
+            <div className="p-12 text-center">
+              <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Briefcase className="w-6 h-6" />
               </div>
-            );
-          })}
-        </div>
+              <h3 className="text-base font-bold text-slate-800">No drives to show</h3>
+              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                {search || filter !== 'all'
+                  ? 'Nothing matches your search or filter. Try clearing them.'
+                  : 'There are no open drives matching your eligibility right now. Check back soon.'}
+              </p>
+            </div>
+          ) : (
+            filteredDrives.map((drive) => (
+              <DriveRow
+                key={drive._id}
+                drive={drive}
+                applied={appliedDriveIds.has(drive._id)}
+                applying={applyingId === drive._id}
+                onApply={handleOpenApplyModal}
+                onBridgeGap={handleOpenSkillGapPlan}
+              />
+            ))
+          )}
+        </section>
       )}
 
       {/* Skill-Gap Learning Plan Modal */}
