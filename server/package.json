@@ -61,6 +61,7 @@
     "test:application-progress": "node tests/testApplicationProgress.js",
     "test:drive-audience": "node tests/testDriveAudience.js",
     "test:open-drive-guard": "node tests/testOpenDriveGuard.js",
+    "test:placement-source": "node tests/testPlacementSource.js",
     "test:seedguard": "node tests/testSeedGuard.js",
     "test:redis": "node tests/testRedisDurable.js",
     "test:ratelimit": "node tests/testRedisRateLimitResilience.js",
