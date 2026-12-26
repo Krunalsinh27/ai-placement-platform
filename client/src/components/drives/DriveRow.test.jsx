@@ -48,4 +48,10 @@ describe('DriveRow', () => {
     expect(html).not.toContain('% match');
     expect(html).toContain('Apply now');
   });
+
+  it('tags open (all-colleges) drives and leaves campus drives untagged', () => {
+    expect(render({ audience: 'all_students' })).toContain('Open to all colleges');
+    expect(render({ audience: 'colleges' })).not.toContain('Open to all colleges');
+    expect(render()).not.toContain('Open to all colleges');
+  });
 });

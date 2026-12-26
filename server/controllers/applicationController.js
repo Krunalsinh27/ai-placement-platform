@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const { Application, Drive, Student, Placement, Resume, ResumeVersion, CoverLetter, Round, RoundParticipant } = require('../models');
 const { summarizeRounds } = require('../services/applicationProgress');
+const { canStudentSeeDrive, applicationSource } = require('../services/driveAudience');
 const {
   notifyNewApplicant,
   notifyApplicationStatusChange,
@@ -80,9 +81,8 @@ const applyToDrive = async (req, res, next) => {
     }
 
     // Check college eligibility: Drive must include student's college
-    const driveCollegeIds = drive.getAllCollegeIds ? drive.getAllCollegeIds() : Drive.getDriveCollegeIds(drive);
     const studentCollegeId = (student.college?._id || student.college)?.toString();
-    if (!studentCollegeId || !driveCollegeIds.includes(studentCollegeId)) {
+    if (!canStudentSeeDrive(drive, studentCollegeId)) {
       return res.status(403).json({
         success: false,
         message: 'Ineligible: This placement drive is not open to students of your college.',
@@ -221,6 +221,7 @@ const applyToDrive = async (req, res, next) => {
       student: student._id,
       drive: drive._id,
       status: 'applied',
+      source: applicationSource(drive),
       appliedOn: new Date(),
       resumeVersion: appliedVersionId,
       resumeSnapshot,

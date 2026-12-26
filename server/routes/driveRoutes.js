@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {
   createDrive,
+  createOpenDrive,
   getDrives,
   getEligibleDrives,
   getDriveById,
@@ -31,6 +32,9 @@ router
   .post(protect, authorize('admin', 'tpo', 'superadmin'), createDrive)
   .get(protect, authorize('admin', 'tpo', 'superadmin', 'recruiter', 'student'), getDrives);
 
+// Recruiter open (all-students) drive; disabled unless ENABLE_OPEN_DRIVES=true
+router.post('/open', protect, authorize('recruiter'), createOpenDrive);
+
 // Student eligible drives (must come before /:id)
 router.get('/eligible', protect, authorize('student'), getEligibleDrives);
 router.get('/recommended', protect, authorize('student'), (req, res, next) => {
@@ -42,7 +46,7 @@ router.get('/recommended', protect, authorize('student'), (req, res, next) => {
 router.get('/clashes', protect, authorize('tpo', 'admin', 'superadmin'), getDailyClashes);
 
 // Pipeline management routes
-router.put('/:id/freeze', protect, authorize('tpo', 'admin', 'superadmin'), freezeDriveAndInitializePipeline);
+router.put('/:id/freeze', protect, authorize('tpo', 'admin', 'superadmin', 'recruiter'), freezeDriveAndInitializePipeline);
 router.put('/:id/reopen', protect, authorize('tpo', 'admin', 'superadmin'), reopenDrive);
 router.put('/:id/remove-applicant/:studentId', protect, authorize('tpo', 'admin', 'superadmin'), removeApplicantBeforeFreeze);
 router.get('/:id/progress', protect, authorize('recruiter', 'tpo', 'admin', 'superadmin'), getDriveProgress);

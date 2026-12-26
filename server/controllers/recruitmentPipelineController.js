@@ -105,7 +105,9 @@ const freezeDriveAndInitializePipeline = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Drive not found' });
     }
 
-    if (!verifyDriveAccess(drive, req.user) || req.user.role === 'recruiter') {
+    // Open (all-students) drives have no college TPO, so the owning recruiter freezes them.
+    const recruiterOwnsOpenDrive = req.user.role === 'recruiter' && drive.audience === 'all_students';
+    if (!verifyDriveAccess(drive, req.user) || (req.user.role === 'recruiter' && !recruiterOwnsOpenDrive)) {
       return res.status(403).json({
         success: false,
         message: 'Not authorized: Only college TPO can freeze the applicant list for this drive',
