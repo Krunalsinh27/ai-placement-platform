@@ -4,6 +4,7 @@ const { notifyDrivePublished } = require('../utils/notificationService');
 const { getEndOfDayIST } = require('../utils/pipelineService');
 const { parseISTDateTime } = require('../utils/dateTime');
 const { canStudentSeeDrive, studentVisibilityConditions } = require('../services/driveAudience');
+const { evaluateOpenDrive, shouldAutoHide } = require('../services/openDriveGuard');
 
 /**
  * Helper to automatically close drives whose application deadline has passed & initialize pipeline
@@ -208,8 +209,28 @@ const createOpenDrive = async (req, res, next) => {
     }
 
     const { sanitizeSkillList } = require('../services/ai');
+    const skills = sanitizeSkillList(requiredSkills, 50);
+    const preferred = sanitizeSkillList(preferredSkills, 50);
+
+    // Safety rules: trusted companies publish instantly; suspicious or first-time posts wait for admin review
+    const [postedLast24h, approvedBefore] = await Promise.all([
+      Drive.countDocuments({
+        company: company._id,
+        audience: 'all_students',
+        createdAt: { $gte: new Date(Date.now() - 24 * 60 * 60 * 1000) },
+      }),
+      Drive.exists({ company: company._id, audience: 'all_students', 'moderation.status': 'live' }),
+    ]);
+    const verdict = evaluateOpenDrive({
+      drive: { role, location, venueOrMeetingLink, requiredSkills: skills, preferredSkills: preferred, packageLpa },
+      postedLast24h,
+      hasApprovedOpenDrive: Boolean(approvedBefore),
+    });
+    const held = verdict.status === 'held';
+
     const drive = await Drive.create({
       audience: 'all_students',
+      moderation: { status: verdict.status, reasons: verdict.reasons },
       college: null,
       colleges: [],
       company: company._id,
@@ -220,17 +241,24 @@ const createOpenDrive = async (req, res, next) => {
       mode: 'virtual',
       minCgpa: minCgpa !== undefined ? Number(minCgpa) : 0,
       maxBacklogs: maxBacklogs !== undefined ? Number(maxBacklogs) : 0,
-      requiredSkills: sanitizeSkillList(requiredSkills, 50),
-      preferredSkills: sanitizeSkillList(preferredSkills, 50),
+      requiredSkills: skills,
+      preferredSkills: preferred,
       allowedBranches: branches,
       lastDateToApply: applyDeadline,
       driveDate: driveDateValue,
       status: 'open',
-      isPublished: true,
-      publishedAt: new Date(),
+      isPublished: !held,
+      publishedAt: held ? null : new Date(),
     });
 
-    res.status(201).json({ success: true, message: 'Open drive published', drive });
+    res.status(201).json({
+      success: true,
+      held,
+      message: held
+        ? 'Submitted for a quick review. It goes live as soon as an admin approves it.'
+        : 'Open drive published',
+      drive,
+    });
   } catch (error) {
     next(error);
   }
@@ -1032,8 +1060,104 @@ const getDriveApplicantAnalytics = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    Student reports an open drive; enough distinct reports hide it for review
+ * @route   POST /api/drives/:id/report
+ * @access  Private (Student)
+ */
+const reportDrive = async (req, res, next) => {
+  try {
+    const student = await Student.findOne({ user: req.user._id });
+    if (!student) return res.status(404).json({ success: false, message: 'Student profile not found' });
+
+    const drive = await Drive.findById(req.params.id);
+    if (!drive || drive.audience !== 'all_students') {
+      return res.status(404).json({ success: false, message: 'Drive not found' });
+    }
+    if ((drive.reports || []).some((r) => String(r.student) === String(student._id))) {
+      return res.status(200).json({ success: true, message: 'You have already reported this drive' });
+    }
+
+    const reason = String(req.body.reason || '').trim().slice(0, 300);
+    drive.reports.push({ student: student._id, reason });
+
+    let hidden = false;
+    if (shouldAutoHide(drive.reports) && drive.moderation.status === 'live') {
+      drive.isPublished = false;
+      drive.moderation.status = 'held';
+      if (!drive.moderation.reasons.includes('reported')) drive.moderation.reasons.push('reported');
+      hidden = true;
+    }
+    await drive.save();
+
+    res.status(200).json({ success: true, hidden, message: 'Thanks. We will review this drive.' });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @desc    Open drives waiting for admin review (oldest first)
+ * @route   GET /api/drives/moderation/queue
+ * @access  Private (Superadmin)
+ */
+const getModerationQueue = async (req, res, next) => {
+  try {
+    const drives = await Drive.find({ audience: 'all_students', 'moderation.status': 'held' })
+      .populate('company', 'name website industry verified')
+      .sort({ createdAt: 1 })
+      .lean();
+    res.status(200).json({
+      success: true,
+      count: drives.length,
+      drives: drives.map((d) => ({ ...d, reportCount: (d.reports || []).length })),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @desc    Approve or reject a held open drive
+ * @route   PUT /api/drives/:id/moderation
+ * @access  Private (Superadmin)
+ */
+const reviewOpenDrive = async (req, res, next) => {
+  try {
+    const { action } = req.body;
+    if (!['approve', 'reject'].includes(action)) {
+      return res.status(400).json({ success: false, message: "Action must be 'approve' or 'reject'" });
+    }
+    const drive = await Drive.findById(req.params.id);
+    if (!drive || drive.audience !== 'all_students') {
+      return res.status(404).json({ success: false, message: 'Open drive not found' });
+    }
+
+    drive.moderation.reviewedBy = req.user._id;
+    drive.moderation.reviewedAt = new Date();
+    if (action === 'approve') {
+      drive.moderation.status = 'live';
+      drive.isPublished = true;
+      if (!drive.publishedAt) drive.publishedAt = new Date();
+      drive.reports = []; // cleared once an admin has looked at it
+    } else {
+      drive.moderation.status = 'rejected';
+      drive.isPublished = false;
+      drive.status = 'closed';
+      drive.applicationsClosed = true;
+    }
+    await drive.save();
+    res.status(200).json({ success: true, message: action === 'approve' ? 'Drive approved' : 'Drive rejected', drive });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   createOpenDrive,
+  reportDrive,
+  getModerationQueue,
+  reviewOpenDrive,
   createDrive,
   getDrives,
   getEligibleDrives,

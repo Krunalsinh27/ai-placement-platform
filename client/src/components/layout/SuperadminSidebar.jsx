@@ -18,6 +18,7 @@ import {
   LineChart,
   UserCheck,
   Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 
 const SuperadminSidebar = ({ isOpen, onClose }) => {
@@ -53,6 +54,11 @@ const SuperadminSidebar = ({ isOpen, onClose }) => {
       name: 'Manage Companies',
       path: '/superadmin/companies',
       icon: Briefcase,
+    },
+    {
+      name: 'Open Drive Review',
+      path: '/superadmin/open-drives',
+      icon: ShieldCheck,
     },
     {
       name: 'AI Operations & Telemetry',

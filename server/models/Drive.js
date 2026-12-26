@@ -26,6 +26,20 @@ const driveSchema = new mongoose.Schema(
       default: 'colleges',
       index: true,
     },
+    // Safety review for open drives. Campus drives and old data stay 'live'.
+    moderation: {
+      status: { type: String, enum: ['live', 'held', 'rejected'], default: 'live' },
+      reasons: { type: [String], default: [] },
+      reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+      reviewedAt: { type: Date, default: null },
+    },
+    reports: [
+      {
+        student: { type: mongoose.Schema.Types.ObjectId, ref: 'Student' },
+        reason: { type: String, trim: true, maxlength: 300, default: '' },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
     requiredSkills: {
       type: [String],
       default: [],

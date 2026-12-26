@@ -22,14 +22,18 @@ function driveCollegeIds(drive) {
 
 /** True when this student's college is allowed, or the drive is open to everyone. */
 function canStudentSeeDrive(drive, studentCollegeId) {
-  if (isOpenDrive(drive)) return true;
+  if (isOpenDrive(drive)) {
+    // An open drive that is held, rejected or reported is hidden from students
+    const m = drive.moderation?.status;
+    return !m || m === 'live';
+  }
   const sid = idOf(studentCollegeId);
   return Boolean(sid && driveCollegeIds(drive).includes(sid));
 }
 
 /** Mongo conditions (for an $or) that match drives a student of this college may see. */
 function studentVisibilityConditions(studentCollegeId) {
-  const conditions = [{ audience: OPEN }];
+  const conditions = [{ audience: OPEN, 'moderation.status': { $in: ['live', null] } }];
   if (studentCollegeId) {
     conditions.push({ college: studentCollegeId }, { colleges: studentCollegeId });
   }

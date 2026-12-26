@@ -362,6 +362,14 @@ const updateCompanyVerification = async (req, res, next) => {
     company.verified = isVerified;
     await company.save();
 
+    // Unverifying a company hides all of its live open drives until an admin reviews them again
+    if (!isVerified) {
+      await Drive.updateMany(
+        { company: company._id, audience: 'all_students', 'moderation.status': 'live', status: 'open' },
+        { $set: { isPublished: false, 'moderation.status': 'held' }, $addToSet: { 'moderation.reasons': 'company_unverified' } }
+      );
+    }
+
     res.status(200).json({
       success: true,
       message: `Company ${isVerified ? 'verified' : 'unverified'} successfully`,

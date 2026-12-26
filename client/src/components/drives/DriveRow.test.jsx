@@ -54,4 +54,11 @@ describe('DriveRow', () => {
     expect(render({ audience: 'colleges' })).not.toContain('Open to all colleges');
     expect(render()).not.toContain('Open to all colleges');
   });
+
+  it('offers Report only on open drives and only when a handler is given', () => {
+    const open = { audience: 'all_students' };
+    expect(render(open, { onReport: () => {} })).toContain('Report this drive');
+    expect(render({ audience: 'colleges' }, { onReport: () => {} })).not.toContain('Report this drive');
+    expect(render(open)).not.toContain('Report this drive');
+  });
 });

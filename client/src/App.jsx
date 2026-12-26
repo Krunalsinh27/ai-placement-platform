@@ -76,6 +76,7 @@ const SuperadminDashboard = React.lazy(() => import('./pages/superadmin/Superadm
 const SuperadminAnalysts = React.lazy(() => import('./pages/superadmin/SuperadminAnalysts'));
 const SuperadminColleges = React.lazy(() => import('./pages/superadmin/SuperadminColleges'));
 const SuperadminCompanies = React.lazy(() => import('./pages/superadmin/SuperadminCompanies'));
+const SuperadminOpenDrives = React.lazy(() => import('./pages/superadmin/SuperadminOpenDrives'));
 const SuperadminPendingAccounts = React.lazy(() => import('./pages/superadmin/SuperadminPendingAccounts'));
 const AiDashboard = React.lazy(() => import('./pages/superadmin/AiDashboard'));
 
@@ -173,6 +174,7 @@ function App() {
             <Route path="pending-accounts" element={<SuperadminPendingAccounts />} />
             <Route path="colleges" element={<SuperadminColleges />} />
             <Route path="companies" element={<SuperadminCompanies />} />
+            <Route path="open-drives" element={<SuperadminOpenDrives />} />
             <Route path="ai-dashboard" element={<AiDashboard />} />
             <Route path="analytics" element={<Navigate to="/superadmin/analytics/overview" replace />} />
             <Route path="analytics/overview" element={<AnalystDashboard />} />

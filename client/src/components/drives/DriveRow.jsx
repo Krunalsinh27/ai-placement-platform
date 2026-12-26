@@ -1,9 +1,9 @@
 import React from 'react';
-import { CheckCircle2, Clock, ExternalLink, Lightbulb, MapPin } from 'lucide-react';
+import { CheckCircle2, Clock, ExternalLink, Flag, Lightbulb, MapPin } from 'lucide-react';
 import { formatISTDate } from '../../utils/dateTime';
 import { daysLeft, deadlineTag, matchTone, requirementsLine } from '../../utils/driveList';
 
-export default function DriveRow({ drive, applied, applying, onApply, onBridgeGap, now = Date.now() }) {
+export default function DriveRow({ drive, applied, applying, onApply, onBridgeGap, onReport, now = Date.now() }) {
   const days = daysLeft(drive.lastDateToApply, now);
   const tag = drive.applicationsClosed ? null : deadlineTag(days);
   const score = drive.match?.score;
@@ -100,9 +100,18 @@ export default function DriveRow({ drive, applied, applying, onApply, onBridgeGa
         </div>
       </div>
 
-      {(reqs || why || missing.length > 0) && (
+      {(reqs || why || missing.length > 0 || (onReport && drive.audience === 'all_students')) && (
         <div className="mt-3 lg:pl-14 space-y-1.5 text-[11px] text-slate-500">
           {reqs && <p>Needs: {reqs}</p>}
+          {onReport && drive.audience === 'all_students' && (
+            <button
+              type="button"
+              onClick={() => onReport(drive)}
+              className="inline-flex items-center gap-1 text-slate-400 hover:text-red-600 font-medium cursor-pointer"
+            >
+              <Flag className="w-3 h-3" /> Report this drive
+            </button>
+          )}
           {why && (
             <p className="flex items-start gap-1.5 text-slate-600">
               <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-px" />

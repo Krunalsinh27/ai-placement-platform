@@ -3,6 +3,9 @@ const router = express.Router();
 const {
   createDrive,
   createOpenDrive,
+  reportDrive,
+  getModerationQueue,
+  reviewOpenDrive,
   getDrives,
   getEligibleDrives,
   getDriveById,
@@ -34,6 +37,11 @@ router
 
 // Recruiter open (all-students) drive; disabled unless ENABLE_OPEN_DRIVES=true
 router.post('/open', protect, authorize('recruiter'), createOpenDrive);
+
+// Open drive safety: admin review queue (before /:id), student reports
+router.get('/moderation/queue', protect, authorize('superadmin'), getModerationQueue);
+router.put('/:id/moderation', protect, authorize('superadmin'), reviewOpenDrive);
+router.post('/:id/report', protect, authorize('student'), reportDrive);
 
 // Student eligible drives (must come before /:id)
 router.get('/eligible', protect, authorize('student'), getEligibleDrives);
