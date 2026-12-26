@@ -49,6 +49,7 @@ import toast from 'react-hot-toast';
 import { toISTInputValue, formatISTDate, parseISTInputValue } from '../../utils/dateTime';
 import { validateTestWindow, isMissingTestWindow } from '../../utils/recruiterPipelineValidation';
 import RankedApplicantsView from '../../components/recruitment/RankedApplicantsView';
+import PipelineBoard from '../../components/recruitment/PipelineBoard';
 import { confirmAction } from '../../utils/confirmStore';
 
 const DrivePipeline = () => {
@@ -57,7 +58,7 @@ const DrivePipeline = () => {
 
   const [loading, setLoading] = useState(true);
   const [driveData, setDriveData] = useState(null);
-  const [activeTab, setActiveTab] = useState(0); // number for round index, or 'offers'
+  const [activeTab, setActiveTab] = useState('board'); // 'board', a round index (number), 'offers' or 'college_analytics'
   const [batchFilter, setBatchFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [resultFilter, setResultFilter] = useState('all');
@@ -1619,6 +1620,17 @@ const DrivePipeline = () => {
       ) : (
         <div className="space-y-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 scrollbar-thin">
+            <button
+              type="button"
+              onClick={() => setActiveTab('board')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${activeTab === 'board'
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+                }`}
+            >
+              <Layers className="w-4 h-4" />
+              <span>Overview</span>
+            </button>
             {rounds.map((r, idx) => {
               const isSelected = activeTab === idx;
               return (
@@ -1708,6 +1720,15 @@ const DrivePipeline = () => {
               )}
             </button>
           </div>
+
+          {/* TAB CONTENT: OVERVIEW BOARD */}
+          {activeTab === 'board' && (
+            <PipelineBoard
+              driveData={driveData}
+              onOpenRound={(idx) => setActiveTab(idx)}
+              onOpenOffers={() => setActiveTab('offers')}
+            />
+          )}
 
           {/* TAB CONTENT: ROUND DETAILS */}
           {activeTab !== 'offers' && activeTab !== 'college_analytics' && currentRound && (
