@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
-const { College, Student, Application, Offer, Company } = require('../models');
+const { College, Student, Application, Offer, Company, Drive } = require('../models');
+const { splitPlacedBySource } = require('../services/placementSource');
 const ExcelJS = require('exceljs');
 const PDFDocument = require('pdfkit');
 const { sanitizeSpreadsheetValue, escapeCsvCell } = require('../utils/spreadsheet');
@@ -131,7 +132,7 @@ const getFilteredScope = async (query = {}) => {
     student: { $in: studentIdList },
   })
     .populate('company', 'name industry')
-    .select('student college company packageLpa status')
+    .select('student college company packageLpa status drive')
     .lean();
 
   // Map offers per unique placed student
@@ -190,8 +191,21 @@ const getOverview = async (req, res, next) => {
         ? Number(((placedCount / totalStudentsCount) * 100).toFixed(1))
         : 0;
 
+    // Campus vs off-campus split. Small groups are hidden (k-anonymity), like every other count here.
+    const offerDriveIds = [...new Set(scope.acceptedOffers.map((o) => String(o.drive)).filter((id) => id !== 'undefined'))];
+    const openDrives = offerDriveIds.length
+      ? await Drive.find({ _id: { $in: offerDriveIds }, audience: 'all_students' }).select('_id').lean()
+      : [];
+    const split = splitPlacedBySource(scope.acceptedOffers, new Set(openDrives.map((d) => String(d._id))));
+    const sourceSplit = {
+      campus: suppressCount(split.campus),
+      offCampus: suppressCount(split.offCampus),
+      total: suppressCount(split.total),
+    };
+
     res.status(200).json({
       success: true,
+      sourceSplit,
       collegesCount,
       totalStudents: suppressCount(totalStudentsCount),
       applied: suppressCount(appliedCount),

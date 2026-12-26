@@ -27,6 +27,7 @@ import {
   Line,
 } from 'recharts';
 import toast from 'react-hot-toast';
+import PlacementSourceCard from '../../components/common/PlacementSourceCard';
 import { PrivacyBadge, PrivacyFootnote } from '../../components/common/PrivacyBadge';
 
 const BRANCH_OPTIONS = ['ALL', 'CSE', 'IT', 'ECE', 'EE', 'ME', 'CE', 'AI & DS', 'Chemical'];
@@ -402,6 +403,8 @@ const AnalystDashboard = () => {
           </div>
         </div>
       </div>
+
+      <PlacementSourceCard split={overview?.sourceSplit} />
 
       {/* Recharts Analytics Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

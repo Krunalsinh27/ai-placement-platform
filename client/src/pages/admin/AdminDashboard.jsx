@@ -1,3 +1,4 @@
+import PlacementSourceCard from '../../components/common/PlacementSourceCard';
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 import {
@@ -776,6 +777,7 @@ const AdminDashboard = () => {
           )}
         </div>
       </div>
+      <PlacementSourceCard split={overview.sourceSplit} />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Placed vs Unplaced Pie Chart */}
         <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs flex flex-col">

@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const PDFDocument = require('pdfkit');
 const { Student, Application, Placement, Company, Drive } = require('../models');
+const { splitPlacedBySource } = require('../services/placementSource');
 
 /**
  * Helper to construct student match filters from query params and user college context
@@ -96,12 +97,21 @@ const getOverviewStats = async (req, res, next) => {
         ? Number(((totalPlaced / totalStudents) * 100).toFixed(2))
         : 0;
 
+    // Campus vs off-campus (open drive) split of placed students
+    const placedRecords = await Placement.find({ student: { $in: studentIds } }).select('student drive').lean();
+    const openDrives = await Drive.find({
+      _id: { $in: [...new Set(placedRecords.map((r) => String(r.drive)))] },
+      audience: 'all_students',
+    }).select('_id').lean();
+    const sourceSplit = splitPlacedBySource(placedRecords, new Set(openDrives.map((d) => String(d._id))));
+
     res.status(200).json({
       success: true,
       data: {
         totalStudents,
         totalApplied,
         totalPlaced,
+        sourceSplit,
         placementPercentage,
         highestPackage: placementData.highestPackage || 0,
         lowestPackage: placementData.lowestPackage || 0,
