@@ -1450,13 +1450,18 @@ const extendBulkOffers = async (req, res, next) => {
       const application = await Application.findOne({ drive: drive._id, student: studentId });
       if (!application) continue;
 
+      // Open drives have no college of their own, so the offer belongs to the student's college
+      const student = await Student.findById(studentId).populate('user');
+      const offerCollege = drive.college || student?.college;
+      if (!offerCollege) continue;
+
       // Check if offer already extended
       let offerDoc = await Offer.findOne({ drive: drive._id, student: studentId });
       if (!offerDoc) {
         offerDoc = await Offer.create({
           drive: drive._id,
           company: drive.company._id || drive.company,
-          college: drive.college,
+          college: offerCollege,
           student: studentId,
           application: application._id,
           packageLpa: packageLpa ? Number(packageLpa) : drive.packageLpa,
@@ -1477,11 +1482,10 @@ const extendBulkOffers = async (req, res, next) => {
       createdOffers.push(offerDoc);
 
       // Notify student with in-app notification & official offer email
-      const student = await Student.findById(studentId).populate('user');
       if (student?.user?._id) {
         const pkgText = typeof offerDoc.packageLpa === 'number' ? ` (${offerDoc.packageLpa} LPA)` : '';
         notifyUser(student.user._id, 'offer_received', {
-          collegeId: drive.college,
+          collegeId: offerCollege,
           companyName: drive.company?.name || 'Recruiter',
           role: offerDoc.role,
           packageLpa: offerDoc.packageLpa,
