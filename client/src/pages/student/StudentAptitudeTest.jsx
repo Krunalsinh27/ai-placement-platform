@@ -16,10 +16,12 @@ import {
   ArrowLeft,
   Eye,
   Check,
+  Flag,
 } from 'lucide-react';
 import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { getTestButtonState } from '../../utils/testWindowHelper';
+import { cellState, loadFlags, paletteCounts, saveFlags, toggleFlag } from '../../utils/testPalette';
 
 const BACK_TARGET = '/student/tests';
 
@@ -39,6 +41,7 @@ export default function StudentAptitudeTest() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState({}); // { [questionId]: selectedIndex }
   const [saveStatus, setSaveStatus] = useState('saved'); // 'saving' | 'saved' | 'error'
+  const [flagged, setFlagged] = useState(() => loadFlags(roundId)); // personal "mark for review" reminders
 
   // Timer and deadline
   const [deadlineAt, setDeadlineAt] = useState(null);
@@ -343,8 +346,17 @@ export default function StudentAptitudeTest() {
   };
 
   // Calculation of answered count
-  const answeredCount = Object.keys(answers).length;
-  const unansweredCount = Math.max(0, questions.length - answeredCount);
+  const counts = paletteCounts(questions, answers, flagged);
+  const answeredCount = counts.answered;
+  const unansweredCount = counts.unanswered;
+
+  const handleToggleMark = (questionId) => {
+    setFlagged((prev) => {
+      const next = toggleFlag(prev, questionId);
+      saveFlags(roundId, next);
+      return next;
+    });
+  };
   const currentQ = questions[currentIndex];
 
   // RENDER: LOADING & ERROR STATES
@@ -844,9 +856,21 @@ export default function StudentAptitudeTest() {
               <span>Previous</span>
             </button>
 
-            <span className="text-xs text-slate-400 font-semibold hidden sm:inline">
-              Autosaved to placement portal
-            </span>
+            {currentQ && (
+              <button
+                type="button"
+                onClick={() => handleToggleMark(currentQ._id)}
+                aria-pressed={flagged.includes(String(currentQ._id))}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border text-xs font-bold cursor-pointer transition-colors ${
+                  flagged.includes(String(currentQ._id))
+                    ? 'bg-amber-50 border-amber-300 text-amber-800'
+                    : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                <Flag className="w-3.5 h-3.5" />
+                <span>{flagged.includes(String(currentQ._id)) ? 'Marked for review' : 'Mark for review'}</span>
+              </button>
+            )}
 
             {currentIndex < questions.length - 1 ? (
               <button
@@ -881,29 +905,45 @@ export default function StudentAptitudeTest() {
               </div>
               <div className="flex items-center gap-1.5 text-slate-500">
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-200 border border-slate-300" />
-                <span>Skipped ({unansweredCount})</span>
+                <span>Not answered ({unansweredCount})</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-amber-700">
+                <Flag className="w-2.5 h-2.5 fill-amber-500 text-amber-500" />
+                <span>Marked ({counts.marked})</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-brand-700">
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-600" />
+                <span>Current</span>
               </div>
             </div>
 
             {/* Question numbers grid */}
             <div className="grid grid-cols-5 gap-2 max-h-[360px] overflow-y-auto p-1">
               {questions.map((q, idx) => {
-                const isAnswered = answers[q._id] !== undefined;
-                const isCurrent = idx === currentIndex;
+                const st = cellState(q, idx, { answers, flagged, currentIndex });
 
                 return (
                   <button
                     key={q._id}
                     onClick={() => setCurrentIndex(idx)}
-                    className={`h-9 rounded-xl font-bold text-xs transition-all flex items-center justify-center cursor-pointer ${
-                      isCurrent
+                    aria-label={`Question ${idx + 1}${st.answered ? ', answered' : ', not answered'}${st.marked ? ', marked for review' : ''}`}
+                    className={`relative h-9 rounded-xl font-bold text-xs transition-all flex items-center justify-center cursor-pointer ${
+                      st.current
                         ? 'bg-brand-600 text-white ring-2 ring-brand-400 ring-offset-1'
-                        : isAnswered
+                        : st.marked
+                        ? 'bg-amber-50 text-amber-800 border border-amber-300 font-black'
+                        : st.answered
                         ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 font-black'
                         : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'
                     }`}
                   >
                     {idx + 1}
+                    {st.marked && (
+                      <Flag className="absolute -top-1 -right-1 w-3 h-3 fill-amber-500 text-amber-600" />
+                    )}
+                    {st.marked && st.answered && !st.current && (
+                      <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 border border-white" />
+                    )}
                   </button>
                 );
               })}
@@ -937,7 +977,7 @@ export default function StudentAptitudeTest() {
             </div>
 
             {/* Answer summary counts */}
-            <div className="grid grid-cols-2 gap-3 py-2">
+            <div className={`grid ${counts.marked > 0 ? 'grid-cols-3' : 'grid-cols-2'} gap-3 py-2`}>
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
                 <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Answered</span>
                 <span className="text-xl font-black text-emerald-900">{answeredCount}</span>
@@ -946,7 +986,18 @@ export default function StudentAptitudeTest() {
                 <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">Unanswered</span>
                 <span className="text-xl font-black text-amber-900">{unansweredCount}</span>
               </div>
+              {counts.marked > 0 && (
+                <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-center">
+                  <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">Marked</span>
+                  <span className="text-xl font-black text-amber-900">{counts.marked}</span>
+                </div>
+              )}
             </div>
+            {counts.marked > 0 && (
+              <p className="text-[11px] text-amber-800 -mt-2">
+                You marked {counts.marked} {counts.marked === 1 ? 'question' : 'questions'} for review. You can still go back.
+              </p>
+            )}
 
             <div className="flex items-center gap-3 pt-2">
               <button
