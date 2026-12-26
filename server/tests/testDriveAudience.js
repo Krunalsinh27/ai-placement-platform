@@ -30,8 +30,13 @@ assert.strictEqual(canStudentSeeDrive({ college: { _id: 'A' } }, { _id: 'A' }), 
 assert.deepStrictEqual(driveCollegeIds({ college: 'A', colleges: ['A', { _id: 'B' }] }).sort(), ['A', 'B']);
 
 // Query conditions
-assert.deepStrictEqual(studentVisibilityConditions('A'), [{ audience: 'all_students' }, { college: 'A' }, { colleges: 'A' }]);
-assert.deepStrictEqual(studentVisibilityConditions(null), [{ audience: 'all_students' }]);
+assert.deepStrictEqual(studentVisibilityConditions('A'), [{ audience: 'all_students', 'moderation.status': { $in: ['live', null] } }, { college: 'A' }, { colleges: 'A' }]);
+assert.deepStrictEqual(studentVisibilityConditions(null), [{ audience: 'all_students', 'moderation.status': { $in: ['live', null] } }]);
+
+// Held / rejected open drives are hidden from students
+assert.strictEqual(canStudentSeeDrive({ ...open, moderation: { status: 'held' } }, 'Z'), false);
+assert.strictEqual(canStudentSeeDrive({ ...open, moderation: { status: 'rejected' } }, 'Z'), false);
+assert.strictEqual(canStudentSeeDrive({ ...open, moderation: { status: 'live' } }, 'Z'), true);
 
 // Source label
 assert.strictEqual(applicationSource(open), 'off-campus');

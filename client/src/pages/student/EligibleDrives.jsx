@@ -16,6 +16,7 @@ import {
 import toast from 'react-hot-toast';
 import StudioPreview from './resume-studio/components/StudioPreview';
 import DriveRow from '../../components/drives/DriveRow';
+import { confirmAction } from '../../utils/confirmStore';
 import { DRIVE_FILTERS, driveFilterCounts, matchesDriveFilter, matchesDriveSearch } from '../../utils/driveList';
 
 const EligibleDrives = () => {
@@ -118,6 +119,22 @@ const EligibleDrives = () => {
       toast.error(msg);
     } finally {
       setApplyingId(null);
+    }
+  };
+
+  const handleReportDrive = async (drive) => {
+    const ok = await confirmAction({
+      title: 'Report this drive?',
+      message: 'Report it if it asks for money, looks fake, or seems misleading. An admin will review it.',
+      confirmLabel: 'Report',
+      tone: 'danger',
+    });
+    if (!ok) return;
+    try {
+      const res = await api.post(`/drives/${drive._id}/report`);
+      toast.success(res.data?.message || 'Thanks. We will review this drive.');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not send your report');
     }
   };
 
@@ -241,6 +258,7 @@ const EligibleDrives = () => {
                 applying={applyingId === drive._id}
                 onApply={handleOpenApplyModal}
                 onBridgeGap={handleOpenSkillGapPlan}
+                onReport={handleReportDrive}
               />
             ))
           )}
