@@ -18,6 +18,14 @@ const driveSchema = new mongoose.Schema(
         ref: 'College',
       },
     ],
+    // Who may apply: 'colleges' = only students of the listed colleges (on-campus),
+    // 'all_students' = any student on the platform (off-campus / open hiring).
+    audience: {
+      type: String,
+      enum: ['colleges', 'all_students'],
+      default: 'colleges',
+      index: true,
+    },
     requiredSkills: {
       type: [String],
       default: [],

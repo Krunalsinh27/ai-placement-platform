@@ -12,6 +12,13 @@ const applicationSchema = new mongoose.Schema(
       ref: 'Drive',
       required: [true, 'Drive reference is required'],
     },
+    // Where the application came from: a college drive or an open (all-students) drive.
+    // Old applications have no value and are treated as 'campus'.
+    source: {
+      type: String,
+      enum: ['campus', 'off-campus'],
+      default: 'campus',
+    },
     resumeVersion: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'ResumeVersion',

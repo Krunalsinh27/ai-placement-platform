@@ -35,6 +35,11 @@ export default function DriveRow({ drive, applied, applying, onApply, onBridgeGa
               )}
             </div>
             <p className="text-sm text-slate-700 truncate">{drive.role}</p>
+            {drive.audience === 'all_students' && (
+              <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">
+                Open to all colleges
+              </span>
+            )}
             {drive.company?.industry && <p className="text-[11px] text-slate-400 truncate">{drive.company.industry}</p>}
           </div>
         </div>
@@ -48,7 +53,7 @@ export default function DriveRow({ drive, applied, applying, onApply, onBridgeGa
             <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Location</p>
             <p className="flex items-center gap-1 font-medium text-slate-700">
               <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
-              <span className="truncate">{drive.location || 'Campus'}</span>
+              <span className="truncate">{drive.location || (drive.audience === 'all_students' ? 'Remote' : 'Campus')}</span>
             </p>
           </div>
           <div>

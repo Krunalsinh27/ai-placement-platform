@@ -3,6 +3,7 @@ const { Drive, Company, Student, Application } = require('../models');
 const { notifyDrivePublished } = require('../utils/notificationService');
 const { getEndOfDayIST } = require('../utils/pipelineService');
 const { parseISTDateTime } = require('../utils/dateTime');
+const { canStudentSeeDrive, studentVisibilityConditions } = require('../services/driveAudience');
 
 /**
  * Helper to automatically close drives whose application deadline has passed & initialize pipeline
@@ -156,6 +157,86 @@ const createDrive = async (req, res, next) => {
 };
 
 /**
+ * @desc    Recruiter publishes an OPEN drive (any student on the platform may apply)
+ * @route   POST /api/drives/open
+ * @access  Private (Recruiter of a verified company). Off unless ENABLE_OPEN_DRIVES=true.
+ */
+const createOpenDrive = async (req, res, next) => {
+  try {
+    if (process.env.ENABLE_OPEN_DRIVES !== 'true') {
+      return res.status(404).json({ success: false, message: 'Open hiring is not enabled yet' });
+    }
+
+    const companyId = req.user.company?._id || req.user.company;
+    const company = companyId ? await Company.findById(companyId) : null;
+    if (!company) {
+      return res.status(403).json({ success: false, message: 'Your account is not linked to a company' });
+    }
+    if (!company.verified) {
+      return res.status(403).json({
+        success: false,
+        message: 'Your company must be verified before you can post open drives',
+      });
+    }
+
+    const {
+      role, packageLpa, location, minCgpa, maxBacklogs, allowedBranches,
+      lastDateToApply, driveDate, requiredSkills, preferredSkills, venueOrMeetingLink,
+    } = req.body;
+
+    if (!role || !String(role).trim() || !location || !String(location).trim()) {
+      return res.status(400).json({ success: false, message: 'Role and location are required' });
+    }
+    if (packageLpa === undefined || Number.isNaN(Number(packageLpa)) || Number(packageLpa) < 0) {
+      return res.status(400).json({ success: false, message: 'A valid package (LPA) is required' });
+    }
+
+    const branches = (Array.isArray(allowedBranches) ? allowedBranches : String(allowedBranches || '').split(','))
+      .map((b) => String(b).trim().toUpperCase())
+      .filter(Boolean);
+    if (branches.length === 0) {
+      return res.status(400).json({ success: false, message: 'At least one allowed branch is required' });
+    }
+
+    const applyDeadline = getEndOfDayIST(lastDateToApply);
+    const driveDateValue = parseISTDateTime(driveDate);
+    if (!applyDeadline || !driveDateValue) {
+      return res.status(400).json({ success: false, message: 'Last date to apply and drive date are required' });
+    }
+    if (new Date() > applyDeadline) {
+      return res.status(400).json({ success: false, message: 'Last date to apply must be in the future' });
+    }
+
+    const { sanitizeSkillList } = require('../services/ai');
+    const drive = await Drive.create({
+      audience: 'all_students',
+      college: null,
+      colleges: [],
+      company: company._id,
+      role: String(role).trim(),
+      packageLpa: Number(packageLpa),
+      location: String(location).trim(),
+      venueOrMeetingLink: venueOrMeetingLink ? String(venueOrMeetingLink).trim() : '',
+      mode: 'virtual',
+      minCgpa: minCgpa !== undefined ? Number(minCgpa) : 0,
+      maxBacklogs: maxBacklogs !== undefined ? Number(maxBacklogs) : 0,
+      requiredSkills: sanitizeSkillList(requiredSkills, 50),
+      preferredSkills: sanitizeSkillList(preferredSkills, 50),
+      allowedBranches: branches,
+      lastDateToApply: applyDeadline,
+      driveDate: driveDateValue,
+      status: 'open',
+      isPublished: true,
+      publishedAt: new Date(),
+    });
+
+    res.status(201).json({ success: true, message: 'Open drive published', drive });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * @desc    Get all drives (supports company & status filters; students only see open drives)
  * @route   GET /api/drives
  * @access  Private (Admin and Student)
@@ -179,9 +260,7 @@ const getDrives = async (req, res, next) => {
       query.status = 'open';
       query.isPublished = { $ne: false };
       const studentCollegeId = req.user.college?._id || req.user.college;
-      if (studentCollegeId) {
-        query.$or = [{ college: studentCollegeId }, { colleges: studentCollegeId }];
-      }
+      query.$or = studentVisibilityConditions(studentCollegeId);
     } else if (req.user.role === 'recruiter') {
       // Recruiters only see drives belonging to their own company
       const companyId = req.user.company?._id || req.user.company;
@@ -215,9 +294,16 @@ const getDrives = async (req, res, next) => {
 
     // Search by role or location
     if (search && search.trim() !== '') {
-      query.$or = [
-        { role: { $regex: search.trim(), $options: 'i' } },
-        { location: { $regex: search.trim(), $options: 'i' } },
+      // Combine with $and so the college/audience scope set above is never overwritten
+      const term = search.trim().slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      query.$and = [
+        ...(query.$and || []),
+        {
+          $or: [
+            { role: { $regex: term, $options: 'i' } },
+            { location: { $regex: term, $options: 'i' } },
+          ],
+        },
       ];
     }
 
@@ -296,12 +382,7 @@ const getEligibleDrives = async (req, res, next) => {
       allowedBranches: student.branch.toUpperCase(),
     };
 
-    if (studentCollegeId) {
-      eligibleQuery.$or = [
-        { college: studentCollegeId },
-        { colleges: studentCollegeId },
-      ];
-    }
+    eligibleQuery.$or = studentVisibilityConditions(studentCollegeId);
 
     const drives = await Drive.find(eligibleQuery)
       .populate('company')
@@ -415,7 +496,7 @@ const getDriveById = async (req, res, next) => {
         }
       } else if (req.user.role === 'student') {
         const studentCollegeId = (req.student?.college?._id || req.student?.college || req.user.college?._id || req.user.college)?.toString();
-        if (!studentCollegeId || !driveCollegeIds.includes(studentCollegeId)) {
+        if (!canStudentSeeDrive(drive, studentCollegeId)) {
           return res.status(403).json({
             success: false,
             message: 'Not authorized to view drives from another college',
@@ -952,6 +1033,7 @@ const getDriveApplicantAnalytics = async (req, res, next) => {
 };
 
 module.exports = {
+  createOpenDrive,
   createDrive,
   getDrives,
   getEligibleDrives,
