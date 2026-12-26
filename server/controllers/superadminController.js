@@ -52,16 +52,16 @@ const getPlatformOverview = async (req, res, next) => {
 
     // Fetch recent pending approvals (colleges, analysts, and accounts)
     const [recentPendingColleges, recentPendingAnalysts, recentPendingAccounts] = await Promise.all([
-      College.find({ status: 'pending' }).sort({ createdAt: -1 }).limit(5).lean(),
+      College.find({ status: 'pending' }).sort({ createdAt: 1 }).limit(5).lean(),
       User.find({ role: 'analyst', isApproved: false })
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: 1 })
         .select('_id name email organisation designation createdAt')
         .limit(5)
         .lean(),
       User.find({ isApproved: false, role: { $in: ['tpo', 'student', 'recruiter'] } })
         .populate('college', 'name code')
         .populate('company', 'name industry')
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: 1 })
         .select('_id name email role college company createdAt')
         .limit(5)
         .lean(),

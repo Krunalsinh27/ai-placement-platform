@@ -7,19 +7,16 @@ import {
   Briefcase,
   CheckCircle2,
   TrendingUp,
-  ShieldAlert,
-  Clock,
-  ArrowRight,
-  Check,
-  X,
-  ExternalLink,
   UserCheck,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { confirmAction } from '../../utils/confirmStore';
+import ApprovalsQueue from '../../components/superadmin/ApprovalsQueue';
 
 const SuperadminDashboard = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [busyKey, setBusyKey] = useState(null);
 
   const fetchOverview = async () => {
     setLoading(true);
@@ -39,33 +36,49 @@ const SuperadminDashboard = () => {
     fetchOverview();
   }, []);
 
-  const handleApproveCollege = async (collegeId) => {
+  const handleApprove = async (row) => {
+    setBusyKey(row.key);
     try {
-      await api.put(`/superadmin/colleges/${collegeId}/status`, { status: 'approved' });
-      toast.success('College approved successfully!');
+      if (row.kind === 'college') {
+        await api.put(`/superadmin/colleges/${row.id}/status`, { status: 'approved' });
+      } else if (row.kind === 'analyst') {
+        await api.put(`/superadmin/analysts/${row.id}/status`, { status: 'approved' });
+      } else {
+        await api.put(`/superadmin/pending-accounts/${row.id}/approve`);
+      }
+      toast.success(`${row.name} approved`);
       fetchOverview();
     } catch (err) {
-      toast.error('Failed to approve college');
+      toast.error(err.response?.data?.message || `Failed to approve ${row.name}`);
+    } finally {
+      setBusyKey(null);
     }
   };
 
-  const handleApproveAnalyst = async (analystId) => {
+  const handleReject = async (row) => {
+    const isCollege = row.kind === 'college';
+    const ok = await confirmAction({
+      title: isCollege ? 'Reject college' : 'Reject registration',
+      message: isCollege
+        ? `Reject ${row.name}? The college will be marked as rejected.`
+        : `Reject and remove the registration for ${row.name}? This deletes the pending account.`,
+      confirmLabel: isCollege ? 'Reject college' : 'Reject and remove',
+      tone: 'danger',
+    });
+    if (!ok) return;
+    setBusyKey(row.key);
     try {
-      await api.put(`/superadmin/analysts/${analystId}/status`, { status: 'approved' });
-      toast.success('Analyst approved successfully!');
+      if (isCollege) {
+        await api.put(`/superadmin/colleges/${row.id}/status`, { status: 'rejected' });
+      } else {
+        await api.put(`/superadmin/pending-accounts/${row.id}/reject`);
+      }
+      toast.success(`${row.name} rejected`);
       fetchOverview();
     } catch (err) {
-      toast.error('Failed to approve analyst');
-    }
-  };
-
-  const handleApproveAccount = async (accountId) => {
-    try {
-      await api.put(`/superadmin/pending-accounts/${accountId}/approve`);
-      toast.success('Account approved successfully!');
-      fetchOverview();
-    } catch (err) {
-      toast.error('Failed to approve account');
+      toast.error(err.response?.data?.message || `Failed to reject ${row.name}`);
+    } finally {
+      setBusyKey(null);
     }
   };
 
@@ -169,171 +182,14 @@ const SuperadminDashboard = () => {
         </Link>
       </div>
 
-      {/* Pending Action Panels */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Pending Colleges */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-amber-600" />
-              <h2 className="text-sm font-bold text-slate-900">
-                Pending College Approvals ({data?.totals?.colleges?.pending ?? 0})
-              </h2>
-            </div>
-            <Link
-              to="/superadmin/colleges"
-              className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-0.5"
-            >
-              <span>Manage Colleges</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="divide-y divide-slate-100">
-            {data?.recentPending?.colleges?.length === 0 ? (
-              <p className="text-xs text-slate-400 py-6 text-center">
-                No colleges currently pending approval.
-              </p>
-            ) : (
-              data?.recentPending?.colleges?.map((c) => (
-                <div key={c._id} className="py-3 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-800 truncate">{c.name}</p>
-                    <p className="text-[11px] text-slate-500">
-                      Code: <strong className="font-mono">{c.code}</strong> • {c.city}, {c.state}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      onClick={() => handleApproveCollege(c._id)}
-                      className="px-2.5 py-1 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors cursor-pointer"
-                    >
-                      Approve
-                    </button>
-                    <Link
-                      to="/superadmin/colleges"
-                      className="px-2.5 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors"
-                    >
-                      Review
-                    </Link>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-
-        {/* Pending Analysts */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-amber-600" />
-              <h2 className="text-sm font-bold text-slate-900">
-                Pending Analyst Registrations ({data?.pendingCounts?.analysts ?? 0})
-              </h2>
-            </div>
-            <Link
-              to="/superadmin/analysts"
-              className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-0.5"
-            >
-              <span>View All Analysts</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="divide-y divide-slate-100">
-            {data?.recentPending?.analysts?.length === 0 ? (
-              <p className="text-xs text-slate-400 py-6 text-center">
-                No analyst registrations pending approval.
-              </p>
-            ) : (
-              data?.recentPending?.analysts?.map((a) => (
-                <div key={a._id} className="py-3 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-800 truncate">{a.name}</p>
-                    <p className="text-[11px] text-slate-500 truncate">
-                      {a.organisation} • {a.designation || 'Analyst'}
-                    </p>
-                    <span className="text-[10px] text-slate-400">{a.email}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      onClick={() => handleApproveAnalyst(a._id)}
-                      className="px-2.5 py-1 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors cursor-pointer"
-                    >
-                      Approve
-                    </button>
-                    <Link
-                      to="/superadmin/analysts"
-                      className="px-2.5 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors"
-                    >
-                      Details
-                    </Link>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-
-        {/* Pending TPO & Student Accounts Panel */}
-        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <UserCheck className="w-4 h-4 text-amber-600" />
-              <h2 className="text-sm font-bold text-slate-900">
-                Pending Accounts ({data?.pendingCounts?.accounts ?? 0})
-              </h2>
-            </div>
-            <Link
-              to="/superadmin/pending-accounts"
-              className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-0.5"
-            >
-              <span>Manage Accounts</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="divide-y divide-slate-100">
-            {data?.recentPending?.accounts?.length === 0 ? (
-              <p className="text-xs text-slate-400 py-6 text-center">
-                No TPO or student accounts awaiting approval.
-              </p>
-            ) : (
-              data?.recentPending?.accounts?.map((acc) => (
-                <div key={acc._id} className="py-3 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-xs font-bold text-slate-800 truncate">{acc.name}</p>
-                      <span className={`text-[9px] uppercase px-1.5 py-0.2 rounded-md font-bold ${acc.role === 'tpo' ? 'bg-purple-100 text-purple-700' : 'bg-brand-100 text-brand-700'}`}>
-                        {acc.role}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 truncate">
-                      {acc.college?.name || 'Unassigned College'}
-                    </p>
-                    <span className="text-[10px] text-slate-400">{acc.email}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      onClick={() => handleApproveAccount(acc._id)}
-                      className="px-2.5 py-1 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors cursor-pointer"
-                    >
-                      Approve
-                    </button>
-                    <Link
-                      to="/superadmin/pending-accounts"
-                      className="px-2.5 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors"
-                    >
-                      Review
-                    </Link>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      </div>
+      {/* Approvals queue: colleges, analysts and accounts in one list */}
+      <ApprovalsQueue
+        data={data}
+        loading={loading}
+        busyKey={busyKey}
+        onApprove={handleApprove}
+        onReject={handleReject}
+      />
     </div>
   );
 };

@@ -118,7 +118,7 @@ const SuperadminPendingAccounts = () => {
             </span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Superadmin centralized override to review and manage pending TPO and Student accounts across all institutions.
+            Superadmin centralized override to review and manage pending TPO, student and recruiter accounts across all institutions.
           </p>
         </div>
 
@@ -207,7 +207,7 @@ const SuperadminPendingAccounts = () => {
             <p className="text-slate-400 max-w-sm mx-auto">
               {search
                 ? 'Try adjusting your search criteria or clear the filter.'
-                : 'All TPO and student registration requests have been approved or reviewed.'}
+                : 'All registration requests have been approved or reviewed.'}
             </p>
           </div>
         ) : (
