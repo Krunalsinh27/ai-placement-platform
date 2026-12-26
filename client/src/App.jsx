@@ -76,6 +76,7 @@ const SuperadminDashboard = React.lazy(() => import('./pages/superadmin/Superadm
 const SuperadminAnalysts = React.lazy(() => import('./pages/superadmin/SuperadminAnalysts'));
 const SuperadminColleges = React.lazy(() => import('./pages/superadmin/SuperadminColleges'));
 const SuperadminCompanies = React.lazy(() => import('./pages/superadmin/SuperadminCompanies'));
+const PostOpenDrive = React.lazy(() => import('./pages/recruiter/PostOpenDrive'));
 const SuperadminOpenDrives = React.lazy(() => import('./pages/superadmin/SuperadminOpenDrives'));
 const SuperadminPendingAccounts = React.lazy(() => import('./pages/superadmin/SuperadminPendingAccounts'));
 const AiDashboard = React.lazy(() => import('./pages/superadmin/AiDashboard'));
@@ -225,6 +226,7 @@ function App() {
             <Route path="drives/:id/pipeline" element={<DrivePipeline />} />
             <Route path="requirements" element={<ManageRequirements />} />
             <Route path="drive-requests" element={<ManageRecruiterDriveRequests />} />
+            <Route path="open-hiring" element={<PostOpenDrive />} />
             <Route path="assistant" element={<TpoAssistant />} />
             <Route path="profile" element={<CompanyProfile />} />
           </Route>
