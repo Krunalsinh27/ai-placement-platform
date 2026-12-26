@@ -23,6 +23,7 @@ import {
 } from 'recharts';
 import toast from 'react-hot-toast';
 import { PrivacyBadge, PrivacyFootnote } from '../../components/common/PrivacyBadge';
+import CompareMatrix from '../../components/analyst/CompareMatrix';
 
 const AnalystCompare = () => {
   const [collegesList, setCollegesList] = useState([]);
@@ -174,7 +175,9 @@ const AnalystCompare = () => {
         </div>
       </div>
 
-      {/* Side-by-Side Cards */}
+      {comparison.length > 0 && <CompareMatrix colleges={comparison} />}
+
+      {/* College cards: identity and branch breakdown */}
       {selectedIds.length === 0 ? (
         <div className="bg-white p-12 rounded-xl border border-slate-200 text-center text-slate-400">
           <GitCompare className="w-8 h-8 mx-auto mb-2 text-slate-300" />
@@ -212,46 +215,6 @@ const AnalystCompare = () => {
                 >
                   <X className="w-4 h-4" />
                 </button>
-              </div>
-
-              {/* Metric stats list */}
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-2.5 rounded-xl bg-slate-50">
-                  <span className="text-[10px] text-slate-500 block">Total Cohort</span>
-                  <span className="font-bold text-slate-800 text-sm">
-                    {renderMetric(c.students)}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50">
-                  <span className="text-[10px] text-slate-500 block">Placed (Unique)</span>
-                  <span className="font-bold text-emerald-600 text-sm">
-                    {renderMetric(c.placed)}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50">
-                  <span className="text-[10px] text-slate-500 block">Placement Rate</span>
-                  <span className="font-bold text-slate-800 text-sm">
-                    {renderMetric(c.placementPercentage, '%')}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50">
-                  <span className="text-[10px] text-slate-500 block">Avg Package</span>
-                  <span className="font-bold text-brand-600 text-sm">
-                    {c.averagePackage ? `${c.averagePackage} LPA` : renderMetric(c.averagePackage)}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50">
-                  <span className="text-[10px] text-slate-500 block">Max Package</span>
-                  <span className="font-bold text-slate-800 text-sm">
-                    {c.highestPackage ? `${c.highestPackage} LPA` : renderMetric(c.highestPackage)}
-                  </span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50">
-                  <span className="text-[10px] text-slate-500 block">Median Package</span>
-                  <span className="font-bold text-slate-800 text-sm">
-                    {c.medianPackage ? `${c.medianPackage} LPA` : renderMetric(c.medianPackage)}
-                  </span>
-                </div>
               </div>
 
               {/* Branch Snapshot */}
