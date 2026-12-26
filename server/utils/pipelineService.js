@@ -165,7 +165,7 @@ const initializeDriveRoundsAndRound1 = async (driveId) => {
         const studentDoc = await Student.findById(app.student).populate('user');
         if (studentDoc?.user?._id) {
           notifyUser(studentDoc.user._id, 'round_scheduled', {
-            collegeId: drive.college,
+            collegeId: drive.college || studentDoc.college,
             companyName: drive.company?.name || 'Recruiter',
             role: drive.role,
             roundName: round1.name,
