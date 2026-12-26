@@ -201,7 +201,7 @@ const createOpenDrive = async (req, res, next) => {
 
     const applyDeadline = getEndOfDayIST(lastDateToApply);
     const driveDateValue = parseISTDateTime(driveDate);
-    if (!applyDeadline || !driveDateValue) {
+    if (!applyDeadline || !driveDateValue || Number.isNaN(driveDateValue.getTime())) {
       return res.status(400).json({ success: false, message: 'Last date to apply and drive date are required' });
     }
     if (new Date() > applyDeadline) {
@@ -1061,6 +1061,22 @@ const getDriveApplicantAnalytics = async (req, res, next) => {
 };
 
 /**
+ * @desc    Tells the recruiter UI whether open hiring is available for this account
+ * @route   GET /api/drives/open/status
+ * @access  Private (Recruiter)
+ */
+const getOpenDriveStatus = async (req, res, next) => {
+  try {
+    const enabled = process.env.ENABLE_OPEN_DRIVES === 'true';
+    const companyId = req.user.company?._id || req.user.company;
+    const company = enabled && companyId ? await Company.findById(companyId).select('verified') : null;
+    res.status(200).json({ success: true, enabled, companyVerified: Boolean(company?.verified) });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * @desc    Student reports an open drive; enough distinct reports hide it for review
  * @route   POST /api/drives/:id/report
  * @access  Private (Student)
@@ -1155,6 +1171,7 @@ const reviewOpenDrive = async (req, res, next) => {
 
 module.exports = {
   createOpenDrive,
+  getOpenDriveStatus,
   reportDrive,
   getModerationQueue,
   reviewOpenDrive,

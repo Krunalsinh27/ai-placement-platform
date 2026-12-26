@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import api from '../../services/api';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { isRecruiterPipelineActive } from '../../utils/navigationHelper';
@@ -14,12 +15,21 @@ import {
   CalendarCheck,
   GitBranch,
   Sparkles,
+  Globe2,
 } from 'lucide-react';
 
 const RecruiterSidebar = ({ isOpen, onClose }) => {
   const { user } = useAuth();
   const location = useLocation();
   const company = user?.company;
+  const [openHiring, setOpenHiring] = useState(false);
+
+  // Show the Open hiring link only when the platform has switched it on
+  useEffect(() => {
+    let alive = true;
+    api.get('/drives/open/status').then((r) => { if (alive) setOpenHiring(Boolean(r.data?.enabled)); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const isLinkActive = (path, defaultActive) => {
     if (path === '/recruiter/pipeline') {
@@ -32,6 +42,7 @@ const RecruiterSidebar = ({ isOpen, onClose }) => {
     { name: 'Dashboard', path: '/recruiter/dashboard', icon: LayoutDashboard },
     { name: 'Job Requirements', path: '/recruiter/requirements', icon: Briefcase },
     { name: 'Drive Requests', path: '/recruiter/drive-requests', icon: CalendarCheck },
+    ...(openHiring ? [{ name: 'Open Hiring', path: '/recruiter/open-hiring', icon: Globe2 }] : []),
     { name: 'Drive Pipeline', path: '/recruiter/pipeline', icon: GitBranch },
     { name: 'Ask AI', path: '/recruiter/assistant', icon: Sparkles },
     { name: 'Company Profile', path: '/recruiter/profile', icon: Building2 },
