@@ -21,6 +21,8 @@ import {
   Layers,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import ActiveDrives from '../../components/recruitment/ActiveDrives';
+import { groupDrives, driveCounts } from '../../utils/recruiterDrives';
 
 const RecruiterDashboard = () => {
   const { user } = useAuth();
@@ -70,8 +72,8 @@ const RecruiterDashboard = () => {
     );
   }
 
-  const openDrives = drives.filter((d) => d.status === 'open');
-  const closedDrives = drives.filter((d) => d.status === 'closed');
+  const groups = groupDrives(drives);
+  const counts = driveCounts(drives);
   const publishedReqs = requirements.filter((r) => r.status === 'published');
   const draftReqs = requirements.filter((r) => r.status === 'draft');
   const totalOpenings = requirements.reduce((acc, r) => acc + (Number(r.openings) || 0), 0);
@@ -196,7 +198,7 @@ const RecruiterDashboard = () => {
         <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Campus Drives
+              Drives
             </span>
             <div className="w-8 h-8 rounded-lg bg-sky-100 flex items-center justify-center text-sky-700">
               <Briefcase className="w-4 h-4" />
@@ -206,7 +208,7 @@ const RecruiterDashboard = () => {
             {drives.length}
           </span>
           <span className="text-[11px] text-slate-500 block mt-1">
-            {openDrives.length} active campus drives
+            {counts.active} active · {counts.open} open hiring · {counts.campus} campus
           </span>
         </div>
 
@@ -229,13 +231,15 @@ const RecruiterDashboard = () => {
         </div>
       </div>
 
+      <ActiveDrives groups={groups} />
+
       {/* Job Requirements Section */}
       <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <FileText className="w-4 h-4 text-brand-600" />
-              <span>Active Job Requirements</span>
+              <span>Job Requirements</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Role profiles, eligibility criteria, and hiring pipelines
@@ -318,22 +322,22 @@ const RecruiterDashboard = () => {
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                Company Recruitment Drives
+                Past drives
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Campus recruitment drives registered under {company?.name}
+                Finished drives for {company?.name}. Active ones are shown above.
               </p>
             </div>
           </div>
 
-          {drives.length === 0 ? (
+          {groups.past.length === 0 ? (
             <div className="text-center py-12 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
               <Briefcase className="w-10 h-10 text-slate-400 mx-auto mb-2" />
               <p className="text-sm font-semibold text-slate-700">
-                No drives listed yet
+                No past drives yet
               </p>
               <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-                Collaborate with the college Training & Placement Officers to schedule placement drives.
+                Finished drives will be listed here.
               </p>
             </div>
           ) : (
@@ -350,7 +354,7 @@ const RecruiterDashboard = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {drives.map((d) => (
+                  {groups.past.map((d) => (
                     <tr key={d._id} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-3 px-3 font-semibold text-slate-800">
                         {d.role}
