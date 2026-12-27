@@ -36,6 +36,7 @@ const testSuites = [
   { name: 'test:open-drive-guard', file: 'tests/testOpenDriveGuard.js' },
   { name: 'test:placement-source', file: 'tests/testPlacementSource.js' },
   { name: 'test:round-plan', file: 'tests/testRoundPlan.js' },
+  { name: 'test:off-campus', file: 'tests/testOffCampusActivity.js' },
   { name: 'test:cutoff', file: 'tests/testCutoff.js' },
   { name: 'test:reports', file: 'tests/testReports.js' },
   { name: 'test:ai', file: 'tests/testAiFeatures.js' },

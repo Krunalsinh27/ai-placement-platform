@@ -1,4 +1,5 @@
 import React from 'react';
+import OpenDriveBadge from '../common/OpenDriveBadge';
 import { CheckCircle2, Clock, ExternalLink, Flag, Lightbulb, MapPin } from 'lucide-react';
 import { formatISTDate } from '../../utils/dateTime';
 import { daysLeft, deadlineTag, matchTone, requirementsLine } from '../../utils/driveList';
@@ -36,9 +37,7 @@ export default function DriveRow({ drive, applied, applying, onApply, onBridgeGa
             </div>
             <p className="text-sm text-slate-700 truncate">{drive.role}</p>
             {drive.audience === 'all_students' && (
-              <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">
-                Open to all colleges
-              </span>
+              <OpenDriveBadge className="mt-0.5" />
             )}
             {drive.company?.industry && <p className="text-[11px] text-slate-400 truncate">{drive.company.industry}</p>}
           </div>

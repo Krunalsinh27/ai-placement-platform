@@ -17,7 +17,7 @@ import toast from 'react-hot-toast';
 import StudioPreview from './resume-studio/components/StudioPreview';
 import DriveRow from '../../components/drives/DriveRow';
 import { confirmAction } from '../../utils/confirmStore';
-import { DRIVE_FILTERS, driveFilterCounts, matchesDriveFilter, matchesDriveSearch } from '../../utils/driveList';
+import { visibleDriveFilters, driveFilterCounts, matchesDriveFilter, matchesDriveSearch } from '../../utils/driveList';
 
 const EligibleDrives = () => {
   const [loading, setLoading] = useState(true);
@@ -219,7 +219,7 @@ const EligibleDrives = () => {
       ) : (
         <section className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex flex-wrap items-center gap-2">
-            {DRIVE_FILTERS.map((f) => {
+            {visibleDriveFilters(drives).map((f) => {
               const on = filter === f.key;
               return (
                 <button

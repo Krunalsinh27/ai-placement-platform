@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ChevronDown, ExternalLink, Video, X } from 'lucide-react';
 import RoundTimelineDetails from '../../pages/student/RoundTimelineDetails';
+import OpenDriveBadge from '../common/OpenDriveBadge';
+import { isOpenItem } from '../../utils/driveSource';
 import { formatISTDate, formatISTDateTime, formatISTTime } from '../../utils/dateTime';
 import {
   canJoinSlot,
@@ -234,6 +236,12 @@ export default function ApplicationPanel({
           {app.drive?.role}
           {pkg != null && pkg !== '' ? ` · ${pkg} LPA` : ''} · Applied {formatISTDate(app.appliedOn)}
         </p>
+        {isOpenItem(app) && (
+          <p className="mt-2 text-[11px] text-slate-500 flex items-start gap-2">
+            <OpenDriveBadge className="shrink-0" />
+            <span>The company runs this hiring for students of any college. Your college officer can see that you applied.</span>
+          </p>
+        )}
       </div>
 
       <div className="p-5 space-y-5">

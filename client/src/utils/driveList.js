@@ -5,7 +5,15 @@ export const DRIVE_FILTERS = [
   { key: 'top', label: 'Top match (80%+)' },
   { key: 'closing', label: 'Closing soon' },
   { key: 'open', label: 'Not applied yet' },
+  { key: 'mycollege', label: 'From my college' },
+  { key: 'alldrives', label: 'Open to all colleges' },
 ];
+
+// The two source filters only make sense when the list has at least one open drive.
+export function visibleDriveFilters(drives = []) {
+  const hasOpen = drives.some((d) => d.audience === 'all_students');
+  return DRIVE_FILTERS.filter((f) => hasOpen || !['mycollege', 'alldrives'].includes(f.key));
+}
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -46,6 +54,10 @@ export function matchesDriveFilter(drive, key, { appliedIds = new Set(), now = D
     }
     case 'open':
       return !appliedIds.has(drive._id) && !drive.applicationsClosed;
+    case 'mycollege':
+      return drive.audience !== 'all_students';
+    case 'alldrives':
+      return drive.audience === 'all_students';
     default:
       return true;
   }

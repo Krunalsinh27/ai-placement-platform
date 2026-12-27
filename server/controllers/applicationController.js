@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const { Application, Drive, Student, Placement, Resume, ResumeVersion, CoverLetter, Round, RoundParticipant } = require('../models');
 const { summarizeRounds } = require('../services/applicationProgress');
 const { canStudentSeeDrive, applicationSource } = require('../services/driveAudience');
+const { summariseOffCampus } = require('../services/offCampusActivity');
 const {
   notifyNewApplicant,
   notifyApplicationStatusChange,
@@ -1050,8 +1051,45 @@ const exportDriveApplicationsPdf = async (req, res, next) => {
   }
 };
 
+/**
+ * @desc    A college's students who applied to open (off-campus) drives
+ * @route   GET /api/applications/off-campus
+ * @access  Private (TPO / admin of that college)
+ */
+const getCollegeOffCampusApplications = async (req, res, next) => {
+  try {
+    const collegeId = req.user.college?._id || req.user.college;
+    if (!collegeId) {
+      return res.status(400).json({ success: false, message: 'Your account is not linked to a college.' });
+    }
+    const students = await Student.find({ college: collegeId }).select('_id');
+    const applications = await Application.find({
+      source: 'off-campus',
+      student: { $in: students.map((s) => s._id) },
+    })
+      .populate({
+        path: 'student',
+        select: 'enrollmentNo branch user',
+        populate: { path: 'user', select: 'name' },
+      })
+      .populate({
+        path: 'drive',
+        select: 'role packageLpa location company lastDateToApply',
+        populate: { path: 'company', select: 'name' },
+      })
+      .sort({ createdAt: -1 })
+      .limit(500)
+      .lean();
+
+    res.status(200).json({ success: true, summary: summariseOffCampus(applications), applications });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   applyToDrive,
+  getCollegeOffCampusApplications,
   getMyApplications,
   getDriveApplications,
   updateApplicationStatus,

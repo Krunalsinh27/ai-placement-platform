@@ -1,5 +1,7 @@
 import React from 'react';
 import ProgressDots from './ProgressDots';
+import OpenDriveBadge from '../common/OpenDriveBadge';
+import { isOpenItem } from '../../utils/driveSource';
 import { STATUS_BADGES, progressNote } from '../../utils/applicationTracker';
 
 export default function ApplicationRow({ app, selected, onSelect }) {
@@ -25,6 +27,7 @@ export default function ApplicationRow({ app, selected, onSelect }) {
           <div className="min-w-0">
             <p className="font-bold text-slate-900 text-sm truncate">{company}</p>
             <p className="text-xs text-slate-500 truncate">{app.drive?.role || 'Role'}</p>
+            {isOpenItem(app) && <OpenDriveBadge className="mt-0.5" />}
             <p className="text-[11px] text-slate-400">
               {app.drive?.location || 'Campus / Virtual'}
               {pkg != null && pkg !== '' && (

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import OpenDriveBadge from '../../components/common/OpenDriveBadge';
+import { isOpenItem } from '../../utils/driveSource';
 import api from '../../services/api';
 import { Award, Building2, Calendar, DollarSign, CheckCircle, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -86,7 +88,10 @@ const MyPlacements = () => {
                 <div className="p-4 bg-slate-50 rounded-xl space-y-2 text-xs">
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Designation / Role:</span>
-                    <span className="font-bold text-slate-800">{placement.drive?.role || 'Software Engineer'}</span>
+                    <span className="font-bold text-slate-800 inline-flex items-center gap-2">
+                      {placement.drive?.role || 'Software Engineer'}
+                      {isOpenItem(placement) && <OpenDriveBadge label="Off-campus" />}
+                    </span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-500">Offered CTC Package:</span>
