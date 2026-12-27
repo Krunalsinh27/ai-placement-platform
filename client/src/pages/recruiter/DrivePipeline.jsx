@@ -51,6 +51,8 @@ import { validateTestWindow, isMissingTestWindow } from '../../utils/recruiterPi
 import RankedApplicantsView from '../../components/recruitment/RankedApplicantsView';
 import PipelineBoard from '../../components/recruitment/PipelineBoard';
 import { confirmAction } from '../../utils/confirmStore';
+import RoundGuide from '../../components/recruitment/RoundGuide';
+import { getRoundGuide } from '../../utils/roundGuide';
 
 const DrivePipeline = () => {
   const { id } = useParams();
@@ -1207,6 +1209,49 @@ const DrivePipeline = () => {
     }
   };
 
+  // Opens the Round Settings modal filled with the current round's saved values
+  const openRoundSettings = () => {
+    if (!currentRound) return;
+    setSettingsForm({
+      name: currentRound.name || '',
+      type: currentRound.type || 'technical',
+      deliveryMode: currentRound.deliveryMode || (currentRound.mode === 'online' ? 'online_external' : (currentRound.mode === 'offline' ? 'offline_campus' : '')),
+      mode: currentRound.mode || '',
+      date: toISTInputValue(currentRound.date, { dateOnly: true }),
+      testWindowStart: toISTInputValue(currentRound.testWindowStart),
+      testWindowEnd: toISTInputValue(currentRound.testWindowEnd),
+      reportByTime: currentRound.reportByTime || '',
+      durationMinutes: currentRound.durationMinutes ?? '',
+      venueOrLink: currentRound.venueOrLink || '',
+      instructions: currentRound.instructions || '',
+      cutoffScore: currentRound.cutoffScore ?? '',
+      shuffleQuestions: currentRound.shuffleQuestions ?? true,
+      shuffleOptions: currentRound.shuffleOptions ?? false,
+      negativeMarking: currentRound.negativeMarking ?? false,
+      showScoreToStudents: currentRound.showScoreToStudents ?? false,
+    });
+    setRoundSettingsModalOpen(true);
+  };
+
+  const roundGuide = currentRound
+    ? getRoundGuide({
+        round: currentRound,
+        participants: currentRound.participants,
+        questionCount: questionStats.questionCount || currentRound.questionCount || 0,
+      })
+    : null;
+
+  const handleRoundGuideAction = (action) => {
+    if (action === 'settings') return openRoundSettings();
+    if (action === 'publish') return handlePublishClick();
+    if (action === 'work') {
+      if (isInterviewRound) setRoundViewMode('roster');
+      // wait a tick so the roster has rendered before scrolling to it
+      return setTimeout(() => document.getElementById('round-work')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+    return undefined;
+  };
+
   // Open Round Announcement Modal & Fetch Preview
   const handleOpenAnnouncementModal = async () => {
     if (!currentRound) return;
@@ -1806,6 +1851,8 @@ const DrivePipeline = () => {
                 </div>
               )}
 
+              <RoundGuide guide={roundGuide} onAction={handleRoundGuideAction} />
+
               {/* Round Summary Card & Action Bar */}
               <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -1852,27 +1899,7 @@ const DrivePipeline = () => {
                     )}
 
                     <button
-                      onClick={() => {
-                        setSettingsForm({
-                          name: currentRound.name || '',
-                          type: currentRound.type || 'technical',
-                          deliveryMode: currentRound.deliveryMode || (currentRound.mode === 'online' ? 'online_external' : (currentRound.mode === 'offline' ? 'offline_campus' : '')),
-                          mode: currentRound.mode || '',
-                          date: toISTInputValue(currentRound.date, { dateOnly: true }),
-                          testWindowStart: toISTInputValue(currentRound.testWindowStart),
-                          testWindowEnd: toISTInputValue(currentRound.testWindowEnd),
-                          reportByTime: currentRound.reportByTime || '',
-                          durationMinutes: currentRound.durationMinutes ?? '',
-                          venueOrLink: currentRound.venueOrLink || '',
-                          instructions: currentRound.instructions || '',
-                          cutoffScore: currentRound.cutoffScore ?? '',
-                          shuffleQuestions: currentRound.shuffleQuestions ?? true,
-                          shuffleOptions: currentRound.shuffleOptions ?? false,
-                          negativeMarking: currentRound.negativeMarking ?? false,
-                          showScoreToStudents: currentRound.showScoreToStudents ?? false,
-                        });
-                        setRoundSettingsModalOpen(true);
-                      }}
+                      onClick={openRoundSettings}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
                     >
                       <Settings className="w-3.5 h-3.5 text-slate-600" />
@@ -2024,6 +2051,8 @@ const DrivePipeline = () => {
                   )}
                 </div>
               )}
+
+              <div id="round-work" className="scroll-mt-24" />
 
               {/* BRANCH 1: INTERVIEW CONDUCT (LIVE QUEUE) */}
               {isInterviewRound && roundViewMode === 'conduct' ? (
