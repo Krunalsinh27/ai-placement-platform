@@ -465,6 +465,8 @@ const updateBulkAttendance = async (req, res, next) => {
     }
 
     const { attendanceList } = req.body;
+    // The simple round screen has no batch step, so it asks to skip the batch rule.
+    const allowUnbatched = req.body.allowUnbatched === true;
     if (!Array.isArray(attendanceList) || attendanceList.length === 0) {
       return res.status(400).json({ success: false, message: 'attendanceList array is required' });
     }
@@ -478,7 +480,7 @@ const updateBulkAttendance = async (req, res, next) => {
       if (!pDoc) continue;
 
       // Candidate must have a batch assigned before being marked present
-      if (attendance === 'present' && !pDoc.batch) {
+      if (attendance === 'present' && !pDoc.batch && !allowUnbatched) {
         return res.status(400).json({
           success: false,
           message: 'Cannot mark candidate as present without an assigned batch slot. Please assign candidates to batches first.',
