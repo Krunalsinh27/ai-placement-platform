@@ -46,3 +46,58 @@ describe('openDriveState', () => {
     expect(openDriveState({ status: 'open' }).label).toBe('Live');
   });
 });
+
+import { validateStep, WIZARD_STEPS } from './openDriveForm';
+import { presetRounds, addRound, removeRound, moveRound, renameRound, matchingPreset, validateRoundPlan, MAX_ROUNDS, PRESETS } from './roundPlan';
+
+describe('wizard steps', () => {
+  it('only reports errors for the current step', () => {
+    const empty = emptyOpenDriveForm();
+    expect(Object.keys(validateStep(0, empty, now)).sort()).toEqual(['location', 'packageLpa', 'role']);
+    expect(Object.keys(validateStep(1, empty, now)).sort()).toEqual(['allowedBranches', 'driveDate', 'lastDateToApply']);
+    expect(validateStep(2, empty, now)).toEqual({});
+    expect(WIZARD_STEPS.map((s) => s.label)).toEqual(['The job', 'Who and when', 'Rounds']);
+  });
+  it('rounds step needs at least one named round', () => {
+    const f = { ...ok(), roundPlan: [] };
+    expect(validateStep(2, f, now).roundPlan).toMatch(/at least one/);
+    expect(validateStep(2, { ...f, roundPlan: [{ name: ' ', type: 'hr', deliveryMode: 'online_external' }] }, now).roundPlan).toMatch(/needs a name/);
+  });
+  it('payload carries the round plan', () => {
+    expect(toOpenDrivePayload(ok()).roundPlan.map((r) => r.type)).toEqual(['aptitude', 'technical', 'hr']);
+  });
+});
+
+describe('round plan helpers', () => {
+  it('presets are copies, so editing one never changes the preset', () => {
+    const a = presetRounds('standard');
+    a[0].name = 'Changed';
+    expect(presetRounds('standard')[0].name).toBe('Online Assessment');
+    expect(presetRounds('nope')).toEqual([]);
+  });
+  it('detects when the plan still matches a preset', () => {
+    expect(matchingPreset(presetRounds('quick'))).toBe('quick');
+    expect(matchingPreset(addRound(presetRounds('quick'), 'gd'))).toBeNull();
+    expect(PRESETS.length).toBe(4);
+  });
+  it('adds, removes, moves and renames rounds without mutating', () => {
+    const base = presetRounds('quick');
+    const added = addRound(base, 'test');
+    expect(added.length).toBe(3);
+    expect(base.length).toBe(2);
+    expect(removeRound(added, 0).map((r) => r.name)).toEqual(['HR Interview', 'Online Assessment']);
+    expect(moveRound(base, 0, 1).map((r) => r.name)).toEqual(['HR Interview', 'Technical Interview']);
+    expect(moveRound(base, 0, -1)).toBe(base);
+    expect(renameRound(base, 1, 'Final Round')[1].name).toBe('Final Round');
+    expect(base[1].name).toBe('HR Interview');
+  });
+  it('stops at the maximum number of rounds', () => {
+    let plan = [];
+    for (let i = 0; i < MAX_ROUNDS + 2; i += 1) plan = addRound(plan, 'hr');
+    expect(plan.length).toBe(MAX_ROUNDS);
+  });
+  it('validateRoundPlan explains problems', () => {
+    expect(validateRoundPlan([])).toMatch(/at least one/);
+    expect(validateRoundPlan(presetRounds('quick'))).toBe('');
+  });
+});

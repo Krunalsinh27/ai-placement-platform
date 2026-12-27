@@ -12,6 +12,7 @@ const {
 } = require('../models');
 const { createNotification, notifyUser } = require('./notificationService');
 const { parseISTDateTime } = require('./dateTime');
+const { roundDocsFromPlan } = require('../services/roundPlan');
 
 /**
  * Calculate the exact end of day in India Standard Time (IST, UTC+05:30)
@@ -118,12 +119,16 @@ const initializeDriveRoundsAndRound1 = async (driveId) => {
   // 1. Create default rounds if none exist for this drive
   let existingRounds = await Round.find({ drive: driveId }).sort({ order: 1 });
   if (existingRounds.length === 0) {
+    // A plan picked by the recruiter when posting wins; otherwise use the requirement's rounds or the defaults
+    const planned = Array.isArray(drive.roundPlan) ? drive.roundPlan.map((r) => ({ name: r.name, type: r.type, deliveryMode: r.deliveryMode })) : [];
     const rawRounds =
       drive.jobRequirement?.selectionRounds && drive.jobRequirement.selectionRounds.length > 0
         ? drive.jobRequirement.selectionRounds
         : ['Online Assessment', 'Technical Interview', 'HR Interview'];
 
-    const roundDocs = rawRounds.map((rName, idx) => ({
+    const roundDocs = planned.length > 0
+      ? roundDocsFromPlan(planned, { driveId: drive._id, date: drive.driveDate })
+      : rawRounds.map((rName, idx) => ({
       drive: drive._id,
       name: `Round ${idx + 1}: ${rName}`,
       order: idx + 1,
