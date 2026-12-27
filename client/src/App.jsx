@@ -28,6 +28,7 @@ const ManageCompanies = React.lazy(() => import('./pages/admin/ManageCompanies')
 const ManageDrives = React.lazy(() => import('./pages/admin/ManageDrives'));
 const ManageDriveRequests = React.lazy(() => import('./pages/admin/ManageTpoDriveRequests'));
 const ManageApplications = React.lazy(() => import('./pages/admin/ManageApplications'));
+const OffCampusActivity = React.lazy(() => import('./pages/admin/OffCampusActivity'));
 const ManagePlacements = React.lazy(() => import('./pages/admin/ManagePlacements'));
 const Analytics = React.lazy(() => import('./pages/admin/Analytics'));
 const ManageEmailLogs = React.lazy(() => import('./pages/admin/ManageEmailLogs'));
@@ -203,6 +204,7 @@ function App() {
             <Route path="drive-requests" element={<ManageDriveRequests />} />
             <Route path="incoming-requests" element={<Navigate to="/admin/drive-requests" replace />} />
             <Route path="applications" element={<ManageApplications />} />
+            <Route path="off-campus" element={<OffCampusActivity />} />
             <Route path="resumes" element={<TpoResumeReviews />} />
             <Route path="placements" element={<ManagePlacements />} />
             <Route path="reports" element={<PlacementReport />} />

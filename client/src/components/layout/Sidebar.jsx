@@ -22,12 +22,29 @@ import {
   FileText,
   Bot,
   Layers,
+  Globe2,
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, onClose }) => {
   const { user, isAdmin } = useAuth();
   const location = useLocation();
   const [openTestsCount, setOpenTestsCount] = useState(0);
+  const [openHiring, setOpenHiring] = useState(false);
+
+  // The Off-Campus link only appears for college staff when open hiring is switched on.
+  useEffect(() => {
+    if (!isAdmin) return undefined;
+    let alive = true;
+    api
+      .get('/drives/open/status')
+      .then((r) => {
+        if (alive) setOpenHiring(Boolean(r.data?.enabled));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [isAdmin]);
 
   // Poll for open platform tests count every 60s while tab is visible
   useEffect(() => {
@@ -100,6 +117,7 @@ const Sidebar = ({ isOpen, onClose }) => {
         { name: 'Drive Requests', path: '/admin/drive-requests', icon: CalendarCheck },
         { name: 'Drives', path: '/admin/drives', icon: Briefcase },
         { name: 'Applications', path: '/admin/applications', icon: FileCheck2 },
+        ...(openHiring ? [{ name: 'Off-Campus', path: '/admin/off-campus', icon: Globe2 }] : []),
       ],
     },
     {

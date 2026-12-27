@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {
   applyToDrive,
+  getCollegeOffCampusApplications,
   getMyApplications,
   getDriveApplications,
   updateApplicationStatus,
@@ -17,6 +18,7 @@ const { protect, authorize } = require('../middleware/authMiddleware');
 // Student applications
 router.post('/', protect, authorize('student'), applyToDrive);
 router.get('/my', protect, authorize('student'), getMyApplications);
+router.get('/off-campus', protect, authorize('tpo', 'admin'), getCollegeOffCampusApplications);
 router.get('/:id/timeline', protect, getApplicationTimeline);
 
 // Scoped Resume Snapshot endpoints (Owner student, TPO/admin same college, Recruiter own drive)

@@ -5,6 +5,7 @@ import {
   matchTone,
   matchesDriveFilter,
   driveFilterCounts,
+  visibleDriveFilters,
   matchesDriveSearch,
   requirementsLine,
 } from './driveList';
@@ -62,7 +63,7 @@ describe('filters', () => {
     expect(drives.filter((d) => matchesDriveFilter(d, 'open', opts)).map((d) => d._id)).toEqual(['b', 'd']);
   });
   it('counts every chip', () => {
-    expect(driveFilterCounts(drives, opts)).toEqual({ all: 4, top: 1, closing: 1, open: 2 });
+    expect(driveFilterCounts(drives, opts)).toEqual({ all: 4, top: 1, closing: 1, open: 2, mycollege: 4, alldrives: 0 });
   });
 });
 
@@ -78,5 +79,17 @@ describe('search and requirements', () => {
     expect(requirementsLine({ minCgpa: 7.5, maxBacklogs: 0, allowedBranches: ['CSE', 'IT'] })).toBe('CGPA 7.5+ · no backlogs · CSE, IT');
     expect(requirementsLine({ minCgpa: 6, maxBacklogs: 2 })).toBe('CGPA 6+ · max 2 backlogs');
     expect(requirementsLine({})).toBe('');
+  });
+});
+
+describe('source filters', () => {
+  const mixed = [{ _id: 'a', audience: 'colleges' }, { _id: 'b', audience: 'all_students' }];
+  it('hides the source chips when no drive is open', () => {
+    expect(visibleDriveFilters([{ _id: 'a' }]).map((f) => f.key)).toEqual(['all', 'top', 'closing', 'open']);
+  });
+  it('shows them and filters when an open drive exists', () => {
+    expect(visibleDriveFilters(mixed).map((f) => f.key)).toContain('alldrives');
+    expect(mixed.filter((d) => matchesDriveFilter(d, 'alldrives')).map((d) => d._id)).toEqual(['b']);
+    expect(mixed.filter((d) => matchesDriveFilter(d, 'mycollege')).map((d) => d._id)).toEqual(['a']);
   });
 });
