@@ -57,6 +57,7 @@ import { getDriveStage, collegeLine } from '../../utils/driveStages';
 import RoundGuide from '../../components/recruitment/RoundGuide';
 import RoundCandidates from '../../components/recruitment/RoundCandidates';
 import { applyAttendance, applyResult, RESULT_FILTERS } from '../../utils/roundCandidates';
+import { cutoffMode, initialCutoffInput, previewCutoff, cutoffPayload } from '../../utils/roundCutoff';
 import { getRoundGuide } from '../../utils/roundGuide';
 
 const DrivePipeline = () => {
@@ -160,7 +161,7 @@ const DrivePipeline = () => {
     capacity: 30,
     startTime: '',
     slotDurationMinutes: 60,
-    venueOrLink: 'Conference Hall / Virtual Link',
+    venueOrLink: '',
     mode: 'offline',
   });
   const [isSplitting, setIsSplitting] = useState(false);
@@ -180,6 +181,7 @@ const DrivePipeline = () => {
   const [localParticipants, setLocalParticipants] = useState([]);
   const [selectedIds, setSelectedIds] = useState([]);
   const [moreToolsOpen, setMoreToolsOpen] = useState(false);
+  const [showTestChecks, setShowTestChecks] = useState(false);
   useEffect(() => {
     if (!moreToolsOpen) return undefined;
     const onKey = (e) => e.key === 'Escape' && setMoreToolsOpen(false);
@@ -646,7 +648,7 @@ const DrivePipeline = () => {
           fetchDriveProgress();
           const readiness = await fetchTestReadiness(currentRound._id);
           if (readiness?.visibleStudentCount !== undefined) {
-            toast.info(`${readiness.visibleStudentCount} student${readiness.visibleStudentCount === 1 ? '' : 's'} can now see this test`);
+            toast(`${readiness.visibleStudentCount} student${readiness.visibleStudentCount === 1 ? '' : 's'} can now see this test`, { icon: 'ℹ️' });
           }
         }
       }
@@ -855,7 +857,7 @@ const DrivePipeline = () => {
         fetchPanelsAndSlots(currentRound._id);
         fetchDriveProgress();
       } else {
-        toast.info(res.data.message || 'No candidates currently waiting');
+        toast(res.data.message || 'No candidates currently waiting', { icon: 'ℹ️' });
       }
     } catch (err) {
       console.error('Call next error:', err);
@@ -1164,7 +1166,7 @@ const DrivePipeline = () => {
         if (payload.deliveryMode === 'platform_test' || currentRound.deliveryMode === 'platform_test') {
           const readiness = await fetchTestReadiness(currentRound._id);
           if (readiness?.visibleStudentCount !== undefined) {
-            toast.info(`${readiness.visibleStudentCount} student${readiness.visibleStudentCount === 1 ? '' : 's'} can now see this test`);
+            toast(`${readiness.visibleStudentCount} student${readiness.visibleStudentCount === 1 ? '' : 's'} can now see this test`, { icon: 'ℹ️' });
           }
         }
       }
@@ -1198,19 +1200,20 @@ const DrivePipeline = () => {
     }
   };
 
-  // Apply Shortlist by Cutoff
+  // Apply Shortlist by Cutoff. Tests on the platform use a percentage of the total marks.
+  const shortlistMode = cutoffMode(currentRound, questionStats);
+  const shortlistPreview = previewCutoff(localParticipants, cutoffInput, shortlistMode);
   const handleApplyShortlist = async () => {
     if (!currentRound) return;
-    const numCutoff = Number(cutoffInput);
-    if (cutoffInput === '' || isNaN(numCutoff) || numCutoff < 0) {
-      toast.error('Please enter a valid non-negative cutoff score');
+    if (!shortlistPreview) {
+      toast.error(shortlistMode.isPercent ? 'Enter a pass mark between 0 and 100' : 'Please enter a valid non-negative cutoff score');
       return;
     }
 
     setIsApplyingShortlist(true);
     try {
       const res = await api.post(`/rounds/${currentRound._id}/shortlist-by-cutoff`, {
-        cutoffScore: numCutoff,
+        ...cutoffPayload(cutoffInput, shortlistMode),
         apply: true,
       });
 
@@ -1913,20 +1916,6 @@ const DrivePipeline = () => {
 
                   {/* Actions Header */}
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {currentRound?.deliveryMode === 'platform_test' && (
-                      <button
-                        onClick={() => {
-                          fetchQuestions(currentRound._id);
-                          setQuestionBankModalOpen(true);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition-colors cursor-pointer border border-brand-200/60"
-                        title="Manage questions, CSV import, and test settings"
-                      >
-                        <BookOpen className="w-3.5 h-3.5 text-brand-600" />
-                        <span>Question Bank ({questionStats.questionCount || currentRound.questionCount || 0})</span>
-                      </button>
-                    )}
-
                     <button
                       onClick={openRoundSettings}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
@@ -1957,7 +1946,7 @@ const DrivePipeline = () => {
                                 hint: 'Set a cutoff and pass or reject by score',
                                 show: true,
                                 run: () => {
-                                  setCutoffInput(currentRound.cutoffScore ?? '');
+                                  setCutoffInput(initialCutoffInput(currentRound, shortlistMode));
                                   setShortlistModalOpen(true);
                                 },
                               },
@@ -1966,7 +1955,7 @@ const DrivePipeline = () => {
                                 icon: Upload,
                                 label: 'Upload results from a file',
                                 hint: 'Use a CSV exported from another test tool',
-                                show: true,
+                                show: !isPlatformTest,
                                 run: () => {
                                   setCsvReport(null);
                                   setCsvModalOpen(true);
@@ -1977,11 +1966,15 @@ const DrivePipeline = () => {
                                 icon: Split,
                                 label: 'Split into batches',
                                 hint: 'Spread a large group over time slots',
-                                show: !isRoundCompleted,
+                                show: !isRoundCompleted && !isPlatformTest,
                                 run: () => {
                                   setSplitForm((prev) => ({
                                     ...prev,
-                                    mode: currentRound.mode || 'offline',
+                                    mode:
+                                      currentRound.deliveryMode === 'offline_campus' || currentRound.mode === 'offline'
+                                        ? 'offline'
+                                        : 'online',
+                                    venueOrLink: currentRound.venueOrLink || '',
                                     startTime: toISTInputValue(currentRound.date) || toISTInputValue(new Date()),
                                   }));
                                   setAutoSplitModalOpen(true);
@@ -2734,7 +2727,7 @@ const DrivePipeline = () => {
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         <Upload className="w-3.5 h-3.5 text-slate-600" />
-                        <span>Import CSV</span>
+                        <span>Import questions (CSV)</span>
                       </button>
                     </div>
                   </div>
@@ -2806,7 +2799,9 @@ const DrivePipeline = () => {
                                 </span>
                               </div>
                               <p className="text-[11px] text-slate-600 mt-0.5">
-                                Real-time candidate visibility check: verifies delivery mode, scheduling, question bank, and round eligibility.
+                                {isReady
+                                  ? 'Everything is set. Students can see and take this test during the window.'
+                                  : 'Finish the items marked "Action Needed" so students can see the test.'}
                               </p>
                             </div>
                           </div>
@@ -2839,6 +2834,15 @@ const DrivePipeline = () => {
                                 {visibleCount} student{visibleCount === 1 ? '' : 's'} enrolled
                               </span>
                             </div>
+                            {isReady && (
+                              <button
+                                type="button"
+                                onClick={() => setShowTestChecks((v) => !v)}
+                                className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer"
+                              >
+                                {showTestChecks ? 'Hide checks' : 'Show checks'}
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => fetchTestReadiness(currentRound._id)}
@@ -2851,8 +2855,8 @@ const DrivePipeline = () => {
                           </div>
                         </div>
 
-                        {/* Checklist items */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-4">
+                        {/* Checklist items (hidden once everything passes) */}
+                        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-4 ${!isReady || showTestChecks ? '' : 'hidden'}`}>
                           {checks.map((check) => (
                             <div
                               key={check.key}
@@ -2916,8 +2920,11 @@ const DrivePipeline = () => {
                       <span className="text-lg font-black">{testSummary?.absentCount ?? 0}</span>
                     </div>
                     <div className="p-3 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 shadow-xs">
-                      <span className="text-[10px] uppercase font-bold text-brand-700 block">Average Score</span>
-                      <span className="text-lg font-black">{testSummary?.averageScore ?? 0}%</span>
+                      <span className="text-[10px] uppercase font-bold text-brand-700 block">Average marks</span>
+                      <span className="text-lg font-black">
+                        {testSummary?.averageScore ?? 0}
+                        <span className="text-xs font-bold text-brand-700"> / {questionStats.totalMarks || currentRound.totalMarks || 0}</span>
+                      </span>
                     </div>
                   </div>
 
@@ -3821,7 +3828,7 @@ const DrivePipeline = () => {
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Split className="w-5 h-5 text-sky-600" />
-                <h3 className="text-base font-bold text-slate-900">Auto-Split Candidates Into Batches</h3>
+                <h3 className="text-base font-bold text-slate-900">Split candidates into batches</h3>
               </div>
               <button
                 onClick={() => setAutoSplitModalOpen(false)}
@@ -3832,13 +3839,13 @@ const DrivePipeline = () => {
             </div>
 
             <p className="text-xs text-slate-500">
-              Splits candidate participants in enrollment number order across sequential time slots, checking for student
-              and venue clashes across other concurrent drives.
+              Use this when there are too many candidates for one sitting. Candidates are put into groups, one after
+              another, and each group gets its own time slot. We also check that nobody has another drive at the same time.
             </p>
 
             <form onSubmit={handleAutoSplit} className="space-y-3.5 text-xs">
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">Batch Capacity (Max Candidates per Batch)</label>
+                <label className="font-semibold text-slate-700 block mb-1">How many candidates in each batch?</label>
                 <input
                   type="number"
                   min="1"
@@ -3851,7 +3858,7 @@ const DrivePipeline = () => {
               </div>
 
               <div>
-                <label className="font-semibold text-slate-700 block mb-1">First Batch Start Date & Time</label>
+                <label className="font-semibold text-slate-700 block mb-1">When does the first batch start?</label>
                 <input
                   type="datetime-local"
                   required
@@ -3863,7 +3870,7 @@ const DrivePipeline = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Slot Duration (Minutes)</label>
+                  <label className="font-semibold text-slate-700 block mb-1">Minutes per batch</label>
                   <input
                     type="number"
                     min="10"
@@ -3876,7 +3883,7 @@ const DrivePipeline = () => {
                 </div>
 
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Round Mode</label>
+                  <label className="font-semibold text-slate-700 block mb-1">Where is it held?</label>
                   <select
                     value={splitForm.mode}
                     onChange={(e) => setSplitForm({ ...splitForm, mode: e.target.value })}
@@ -3915,7 +3922,7 @@ const DrivePipeline = () => {
                   disabled={isSplitting}
                   className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-600 text-white font-bold disabled:opacity-50"
                 >
-                  {isSplitting ? 'Splitting...' : 'Generate Batches'}
+                  {isSplitting ? 'Splitting...' : 'Create batches'}
                 </button>
               </div>
             </form>
@@ -4896,18 +4903,19 @@ const DrivePipeline = () => {
         </div>
       )}
 
-      {/* SHORTLIST BY CUTOFF MODAL */}
+      {/* PASS MARK MODAL */}
       {shortlistModalOpen && currentRound && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-brand-600" />
-                <h3 className="font-black text-slate-900 text-base">Shortlist by Cutoff Score</h3>
+                <h3 className="font-black text-slate-900 text-base">Pass everyone above a score</h3>
               </div>
               <button
                 onClick={() => setShortlistModalOpen(false)}
                 className="text-slate-400 hover:text-slate-600 text-sm font-bold cursor-pointer"
+                aria-label="Close"
               >
                 ✕
               </button>
@@ -4915,64 +4923,45 @@ const DrivePipeline = () => {
 
             <div className="space-y-4 pt-4 text-xs">
               <p className="text-slate-500">
-                Enter a cutoff score to automatically mark candidates with score &ge; cutoff as{' '}
-                <strong className="text-emerald-700">Cleared</strong>, and candidates below cutoff (or without score/absent) as{' '}
-                <strong className="text-rose-700">Rejected</strong>.
+                Set the lowest score that still passes. Candidates at or above it are marked{' '}
+                <strong className="text-emerald-700">Passed</strong>. Everyone else, including anyone who did not come or
+                has no score, is marked <strong className="text-rose-700">Not selected</strong>. You can still change
+                individual candidates afterwards.
               </p>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Cutoff Score</label>
+                <label className="font-bold text-slate-700 block mb-1">
+                  {shortlistMode.isPercent ? 'Pass mark (%)' : 'Pass mark (marks)'}
+                </label>
                 <input
                   type="number"
                   min="0"
-                  placeholder="Enter minimum score required (e.g. 60)"
+                  max={shortlistMode.isPercent ? 100 : undefined}
+                  placeholder={shortlistMode.isPercent ? 'For example 50' : 'For example 60'}
                   value={cutoffInput}
                   onChange={(e) => setCutoffInput(e.target.value)}
                   className="w-full p-2.5 text-sm font-bold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                 />
+                {shortlistMode.isPercent && shortlistPreview && (
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    That is {shortlistPreview.marks} out of {shortlistMode.total} marks.
+                  </p>
+                )}
               </div>
 
-              {/* Live Preview Counts */}
-              {cutoffInput !== '' && !isNaN(Number(cutoffInput)) && (
+              {shortlistPreview && (
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-                    Outcome Preview
+                    What will happen
                   </span>
                   <div className="grid grid-cols-2 gap-2 text-center">
                     <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                      <span className="text-[10px] font-bold uppercase text-emerald-600 block">
-                        Will be Cleared
-                      </span>
-                      <span className="text-xl font-black text-emerald-800">
-                        {
-                          localParticipants.filter(
-                            (p) =>
-                              p.attendance !== 'absent' &&
-                              p.score !== null &&
-                              p.score !== '' &&
-                              Number(p.score) >= Number(cutoffInput)
-                          ).length
-                        }
-                      </span>
-                      <span className="text-[10px] text-emerald-600 block">&ge; {cutoffInput} points</span>
+                      <span className="text-[10px] font-bold uppercase text-emerald-600 block">Will pass</span>
+                      <span className="text-xl font-black text-emerald-800">{shortlistPreview.cleared}</span>
                     </div>
-
                     <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
-                      <span className="text-[10px] font-bold uppercase text-rose-600 block">
-                        Will be Rejected
-                      </span>
-                      <span className="text-xl font-black text-rose-800">
-                        {
-                          localParticipants.filter(
-                            (p) =>
-                              p.attendance === 'absent' ||
-                              p.score === null ||
-                              p.score === '' ||
-                              Number(p.score) < Number(cutoffInput)
-                          ).length
-                        }
-                      </span>
-                      <span className="text-[10px] text-rose-600 block">&lt; {cutoffInput} or no score</span>
+                      <span className="text-[10px] font-bold uppercase text-rose-600 block">Will not be selected</span>
+                      <span className="text-xl font-black text-rose-800">{shortlistPreview.rejected}</span>
                     </div>
                   </div>
                 </div>
@@ -4989,10 +4978,10 @@ const DrivePipeline = () => {
                 <button
                   type="button"
                   onClick={handleApplyShortlist}
-                  disabled={isApplyingShortlist || cutoffInput === '' || isNaN(Number(cutoffInput))}
+                  disabled={isApplyingShortlist || !shortlistPreview}
                   className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold disabled:opacity-50 cursor-pointer shadow-xs"
                 >
-                  {isApplyingShortlist ? 'Applying Shortlist...' : 'Confirm & Apply Shortlist'}
+                  {isApplyingShortlist ? 'Applying...' : 'Apply pass mark'}
                 </button>
               </div>
             </div>
@@ -5187,7 +5176,7 @@ const DrivePipeline = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Slot Duration (Minutes)</label>
+                  <label className="font-semibold text-slate-700 block mb-1">Minutes per batch</label>
                   <input
                     type="number"
                     min="10"
