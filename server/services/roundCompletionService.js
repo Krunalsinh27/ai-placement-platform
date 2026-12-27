@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { cutoffResult } = require('./cutoff');
 const { Round, RoundParticipant, TestAttempt, Question } = require('../models');
 
 // In-memory timestamp tracker for throttled error logging (at most once per round per 15 minutes)
@@ -188,7 +189,12 @@ const autoCompletePlatformTestRounds = async (options = {}) => {
             }
             if (round.cutoffScore !== null && round.cutoffScore !== undefined) {
               // Valid enum values: 'pending' | 'cleared' | 'rejected'
-              const expectedResult = (p.score ?? 0) >= round.cutoffScore ? 'cleared' : 'rejected';
+              const expectedResult = cutoffResult({
+                score: p.score,
+                totalMarks: round.totalMarks,
+                cutoffScore: round.cutoffScore,
+                deliveryMode: round.deliveryMode,
+              });
               if (p.result !== expectedResult && (p.result === 'pending' || !p.result)) {
                 p.result = expectedResult;
                 changed = true;

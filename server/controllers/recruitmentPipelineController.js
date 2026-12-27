@@ -1,3 +1,4 @@
+const { resolveCutoff } = require('../services/cutoff');
 const mongoose = require('mongoose');
 const PDFDocument = require('pdfkit');
 const {
@@ -1196,14 +1197,12 @@ const shortlistParticipantsByCutoff = async (req, res, next) => {
       return res.status(authCheck.status).json({ success: false, message: authCheck.message });
     }
 
-    const { cutoffScore, apply = false } = req.body;
-    const numCutoff = Number(cutoffScore);
-    if (cutoffScore === undefined || cutoffScore === null || isNaN(numCutoff) || numCutoff < 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'A valid non-negative cutoff score is required',
-      });
+    const { apply = false } = req.body;
+    const resolved = resolveCutoff(req.body, round);
+    if (resolved.error) {
+      return res.status(400).json({ success: false, message: resolved.error });
     }
+    const numCutoff = resolved.cutoff;
 
     const participants = await RoundParticipant.find({ round: round._id }).populate({
       path: 'student',
@@ -1234,7 +1233,7 @@ const shortlistParticipantsByCutoff = async (req, res, next) => {
           $set: { result: u.result },
         });
       }
-      round.cutoffScore = numCutoff;
+      round.cutoffScore = resolved.stored;
       await round.save();
 
       return res.status(200).json({

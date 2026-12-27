@@ -37,6 +37,7 @@ const testSuites = [
   { name: 'test:placement-source', file: 'tests/testPlacementSource.js' },
   { name: 'test:round-plan', file: 'tests/testRoundPlan.js' },
   { name: 'test:off-campus', file: 'tests/testOffCampusActivity.js' },
+  { name: 'test:cutoff', file: 'tests/testCutoff.js' },
   { name: 'test:reports', file: 'tests/testReports.js' },
   { name: 'test:ai', file: 'tests/testAiFeatures.js' },
   { name: 'test:assistant', file: 'tests/testAssistant.js' },
