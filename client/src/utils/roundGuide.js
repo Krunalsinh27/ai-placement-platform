@@ -65,7 +65,11 @@ export function getRoundGuide({ round, participants, questionCount = 0 } = {}) {
           ? 'No candidates in this round yet.'
           : runDone
           ? `All ${c.total} results are recorded (${c.cleared} cleared, ${c.rejected} not selected).`
-          : `${c.recorded} of ${c.total} results recorded. ${c.pending} still pending.`,
+          : `${c.recorded} of ${c.total} results recorded. ${c.pending} still pending.${
+              round.deliveryMode === 'platform_test'
+                ? ' Who came and who missed the test is filled in automatically.'
+                : ''
+            }`,
       action: runDone || c.total === 0 ? null : 'work',
       actionLabel: interview ? 'Record results' : 'Go to candidates',
       interview,

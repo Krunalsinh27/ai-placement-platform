@@ -71,3 +71,14 @@ describe('getRoundGuide', () => {
     expect(g.steps[2].action).toBeNull();
   });
 });
+
+describe('platform test hint', () => {
+  it('tells the recruiter attendance is automatic', () => {
+    const g = getRoundGuide({
+      round: { date: '2026-12-01', deliveryMode: 'platform_test', testWindowStart: 'a', testWindowEnd: 'b', isAssessmentPublished: true },
+      participants: [{ attendance: 'present', result: 'pending' }],
+      questionCount: 5,
+    });
+    expect(g.steps[1].text).toContain('filled in automatically');
+  });
+});

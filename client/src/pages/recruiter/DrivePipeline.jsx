@@ -44,6 +44,7 @@ import {
   Copy,
   MapPin,
   Megaphone,
+  ChevronDown,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { toISTInputValue, formatISTDate, parseISTInputValue } from '../../utils/dateTime';
@@ -54,6 +55,8 @@ import { confirmAction } from '../../utils/confirmStore';
 import GuidedStepBar from '../../components/recruitment/GuidedStepBar';
 import { getDriveStage, collegeLine } from '../../utils/driveStages';
 import RoundGuide from '../../components/recruitment/RoundGuide';
+import RoundCandidates from '../../components/recruitment/RoundCandidates';
+import { applyAttendance, applyResult, RESULT_FILTERS } from '../../utils/roundCandidates';
 import { getRoundGuide } from '../../utils/roundGuide';
 
 const DrivePipeline = () => {
@@ -176,6 +179,13 @@ const DrivePipeline = () => {
   // Bulk Edit State (in-table attendance & results)
   const [localParticipants, setLocalParticipants] = useState([]);
   const [selectedIds, setSelectedIds] = useState([]);
+  const [moreToolsOpen, setMoreToolsOpen] = useState(false);
+  useEffect(() => {
+    if (!moreToolsOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setMoreToolsOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [moreToolsOpen]);
   const [isSavingAttendance, setIsSavingAttendance] = useState(false);
   const [isSavingResults, setIsSavingResults] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
@@ -926,27 +936,14 @@ const DrivePipeline = () => {
     }
   }, [drive]);
 
-  // Handle participant change
+  // Handle participant change (plain choices: came / didn't come, pass / reject)
   const handleParticipantChange = (id, field, value) => {
-    if (field === 'attendance' && value === 'present') {
-      const target = localParticipants.find((item) => item._id === id);
-      if (target && !target.batch) {
-        toast.error('Cannot mark candidate as present without an assigned batch slot.');
-        return;
-      }
-    }
-
     setLocalParticipants((prev) =>
       prev.map((item) => {
-        if (item._id === id) {
-          const updated = { ...item, [field]: value };
-          // If marked absent, auto set result to rejected
-          if (field === 'attendance' && value === 'absent') {
-            updated.result = 'rejected';
-          }
-          return updated;
-        }
-        return item;
+        if (item._id !== id) return item;
+        if (field === 'attendance') return applyAttendance(item, value);
+        if (field === 'result') return applyResult(item, value);
+        return { ...item, [field]: value };
       })
     );
   };
@@ -969,50 +966,56 @@ const DrivePipeline = () => {
   // Bulk set attendance for selected
   const applyBulkAttendance = (status) => {
     if (selectedIds.length === 0) {
-      toast.error('Please select at least one candidate first');
+      toast.error('Tick at least one candidate first');
       return;
     }
-
-    if (status === 'present') {
-      const unbatched = localParticipants.filter(
-        (p) => selectedIds.includes(p._id) && !p.batch
-      );
-      if (unbatched.length > 0) {
-        toast.error(
-          `Cannot mark ${unbatched.length} candidate(s) without an assigned batch as present. Please auto-split or assign them to a batch first.`
-        );
-        return;
-      }
-    }
-
     setLocalParticipants((prev) =>
-      prev.map((item) => {
-        if (selectedIds.includes(item._id)) {
-          const updated = { ...item, attendance: status };
-          if (status === 'absent') updated.result = 'rejected';
-          return updated;
-        }
-        return item;
-      })
+      prev.map((item) => (selectedIds.includes(item._id) ? applyAttendance(item, status) : item))
     );
-    toast.success(`Marked ${selectedIds.length} candidate(s) as ${status}`);
+    toast.success(
+      `Marked ${selectedIds.length} candidate(s) as ${status === 'present' ? 'came' : "didn't come"}. Press Save to keep this.`
+    );
   };
 
   // Bulk set results for selected
   const applyBulkResult = (result) => {
     if (selectedIds.length === 0) {
-      toast.error('Please select at least one candidate first');
+      toast.error('Tick at least one candidate first');
       return;
     }
     setLocalParticipants((prev) =>
-      prev.map((item) => {
-        if (selectedIds.includes(item._id)) {
-          return { ...item, result };
-        }
-        return item;
-      })
+      prev.map((item) => (selectedIds.includes(item._id) ? applyResult(item, result) : item))
     );
-    toast.success(`Marked ${selectedIds.length} candidate(s) as ${result}`);
+    toast.success(
+      `Marked ${selectedIds.length} candidate(s) as ${result === 'cleared' ? 'passed' : 'not selected'}. Press Save to keep this.`
+    );
+  };
+
+  // Save attendance and results together
+  const handleSaveAll = async () => {
+    if (!currentRound) return;
+    setIsSavingResults(true);
+    try {
+      await api.put(`/rounds/${currentRound._id}/attendance`, {
+        allowUnbatched: true,
+        attendanceList: localParticipants.map((p) => ({ participantId: p._id, attendance: p.attendance })),
+      });
+      await api.put(`/rounds/${currentRound._id}/results`, {
+        resultsList: localParticipants.map((p) => ({
+          participantId: p._id,
+          result: p.result,
+          score: p.score,
+          feedback: p.feedback,
+        })),
+      });
+      toast.success('Saved. When every candidate has a result, publish the round.');
+      fetchDriveProgress();
+    } catch (err) {
+      console.error('Failed to save round:', err);
+      toast.error(err.response?.data?.message || 'Could not save. Please try again.');
+    } finally {
+      setIsSavingResults(false);
+    }
   };
 
   // Save Attendance to API
@@ -1025,7 +1028,7 @@ const DrivePipeline = () => {
         attendance: p.attendance,
       }));
 
-      const res = await api.put(`/rounds/${currentRound._id}/attendance`, { attendanceList });
+      const res = await api.put(`/rounds/${currentRound._id}/attendance`, { attendanceList, allowUnbatched: true });
       if (res.data.success) {
         toast.success(res.data.message);
         fetchDriveProgress();
@@ -1910,17 +1913,6 @@ const DrivePipeline = () => {
 
                   {/* Actions Header */}
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {(currentRound.deliveryMode === 'offline_campus' || currentRound.mode === 'offline') && (
-                      <button
-                        onClick={handleDownloadAttendancePdf}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition-colors cursor-pointer border border-emerald-200/60"
-                        title="Download printable candidate attendance sheet as PDF"
-                      >
-                        <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Attendance Sheet (PDF)</span>
-                      </button>
-                    )}
-
                     {currentRound?.deliveryMode === 'platform_test' && (
                       <button
                         onClick={() => {
@@ -1943,53 +1935,97 @@ const DrivePipeline = () => {
                       <span>Round Settings</span>
                     </button>
 
-                    <button
-                      onClick={() => {
-                        setCutoffInput(currentRound.cutoffScore ?? '');
-                        setShortlistModalOpen(true);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition-colors cursor-pointer border border-brand-200/60"
-                    >
-                      <Award className="w-3.5 h-3.5 text-brand-600" />
-                      <span>Shortlist by Cutoff</span>
-                    </button>
-
-                    {!isRoundCompleted && (
+                    <div className="relative">
                       <button
-                        onClick={() => {
-                          setSplitForm((prev) => ({
-                            ...prev,
-                            mode: currentRound.mode || 'offline',
-                            startTime: toISTInputValue(currentRound.date) || toISTInputValue(new Date()),
-                          }));
-                          setAutoSplitModalOpen(true);
-                        }}
+                        type="button"
+                        onClick={() => setMoreToolsOpen((v) => !v)}
+                        aria-expanded={moreToolsOpen}
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
                       >
-                        <Split className="w-3.5 h-3.5 text-sky-600" />
-                        <span>Auto-Split Batches</span>
+                        <span>More tools</span>
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
                       </button>
-                    )}
-
-                    <button
-                      onClick={() => {
-                        setCsvReport(null);
-                        setCsvModalOpen(true);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
-                    >
-                      <Upload className="w-3.5 h-3.5 text-brand-600" />
-                      <span>Import CSV Results</span>
-                    </button>
-
-                    <button
-                      onClick={handleAnnouncementClick}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold transition-colors cursor-pointer border border-purple-200/60"
-                      title="Send announcement to participants in this round"
-                    >
-                      <Megaphone className="w-3.5 h-3.5 text-purple-600" />
-                      <span>Send Announcement</span>
-                    </button>
+                      {moreToolsOpen && (
+                        <>
+                          <div className="fixed inset-0 z-20" onClick={() => setMoreToolsOpen(false)} aria-hidden="true" />
+                          <div className="absolute right-0 mt-2 w-72 z-30 bg-white rounded-xl border border-slate-200 shadow-lg p-1.5">
+                            {[
+                              {
+                                key: 'cutoff',
+                                icon: Award,
+                                label: 'Pass everyone above a score',
+                                hint: 'Set a cutoff and pass or reject by score',
+                                show: true,
+                                run: () => {
+                                  setCutoffInput(currentRound.cutoffScore ?? '');
+                                  setShortlistModalOpen(true);
+                                },
+                              },
+                              {
+                                key: 'csv',
+                                icon: Upload,
+                                label: 'Upload results from a file',
+                                hint: 'Use a CSV exported from another test tool',
+                                show: true,
+                                run: () => {
+                                  setCsvReport(null);
+                                  setCsvModalOpen(true);
+                                },
+                              },
+                              {
+                                key: 'split',
+                                icon: Split,
+                                label: 'Split into batches',
+                                hint: 'Spread a large group over time slots',
+                                show: !isRoundCompleted,
+                                run: () => {
+                                  setSplitForm((prev) => ({
+                                    ...prev,
+                                    mode: currentRound.mode || 'offline',
+                                    startTime: toISTInputValue(currentRound.date) || toISTInputValue(new Date()),
+                                  }));
+                                  setAutoSplitModalOpen(true);
+                                },
+                              },
+                              {
+                                key: 'announce',
+                                icon: Megaphone,
+                                label: 'Message the candidates',
+                                hint: 'Send a notice to everyone in this round',
+                                show: true,
+                                run: handleAnnouncementClick,
+                              },
+                              {
+                                key: 'pdf',
+                                icon: FileText,
+                                label: 'Print attendance sheet',
+                                hint: 'PDF to tick off people on the day',
+                                show: currentRound.deliveryMode === 'offline_campus' || currentRound.mode === 'offline',
+                                run: handleDownloadAttendancePdf,
+                              },
+                            ]
+                              .filter((t) => t.show)
+                              .map((t) => (
+                                <button
+                                  key={t.key}
+                                  type="button"
+                                  onClick={() => {
+                                    setMoreToolsOpen(false);
+                                    t.run();
+                                  }}
+                                  className="w-full flex items-start gap-2.5 px-3 py-2 rounded-lg text-left hover:bg-slate-50 cursor-pointer"
+                                >
+                                  <t.icon className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
+                                  <span>
+                                    <span className="block text-xs font-bold text-slate-800">{t.label}</span>
+                                    <span className="block text-[11px] text-slate-500">{t.hint}</span>
+                                  </span>
+                                </button>
+                              ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
 
                     <button
                       onClick={handlePublishClick}
@@ -2011,23 +2047,23 @@ const DrivePipeline = () => {
                 {/* Metrics Pill Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3 border-t border-slate-100 text-center">
                   <div className="p-2 rounded-xl bg-slate-50">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Enrolled</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400 block">In this round</span>
                     <span className="text-sm font-black text-slate-800">{currentRound.metrics?.totalEnrolled || 0}</span>
                   </div>
                   <div className="p-2 rounded-xl bg-emerald-50 text-emerald-800">
-                    <span className="text-[10px] uppercase font-bold text-emerald-600 block">Present</span>
+                    <span className="text-[10px] uppercase font-bold text-emerald-600 block">Came</span>
                     <span className="text-sm font-black">{currentRound.metrics?.presentCount || 0}</span>
                   </div>
                   <div className="p-2 rounded-xl bg-rose-50 text-rose-800">
-                    <span className="text-[10px] uppercase font-bold text-rose-600 block">Absent</span>
+                    <span className="text-[10px] uppercase font-bold text-rose-600 block">Didn't come</span>
                     <span className="text-sm font-black">{currentRound.metrics?.absentCount || 0}</span>
                   </div>
                   <div className="p-2 rounded-xl bg-sky-50 text-sky-800">
-                    <span className="text-[10px] uppercase font-bold text-sky-600 block">Cleared</span>
+                    <span className="text-[10px] uppercase font-bold text-sky-600 block">Passed</span>
                     <span className="text-sm font-black">{currentRound.metrics?.clearedCount || 0}</span>
                   </div>
                   <div className="p-2 rounded-xl bg-slate-100 text-slate-700">
-                    <span className="text-[10px] uppercase font-bold text-slate-500 block">Rejected</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-500 block">Not selected</span>
                     <span className="text-sm font-black">{currentRound.metrics?.rejectedCount || 0}</span>
                   </div>
                 </div>
@@ -3041,256 +3077,95 @@ const DrivePipeline = () => {
                 </div>
               )}
 
-              {/* Filter & Search Bar */}
-              <div className="bg-white rounded-xl border border-slate-200/80 p-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div className="flex items-center gap-2 w-full sm:w-auto">
-                  <div className="relative w-full sm:w-64">
-                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search candidate or roll no..."
-                      className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50"
-                    />
+              {/* Search, filter and quick actions for ticked candidates */}
+              <div className="bg-white rounded-xl border border-slate-200/80 p-3 shadow-xs space-y-2">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <div className="relative w-full sm:w-64">
+                      <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search by name or roll number"
+                        className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50"
+                      />
+                    </div>
+                    <select
+                      value={resultFilter}
+                      onChange={(e) => setResultFilter(e.target.value)}
+                      aria-label="Show candidates"
+                      className="text-xs py-1.5 px-3 rounded-xl border border-slate-200 bg-slate-50 font-medium"
+                    >
+                      {RESULT_FILTERS.map((f) => (
+                        <option key={f.value} value={f.value}>{f.label}</option>
+                      ))}
+                    </select>
                   </div>
-
-                  <select
-                    value={resultFilter}
-                    onChange={(e) => setResultFilter(e.target.value)}
-                    className="text-xs py-1.5 px-3 rounded-xl border border-slate-200 bg-slate-50 font-medium"
-                  >
-                    <option value="all">All Outcomes</option>
-                    <option value="pending">Pending</option>
-                    <option value="cleared">Cleared</option>
-                    <option value="rejected">Rejected</option>
-                  </select>
+                  <p className="text-[11px] text-slate-500">
+                    Tip: tick several candidates to mark them all at once.
+                  </p>
                 </div>
 
-                {/* Bulk Actions for Selected Rows */}
-                <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto justify-end">
-                  <span className="text-[11px] font-semibold text-slate-400 mr-1">
-                    {selectedIds.length} selected
-                  </span>
-
-                  <button
-                    onClick={() => applyBulkAttendance('present')}
-                    disabled={selectedIds.length === 0}
-                    className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-40 transition-colors"
-                  >
-                    Present
-                  </button>
-                  <button
-                    onClick={() => applyBulkAttendance('absent')}
-                    disabled={selectedIds.length === 0}
-                    className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 disabled:opacity-40 transition-colors"
-                  >
-                    Absent (Auto-Reject)
-                  </button>
-                  <span className="text-slate-300">|</span>
-                  <button
-                    onClick={() => applyBulkResult('cleared')}
-                    disabled={selectedIds.length === 0}
-                    className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 disabled:opacity-40 transition-colors"
-                  >
-                    Clear
-                  </button>
-                  <button
-                    onClick={() => applyBulkResult('rejected')}
-                    disabled={selectedIds.length === 0}
-                    className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 transition-colors"
-                  >
-                    Reject
-                  </button>
-                </div>
+                {selectedIds.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+                    <span className="text-[11px] font-semibold text-slate-600 mr-1">
+                      {selectedIds.length} ticked:
+                    </span>
+                    {!isPlatformTest && (
+                      <>
+                        <button onClick={() => applyBulkAttendance('present')} className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">
+                          All came
+                        </button>
+                        <button onClick={() => applyBulkAttendance('absent')} className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">
+                          None came
+                        </button>
+                        <span className="text-slate-300">|</span>
+                      </>
+                    )}
+                    <button onClick={() => applyBulkResult('cleared')} className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">
+                      Pass all
+                    </button>
+                    <button onClick={() => applyBulkResult('rejected')} className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+                      Reject all
+                    </button>
+                  </div>
+                )}
               </div>
 
-              {/* Participants Interactive Table */}
+              {/* Candidate list */}
               <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200/80 tracking-wider">
-                      <tr>
-                        <th className="py-3 px-4 w-10 text-center">
-                          <input
-                            type="checkbox"
-                            checked={
-                              filteredParticipants.length > 0 &&
-                              selectedIds.length === filteredParticipants.length
-                            }
-                            onChange={() => toggleSelectAll(filteredParticipants)}
-                            className="rounded border-slate-300 text-sky-600 focus:ring-brand-500"
-                          />
-                        </th>
-                        <th className="py-3 px-4">Candidate</th>
-                        <th className="py-3 px-4">Batch / Slot</th>
-                        <th className="py-3 px-4 text-center">Attendance</th>
-                        <th className="py-3 px-4 text-center">Outcome</th>
-                        <th className="py-3 px-4 w-20">Score</th>
-                        <th className="py-3 px-4">Feedback</th>
-                        <th className="py-3 px-4 text-right">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {filteredParticipants.length === 0 ? (
-                        <tr>
-                          <td colSpan={8} className="py-12 text-center text-slate-400">
-                            No candidates found matching the active filter.
-                          </td>
-                        </tr>
-                      ) : (
-                        filteredParticipants.map((p) => {
-                          const isSelected = selectedIds.includes(p._id);
-                          const student = p.student;
-                          const batch = p.batch;
+                <RoundCandidates
+                  participants={filteredParticipants}
+                  selectedIds={selectedIds}
+                  locked={isRoundCompleted}
+                  autoAttendance={isPlatformTest}
+                  hasBatches={batches.length > 0}
+                  onToggleOne={toggleSelectOne}
+                  onToggleAll={toggleSelectAll}
+                  onAttendance={(id, v) => handleParticipantChange(id, 'attendance', v)}
+                  onResult={(id, v) => handleParticipantChange(id, 'result', v)}
+                  onField={(id, field, v) => handleParticipantChange(id, field, v)}
+                  onMoveBatch={(p) => {
+                    setSelectedParticipant(p);
+                    setTargetBatchId(p.batch?._id || batches[0]?._id || '');
+                    setMoveBatchModalOpen(true);
+                  }}
+                />
 
-                          return (
-                            <tr
-                              key={p._id}
-                              className={`hover:bg-slate-50/70 transition-colors ${isSelected ? 'bg-sky-50/40' : ''
-                                }`}
-                            >
-                              {/* Checkbox */}
-                              <td className="py-3 px-4 text-center">
-                                <input
-                                  type="checkbox"
-                                  checked={isSelected}
-                                  onChange={() => toggleSelectOne(p._id)}
-                                  className="rounded border-slate-300 text-sky-600 focus:ring-brand-500"
-                                />
-                              </td>
-
-                              {/* Student Info */}
-                              <td className="py-3 px-4">
-                                <div className="font-bold text-slate-900">{student?.user?.name}</div>
-                                <div className="text-[11px] text-slate-500 font-mono">
-                                  {student?.enrollmentNo} • {student?.branch} • CGPA: {student?.cgpa}
-                                </div>
-                              </td>
-
-                              {/* Batch */}
-                              <td className="py-3 px-4">
-                                {batch ? (
-                                  <div>
-                                    <span className="font-semibold text-slate-800">{batch.batchName}</span>
-                                    <div className="text-[10px] text-slate-500">
-                                      {formatISTTime(batch.startTime)} - {formatISTTime(batch.endTime)}
-                                    </div>
-                                    <div className="text-[10px] text-slate-400 truncate max-w-xs">{batch.venueOrLink}</div>
-                                  </div>
-                                ) : (
-                                  <span className="text-[11px] text-amber-600 italic font-medium">Unassigned</span>
-                                )}
-                              </td>
-
-                              {/* Attendance Toggle */}
-                              <td className="py-3 px-4 text-center">
-                                <select
-                                  value={p.attendance}
-                                  onChange={(e) => handleParticipantChange(p._id, 'attendance', e.target.value)}
-                                  className={`text-xs py-1 px-2 rounded-lg font-bold border transition-colors ${p.attendance === 'present'
-                                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                      : p.attendance === 'absent'
-                                        ? 'bg-rose-50 text-rose-800 border-rose-200'
-                                        : 'bg-slate-100 text-slate-600 border-slate-200'
-                                    }`}
-                                >
-                                  <option value="pending">Pending</option>
-                                  <option value="present" disabled={!batch}>
-                                    Present {!batch ? '(Slot required)' : ''}
-                                  </option>
-                                  <option value="absent">Absent</option>
-                                </select>
-                              </td>
-
-                              {/* Result Toggle */}
-                              <td className="py-3 px-4 text-center">
-                                <select
-                                  value={p.result}
-                                  onChange={(e) => handleParticipantChange(p._id, 'result', e.target.value)}
-                                  disabled={p.attendance === 'absent'}
-                                  className={`text-xs py-1 px-2 rounded-lg font-bold border transition-colors ${p.result === 'cleared'
-                                      ? 'bg-sky-50 text-sky-800 border-sky-200'
-                                      : p.result === 'rejected'
-                                        ? 'bg-rose-50 text-rose-800 border-rose-200'
-                                        : 'bg-slate-100 text-slate-600 border-slate-200'
-                                    } disabled:opacity-60`}
-                                >
-                                  <option value="pending">Pending</option>
-                                  <option value="cleared">Cleared</option>
-                                  <option value="rejected">Rejected</option>
-                                </select>
-                              </td>
-
-                              {/* Score */}
-                              <td className="py-3 px-4">
-                                <input
-                                  type="number"
-                                  value={p.score}
-                                  onChange={(e) => handleParticipantChange(p._id, 'score', e.target.value)}
-                                  placeholder="—"
-                                  className="w-16 px-2 py-1 text-xs rounded-lg border border-slate-200 text-center font-bold"
-                                />
-                              </td>
-
-                              {/* Feedback */}
-                              <td className="py-3 px-4">
-                                <input
-                                  type="text"
-                                  value={p.feedback}
-                                  onChange={(e) => handleParticipantChange(p._id, 'feedback', e.target.value)}
-                                  placeholder="Observations / remarks..."
-                                  className="w-full px-2 py-1 text-xs rounded-lg border border-slate-200"
-                                />
-                              </td>
-
-                              {/* Actions */}
-                              <td className="py-3 px-4 text-right">
-                                {!isRoundCompleted ? (
-                                  <button
-                                    onClick={() => {
-                                      setSelectedParticipant(p);
-                                      setTargetBatchId(p.batch?._id || batches[0]?._id || '');
-                                      setMoveBatchModalOpen(true);
-                                    }}
-                                    className="text-[11px] font-semibold text-sky-600 hover:text-sky-800"
-                                  >
-                                    Move Batch
-                                  </button>
-                                ) : (
-                                  <span className="text-[11px] text-slate-400 font-medium">Locked</span>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Sticky Action Footer */}
                 <div className="bg-slate-50 p-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
                   <div className="text-xs text-slate-500">
-                    Candidate attendance and outcomes are saved immediately to the server upon clicking below.
+                    {isRoundCompleted
+                      ? 'This round is finished. Results are locked.'
+                      : 'Your changes are kept only after you press Save.'}
                   </div>
-
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={handleSaveAttendance}
-                      disabled={isSavingAttendance}
-                      className="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition-colors disabled:opacity-50"
-                    >
-                      {isSavingAttendance ? 'Saving Attendance...' : 'Save Attendance Only'}
-                    </button>
-                    <button
-                      onClick={handleSaveResults}
-                      disabled={isSavingResults}
-                      className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shadow-sky-600/20 transition-all disabled:opacity-50"
-                    >
-                      {isSavingResults ? 'Saving Results...' : 'Save Evaluation Results'}
-                    </button>
-                  </div>
+                  <button
+                    onClick={handleSaveAll}
+                    disabled={isSavingResults || isRoundCompleted}
+                    className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition-all disabled:opacity-50"
+                  >
+                    {isSavingResults ? 'Saving...' : 'Save'}
+                  </button>
                 </div>
               </div>
             </div>
