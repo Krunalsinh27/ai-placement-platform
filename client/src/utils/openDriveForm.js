@@ -1,3 +1,5 @@
+import { presetRounds, validateRoundPlan } from './roundPlan';
+
 export const BRANCH_OPTIONS = ['CSE', 'IT', 'ECE', 'EEE', 'MECH', 'CIVIL', 'AI&DS'];
 
 export const emptyOpenDriveForm = () => ({
@@ -11,6 +13,7 @@ export const emptyOpenDriveForm = () => ({
   requiredSkills: '',
   lastDateToApply: '',
   driveDate: '',
+  roundPlan: presetRounds('standard'),
 });
 
 const ymd = (d) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -55,6 +58,7 @@ export function toOpenDrivePayload(form) {
     requiredSkills: form.requiredSkills.split(',').map((s) => s.trim()).filter(Boolean),
     lastDateToApply: form.lastDateToApply,
     driveDate: form.driveDate,
+    roundPlan: form.roundPlan.map((r) => ({ name: r.name.trim(), type: r.type, deliveryMode: r.deliveryMode })),
   };
 }
 
@@ -65,4 +69,25 @@ export function openDriveState(drive) {
   if (m === 'held') return { key: 'review', label: 'In review', tone: 'bg-amber-50 text-amber-800 border-amber-300' };
   if (drive.status === 'closed' || drive.applicationsClosed) return { key: 'closed', label: 'Closed', tone: 'bg-slate-100 text-slate-600 border-slate-200' };
   return { key: 'live', label: 'Live', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+}
+
+export const WIZARD_STEPS = [
+  { key: 'job', label: 'The job', fields: ['role', 'packageLpa', 'location'] },
+  { key: 'who', label: 'Who and when', fields: ['minCgpa', 'maxBacklogs', 'allowedBranches', 'lastDateToApply', 'driveDate'] },
+  { key: 'rounds', label: 'Rounds', fields: ['roundPlan'] },
+];
+
+/** Errors for one wizard step only, so the recruiter is never shown problems from steps they have not reached. */
+export function validateStep(stepIndex, form, now = Date.now()) {
+  const step = WIZARD_STEPS[stepIndex];
+  const all = validateOpenDrive(form, now);
+  const errors = {};
+  step.fields.forEach((f) => {
+    if (all[f]) errors[f] = all[f];
+  });
+  if (step.key === 'rounds') {
+    const msg = validateRoundPlan(form.roundPlan);
+    if (msg) errors.roundPlan = msg;
+  }
+  return errors;
 }

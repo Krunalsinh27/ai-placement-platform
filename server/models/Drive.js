@@ -26,6 +26,18 @@ const driveSchema = new mongoose.Schema(
       default: 'colleges',
       index: true,
     },
+    // Rounds chosen when the drive was posted. Empty means the platform default rounds are used.
+    roundPlan: {
+      type: [
+        {
+          _id: false,
+          name: { type: String, trim: true, maxlength: 60 },
+          type: { type: String },
+          deliveryMode: { type: String },
+        },
+      ],
+      default: [],
+    },
     // Safety review for open drives. Campus drives and old data stay 'live'.
     moderation: {
       status: { type: String, enum: ['live', 'held', 'rejected'], default: 'live' },

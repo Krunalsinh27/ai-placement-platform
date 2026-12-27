@@ -5,6 +5,7 @@ const { getEndOfDayIST } = require('../utils/pipelineService');
 const { parseISTDateTime } = require('../utils/dateTime');
 const { canStudentSeeDrive, studentVisibilityConditions } = require('../services/driveAudience');
 const { evaluateOpenDrive, shouldAutoHide } = require('../services/openDriveGuard');
+const { sanitizeRoundPlan } = require('../services/roundPlan');
 
 /**
  * Helper to automatically close drives whose application deadline has passed & initialize pipeline
@@ -208,6 +209,11 @@ const createOpenDrive = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Last date to apply must be in the future' });
     }
 
+    const planResult = sanitizeRoundPlan(req.body.roundPlan);
+    if (planResult.error) {
+      return res.status(400).json({ success: false, message: planResult.error });
+    }
+
     const { sanitizeSkillList } = require('../services/ai');
     const skills = sanitizeSkillList(requiredSkills, 50);
     const preferred = sanitizeSkillList(preferredSkills, 50);
@@ -230,6 +236,7 @@ const createOpenDrive = async (req, res, next) => {
 
     const drive = await Drive.create({
       audience: 'all_students',
+      roundPlan: planResult.plan,
       moderation: { status: verdict.status, reasons: verdict.reasons },
       college: null,
       colleges: [],
