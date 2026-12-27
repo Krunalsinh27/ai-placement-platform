@@ -51,6 +51,8 @@ import { validateTestWindow, isMissingTestWindow } from '../../utils/recruiterPi
 import RankedApplicantsView from '../../components/recruitment/RankedApplicantsView';
 import PipelineBoard from '../../components/recruitment/PipelineBoard';
 import { confirmAction } from '../../utils/confirmStore';
+import GuidedStepBar from '../../components/recruitment/GuidedStepBar';
+import { getDriveStage, collegeLine } from '../../utils/driveStages';
 
 const DrivePipeline = () => {
   const { id } = useParams();
@@ -63,6 +65,7 @@ const DrivePipeline = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [resultFilter, setResultFilter] = useState('all');
   const [showAiRanked, setShowAiRanked] = useState(false);
+  const [closingApplications, setClosingApplications] = useState(false);
 
   // Modals
   const [autoSplitModalOpen, setAutoSplitModalOpen] = useState(false);
@@ -347,6 +350,36 @@ const DrivePipeline = () => {
 
   const rounds = driveData?.rounds || [];
   const drive = driveData?.drive;
+  const stage = getDriveStage({ drive, metrics: driveData?.metrics, rounds });
+
+  // Recruiter closes applications on an open drive (campus drives are closed by the college TPO)
+  const closeApplicationsNow = async () => {
+    const count = driveData?.metrics?.validApplicants || 0;
+    const ok = await confirmAction({
+      title: 'Close applications?',
+      message: `${count} verified candidate${count === 1 ? '' : 's'} will move to Round 1. Students will no longer be able to apply. This cannot be undone from here.`,
+      confirmLabel: 'Close and start Round 1',
+    });
+    if (!ok) return;
+    setClosingApplications(true);
+    try {
+      const res = await api.put(`/drives/${id}/freeze`);
+      toast.success(res.data?.message || 'Applications closed');
+      await fetchDriveProgress();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not close applications');
+    } finally {
+      setClosingApplications(false);
+    }
+  };
+
+  const handleGuidedAction = (action, next) => {
+    if (action === 'close') return closeApplicationsNow();
+    setShowAiRanked(false);
+    if (action === 'offers') return setActiveTab('offers');
+    if (action === 'openRound' && typeof next.roundIndex === 'number') return setActiveTab(next.roundIndex);
+    return undefined;
+  };
   const currentRound = typeof activeTab === 'number' ? rounds[activeTab] : null;
   const batches = currentRound?.batches || [];
 
@@ -1535,7 +1568,7 @@ const DrivePipeline = () => {
               )}
             </div>
             <p className="text-xs text-slate-500">
-              College: <span className="font-semibold text-slate-700">{drive.college?.name}</span> • Package:{' '}
+              College: <span className="font-semibold text-slate-700">{collegeLine(drive)}</span> • Package:{' '}
               <span className="font-bold text-sky-600">
                 {drive.packageLpa != null && !isNaN(drive.packageLpa) ? `${drive.packageLpa} LPA` : '—'}
               </span> • Drive Date:{' '}
@@ -1594,8 +1627,10 @@ const DrivePipeline = () => {
         </div>
       </div>
 
-      {/* Warning banner if applications not closed */}
-      {!drive.applicationsClosed && (
+      <GuidedStepBar stage={stage} busy={closingApplications} onAction={handleGuidedAction} />
+
+      {/* Campus drives only: the step card above already explains open drives */}
+      {!drive.applicationsClosed && drive.audience !== 'all_students' && (
         <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div className="text-xs">
@@ -1614,7 +1649,9 @@ const DrivePipeline = () => {
           <Layers className="w-12 h-12 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-800">Recruitment Rounds Not Initialized</h3>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Recruitment rounds and batches are automatically generated when candidate applications close.
+            {drive.audience === 'all_students'
+              ? 'Rounds are created when you close applications. Use the Next step card above.'
+              : 'Recruitment rounds and batches are automatically generated when candidate applications close.'}
           </p>
         </div>
       ) : (
