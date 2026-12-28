@@ -56,6 +56,8 @@ import GuidedStepBar from '../../components/recruitment/GuidedStepBar';
 import { getDriveStage, collegeLine } from '../../utils/driveStages';
 import RoundGuide from '../../components/recruitment/RoundGuide';
 import RoundCandidates from '../../components/recruitment/RoundCandidates';
+import OffersBoard from '../../components/recruitment/OffersBoard';
+import { buildOfferRows, offerCounts, offerFormDefaults } from '../../utils/offerBoard';
 import { applyAttendance, applyResult, RESULT_FILTERS } from '../../utils/roundCandidates';
 import { cutoffMode, initialCutoffInput, previewCutoff, cutoffPayload } from '../../utils/roundCutoff';
 import { getRoundGuide } from '../../utils/roundGuide';
@@ -1481,12 +1483,12 @@ const DrivePipeline = () => {
   const handleExtendOffers = async (e) => {
     e.preventDefault();
     if (offerForm.selectedStudentIds.length === 0) {
-      toast.error('Select at least one candidate to extend an offer');
+      toast.error('Tick at least one candidate first');
       return;
     }
 
     if (!offerForm.expiryDate) {
-      toast.error('Please specify an offer acceptance deadline');
+      toast.error('Choose the date by which students must reply');
       return;
     }
 
@@ -1572,6 +1574,14 @@ const DrivePipeline = () => {
   const eligibleForOfferCandidates = lastPublishedRound
     ? lastPublishedRound.participants.filter((p) => p.result === 'cleared')
     : [];
+  const offerRows = buildOfferRows(eligibleForOfferCandidates, driveData?.offers || []);
+  const offerRowCounts = offerCounts(offerRows);
+
+  // Opens the offer form with the drive's own role, package and a deadline a week away.
+  const openOfferForm = (studentIds) => {
+    setOfferForm({ ...offerFormDefaults(drive), selectedStudentIds: studentIds });
+    setOfferModalOpen(true);
+  };
 
   return (
     <div className="space-y-6">
@@ -1776,7 +1786,7 @@ const DrivePipeline = () => {
                 }`}
             >
               <Award className="w-4 h-4" />
-              <span>Offers & Selection</span>
+              <span>Offers</span>
               <span
                 className={`text-[10px] px-2 py-0.5 rounded-full ${activeTab === 'offers' ? 'bg-white/25 text-white' : 'bg-emerald-50 text-emerald-700'
                   }`}
@@ -3180,105 +3190,15 @@ const DrivePipeline = () => {
         </div>
       )}
 
-          {/* TAB CONTENT: OFFERS & SELECTION */}
+          {/* TAB CONTENT: OFFERS */}
           {activeTab === 'offers' && (
-            <div className="space-y-6">
-              {/* Offers Header Card */}
-              <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs uppercase">
-                      Final Hiring Step
-                    </span>
-                  </div>
-                  <h2 className="text-xl font-black text-slate-900">Employment Offers & Selection</h2>
-                  <p className="text-xs text-slate-500 max-w-xl">
-                    Extend official corporate employment offers to shortlisted candidates. Selected candidates will be able to
-                    Accept or Decline within their student portal.
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => {
-                    // pre-select all eligible candidates
-                    const candidateIds = eligibleForOfferCandidates.map((c) => c.student._id);
-                    setOfferForm((prev) => ({
-                      ...prev,
-                      selectedStudentIds: candidateIds,
-                    }));
-                    setOfferModalOpen(true);
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-all self-start sm:self-auto"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>Extend Bulk Offers</span>
-                </button>
-              </div>
-
-              {/* Extended Offers Table */}
-              <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
-                <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="font-bold text-slate-900 text-sm">Extended Offers Log</h3>
-                  <span className="text-xs text-slate-500">
-                    Total: {driveData.metrics?.totalOffers || 0} • Accepted: {driveData.metrics?.acceptedOffers || 0}
-                  </span>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-500 uppercase font-semibold border-b border-slate-200/80 tracking-wider">
-                      <tr>
-                        <th className="py-3 px-4">Candidate</th>
-                        <th className="py-3 px-4">Role / Title</th>
-                        <th className="py-3 px-4">Package</th>
-                        <th className="py-3 px-4">Offered On</th>
-                        <th className="py-3 px-4">Expiry Date</th>
-                        <th className="py-3 px-4 text-center">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {eligibleForOfferCandidates.length === 0 ? (
-                        <tr>
-                          <td colSpan={6} className="py-12 text-center text-slate-400">
-                            No candidates have cleared all rounds yet, or no offers have been recorded.
-                          </td>
-                        </tr>
-                      ) : (
-                        eligibleForOfferCandidates.map((cand) => {
-                          const student = cand.student;
-                          return (
-                            <tr key={cand._id} className="hover:bg-slate-50/70 transition-colors">
-                              <td className="py-3.5 px-4">
-                                <div className="font-bold text-slate-900">{student?.user?.name}</div>
-                                <div className="text-[11px] text-slate-500 font-mono">
-                                  {student?.enrollmentNo} • {student?.branch}
-                                </div>
-                              </td>
-                              <td className="py-3.5 px-4 font-semibold text-slate-700">{drive.role}</td>
-                              <td className="py-3.5 px-4 font-black text-emerald-600">
-                                {drive.packageLpa != null && !isNaN(drive.packageLpa) ? `${drive.packageLpa} LPA` : '—'}
-                              </td>
-                              <td className="py-3.5 px-4 text-slate-500">
-                                {formatISTDate(new Date())}
-                              </td>
-                              <td className="py-3.5 px-4 text-slate-500">
-                                {offerForm.expiryDate ? formatISTDate(offerForm.expiryDate) : '7 Days'}
-                              </td>
-                              <td className="py-3.5 px-4 text-center">
-                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
-                                  <Clock className="w-3 h-3 text-amber-600" />
-                                  <span>Pending Acceptance</span>
-                                </span>
-                              </td>
-                            </tr>
-                          );
-                        })
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
+            <OffersBoard
+              rows={offerRows}
+              counts={offerRowCounts}
+              role={drive.role}
+              packageLpa={drive.packageLpa}
+              onSend={openOfferForm}
+            />
           )}
 
           {/* TAB CONTENT: COLLEGE-WISE APPLICANT ANALYTICS (Phase D) */}
@@ -4141,16 +4061,24 @@ const DrivePipeline = () => {
       {/* EXTEND BULK OFFERS MODAL */}
       {offerModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
-            <div className="flex items-center gap-2 text-emerald-600">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+            <div className="flex items-center gap-2 text-brand-600">
               <Sparkles className="w-5 h-5" />
-              <h3 className="text-base font-bold text-slate-900">Extend Bulk Employment Offers</h3>
+              <h3 className="text-base font-black text-slate-900">
+                Send offer{offerForm.selectedStudentIds.length === 1 ? '' : 's'} to {offerForm.selectedStudentIds.length} candidate
+                {offerForm.selectedStudentIds.length === 1 ? '' : 's'}
+              </h3>
             </div>
+
+            <p className="text-xs text-slate-500">
+              Students get a message and answer Accept or Decline from their own page. The details below are filled in
+              from the drive. Change them only if this offer differs.
+            </p>
 
             <form onSubmit={handleExtendOffers} className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Designation / Role</label>
+                  <label className="font-semibold text-slate-700 block mb-1">Job title</label>
                   <input
                     type="text"
                     required
@@ -4159,14 +4087,12 @@ const DrivePipeline = () => {
                     className="w-full px-3 py-2 rounded-xl border border-slate-300"
                   />
                 </div>
-
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">
-                    Package (CTC in LPA) <span className="text-xs text-slate-400 font-normal">(optional)</span>
-                  </label>
+                  <label className="font-semibold text-slate-700 block mb-1">Package (LPA)</label>
                   <input
                     type="number"
                     step="0.1"
+                    min="0"
                     value={offerForm.packageLpa}
                     onChange={(e) => setOfferForm({ ...offerForm, packageLpa: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300"
@@ -4176,17 +4102,7 @@ const DrivePipeline = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Anticipated Joining Date</label>
-                  <input
-                    type="date"
-                    value={offerForm.joiningDate}
-                    onChange={(e) => setOfferForm({ ...offerForm, joiningDate: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300"
-                  />
-                </div>
-
-                <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Offer Acceptance Deadline</label>
+                  <label className="font-semibold text-slate-700 block mb-1">Reply by</label>
                   <input
                     type="date"
                     required
@@ -4195,41 +4111,16 @@ const DrivePipeline = () => {
                     className="w-full px-3 py-2 rounded-xl border border-slate-300"
                   />
                 </div>
-              </div>
-
-              {/* Select Candidates */}
-              <div>
-                <label className="font-semibold text-slate-700 block mb-1">
-                  Selected Candidates ({offerForm.selectedStudentIds.length} checked)
-                </label>
-                <div className="max-h-40 overflow-y-auto p-2 bg-slate-50 rounded-xl border border-slate-200 divide-y divide-slate-100">
-                  {eligibleForOfferCandidates.length === 0 ? (
-                    <div className="text-center py-4 text-slate-400">No candidates available.</div>
-                  ) : (
-                    eligibleForOfferCandidates.map((cand) => {
-                      const student = cand.student;
-                      const isChecked = offerForm.selectedStudentIds.includes(student._id);
-                      return (
-                        <label key={student._id} className="flex items-center gap-2 py-1.5 cursor-pointer">
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => {
-                              setOfferForm((prev) => ({
-                                ...prev,
-                                selectedStudentIds: isChecked
-                                  ? prev.selectedStudentIds.filter((id) => id !== student._id)
-                                  : [...prev.selectedStudentIds, student._id],
-                              }));
-                            }}
-                            className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-                          />
-                          <span className="font-bold text-slate-800">{student.user?.name}</span>
-                          <span className="text-slate-400">({student.enrollmentNo})</span>
-                        </label>
-                      );
-                    })
-                  )}
+                <div>
+                  <label className="font-semibold text-slate-700 block mb-1">
+                    Joining date <span className="text-slate-400 font-normal">(optional)</span>
+                  </label>
+                  <input
+                    type="date"
+                    value={offerForm.joiningDate}
+                    onChange={(e) => setOfferForm({ ...offerForm, joiningDate: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300"
+                  />
                 </div>
               </div>
 
@@ -4237,16 +4128,16 @@ const DrivePipeline = () => {
                 <button
                   type="button"
                   onClick={() => setOfferModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold"
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmittingOffers}
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold disabled:opacity-50 cursor-pointer"
                 >
-                  {isSubmittingOffers ? 'Sending Offers...' : 'Issue Offers'}
+                  {isSubmittingOffers ? 'Sending...' : 'Send offers'}
                 </button>
               </div>
             </form>

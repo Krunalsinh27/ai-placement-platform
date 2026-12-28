@@ -1,4 +1,5 @@
 const { resolveCutoff } = require('../services/cutoff');
+const { effectiveOfferStatus, offerSendAction } = require('../services/offerStatus');
 const mongoose = require('mongoose');
 const PDFDocument = require('pdfkit');
 const {
@@ -259,8 +260,21 @@ const getDriveProgress = async (req, res, next) => {
     const validApplications = applications.filter((app) => !excludedIds.includes(app.student._id.toString()));
 
     // Offers count
-    const offers = await Offer.find({ drive: drive._id });
+    const offers = await Offer.find({ drive: drive._id })
+      .populate({ path: 'student', select: 'enrollmentNo branch user', populate: { path: 'user', select: 'name' } })
+      .sort({ offeredAt: -1 });
     const acceptedOffers = offers.filter((o) => o.status === 'accepted');
+    const offerList = offers.map((o) => ({
+      _id: o._id,
+      student: o.student,
+      status: effectiveOfferStatus(o),
+      packageLpa: o.packageLpa,
+      role: o.role,
+      offeredAt: o.offeredAt,
+      expiryDate: o.expiryDate,
+      respondedAt: o.respondedAt,
+      joiningDate: o.joiningDate,
+    }));
 
     res.status(200).json({
       success: true,
@@ -270,6 +284,7 @@ const getDriveProgress = async (req, res, next) => {
         ...a.toObject(),
         isExcluded: excludedIds.includes(a.student._id.toString()),
       })),
+      offers: offerList,
       metrics: {
         totalApplied: applications.length,
         validApplicants: validApplications.length,
@@ -1443,6 +1458,7 @@ const extendBulkOffers = async (req, res, next) => {
     }
 
     const createdOffers = [];
+    let skippedAccepted = 0;
 
     for (const item of offers) {
       const { studentId, packageLpa, joiningDate, expiryDate, role, designation } = item;
@@ -1458,6 +1474,11 @@ const extendBulkOffers = async (req, res, next) => {
 
       // Check if offer already extended
       let offerDoc = await Offer.findOne({ drive: drive._id, student: studentId });
+      // Sending again must never undo an offer the student already accepted
+      if (offerSendAction(offerDoc) === 'skip') {
+        skippedAccepted += 1;
+        continue;
+      }
       if (!offerDoc) {
         offerDoc = await Offer.create({
           drive: drive._id,
@@ -1477,6 +1498,8 @@ const extendBulkOffers = async (req, res, next) => {
         offerDoc.expiryDate = parseISTDateTime(expiryDate);
         if (joiningDate) offerDoc.joiningDate = parseISTDateTime(joiningDate);
         offerDoc.status = 'offered';
+        offerDoc.offeredAt = new Date();
+        offerDoc.respondedAt = null;
         await offerDoc.save();
       }
 
@@ -1499,7 +1522,9 @@ const extendBulkOffers = async (req, res, next) => {
 
     res.status(201).json({
       success: true,
-      message: `Successfully extended ${createdOffers.length} employment offer(s).`,
+      message:
+        `Sent ${createdOffers.length} offer(s).` +
+        (skippedAccepted > 0 ? ` ${skippedAccepted} already accepted, so no new offer was sent to them.` : ''),
       offers: createdOffers,
     });
   } catch (error) {

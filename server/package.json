@@ -65,6 +65,7 @@
     "test:round-plan": "node tests/testRoundPlan.js",
     "test:off-campus": "node tests/testOffCampusActivity.js",
     "test:cutoff": "node tests/testCutoff.js",
+    "test:offer-status": "node tests/testOfferStatus.js",
     "test:seedguard": "node tests/testSeedGuard.js",
     "test:redis": "node tests/testRedisDurable.js",
     "test:ratelimit": "node tests/testRedisRateLimitResilience.js",
