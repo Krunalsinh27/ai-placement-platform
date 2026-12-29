@@ -35,14 +35,16 @@ export function roundResultCounts(participants = []) {
   };
 }
 
-export function getRoundGuide({ round, participants, questionCount = 0 } = {}) {
+export function getRoundGuide({ round, participants, questionCount = 0, slotCount = null } = {}) {
   if (!round) return null;
   const published = Boolean(round.resultsPublished) || round.status === 'completed';
   const gaps = published ? [] : roundSetupGaps(round, questionCount);
   const c = roundResultCounts(participants || round.participants || []);
   const interview = INTERVIEW_TYPES.includes(round.type);
 
-  const setupDone = published || gaps.length === 0;
+  // An interview round also needs interviewers and time slots (slotCount is null until loaded)
+  const needsSchedule = !published && interview && slotCount === 0 && c.total > 0;
+  const setupDone = published || (gaps.length === 0 && !needsSchedule);
   const runDone = published || (c.total > 0 && c.pending === 0);
 
   const steps = [
@@ -52,9 +54,11 @@ export function getRoundGuide({ round, participants, questionCount = 0 } = {}) {
       done: setupDone,
       text: setupDone
         ? 'Date, mode and details are ready.'
-        : `Still needed: ${gaps.join(', ')}.`,
-      action: setupDone ? null : 'settings',
-      actionLabel: 'Edit round details',
+        : gaps.length > 0
+        ? `Still needed: ${gaps.join(', ')}.`
+        : 'Choose who interviews and when. Each candidate then gets a time slot.',
+      action: setupDone ? null : gaps.length > 0 ? 'settings' : 'interviews',
+      actionLabel: gaps.length > 0 ? 'Edit round details' : 'Set up interviews',
     },
     {
       key: 'run',
