@@ -82,3 +82,21 @@ describe('platform test hint', () => {
     expect(g.steps[1].text).toContain('filled in automatically');
   });
 });
+
+describe('interview rounds need a schedule', () => {
+  const round = { date: '2026-12-30', deliveryMode: 'online_external', venueOrLink: 'x', type: 'technical' };
+  const people = [{ attendance: 'pending', result: 'pending' }];
+  it('asks to set up interviews when there are no slots yet', () => {
+    const g = getRoundGuide({ round, participants: people, slotCount: 0 });
+    expect(g.steps[0].done).toBe(false);
+    expect(g.steps[0].action).toBe('interviews');
+    expect(g.steps[0].actionLabel).toBe('Set up interviews');
+  });
+  it('is ready once slots exist, or while slots are still loading', () => {
+    expect(getRoundGuide({ round, participants: people, slotCount: 3 }).steps[0].done).toBe(true);
+    expect(getRoundGuide({ round, participants: people, slotCount: null }).steps[0].done).toBe(true);
+  });
+  it('does not affect non-interview rounds', () => {
+    expect(getRoundGuide({ round: { ...round, type: 'aptitude' }, participants: people, slotCount: 0 }).steps[0].done).toBe(true);
+  });
+});

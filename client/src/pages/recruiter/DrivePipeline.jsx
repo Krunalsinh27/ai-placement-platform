@@ -57,6 +57,8 @@ import { getDriveStage, collegeLine } from '../../utils/driveStages';
 import RoundGuide from '../../components/recruitment/RoundGuide';
 import RoundCandidates from '../../components/recruitment/RoundCandidates';
 import OffersBoard from '../../components/recruitment/OffersBoard';
+import InterviewSetup from '../../components/recruitment/InterviewSetup';
+import { buildPanelPayloads } from '../../utils/interviewSetup';
 import { buildOfferRows, offerCounts, offerFormDefaults } from '../../utils/offerBoard';
 import { applyAttendance, applyResult, RESULT_FILTERS } from '../../utils/roundCandidates';
 import { cutoffMode, initialCutoffInput, previewCutoff, cutoffPayload } from '../../utils/roundCutoff';
@@ -226,13 +228,8 @@ const DrivePipeline = () => {
   });
   const [isSavingPanel, setIsSavingPanel] = useState(false);
 
-  // Auto-Schedule Modal State
-  const [autoScheduleModalOpen, setAutoScheduleModalOpen] = useState(false);
-  const [autoScheduleForm, setAutoScheduleForm] = useState({
-    startTime: '',
-    slotDurationMinutes: 30,
-    breakMinutes: 0,
-  });
+  // Interview setup (panels and schedule in one form)
+  const [interviewSetupOpen, setInterviewSetupOpen] = useState(false);
   const [isAutoScheduling, setIsAutoScheduling] = useState(false);
 
   // Evaluation Modal State
@@ -770,24 +767,23 @@ const DrivePipeline = () => {
     }
   };
 
-  const handleAutoSchedule = async (e) => {
-    e.preventDefault();
+  // Creates the panels the recruiter typed in, then spreads the candidates over time slots.
+  const handleSetupInterviews = async (form) => {
     if (!currentRound) return;
-    if (!autoScheduleForm.startTime) {
-      toast.error('Please select interview start date and time');
-      return;
-    }
-    if (panels.length === 0) {
-      toast.error('Please create at least one panel before auto-scheduling slots');
-      return;
-    }
-
     setIsAutoScheduling(true);
     try {
+      const newPanels = buildPanelPayloads(form.interviewers, {
+        venueOrLink: form.venueOrLink,
+        existingCount: panels.length,
+      });
+      for (const payload of newPanels) {
+        await api.post(`/rounds/${currentRound._id}/panels`, payload);
+      }
+
       const res = await api.post(`/rounds/${currentRound._id}/slots/auto-schedule`, {
-        startTime: autoScheduleForm.startTime,
-        slotDurationMinutes: Number(autoScheduleForm.slotDurationMinutes) || 30,
-        breakMinutes: Number(autoScheduleForm.breakMinutes) || 0,
+        startTime: form.startTime,
+        slotDurationMinutes: Number(form.minutes) || 30,
+        breakMinutes: Number(form.breakMinutes) || 0,
       });
 
       if (res.data.success) {
@@ -816,14 +812,15 @@ const DrivePipeline = () => {
             </div>
           ), { duration: 7000 });
         }
-        setAutoScheduleModalOpen(false);
-        fetchPanelsAndSlots(currentRound._id);
-        fetchDriveProgress();
+        setInterviewSetupOpen(false);
       }
     } catch (err) {
-      console.error('Auto schedule slots error:', err);
-      toast.error(err.response?.data?.message || 'Failed to auto-schedule interview slots');
+      console.error('Interview setup error:', err);
+      toast.error(err.response?.data?.message || 'Could not set up the interviews. Please try again.');
     } finally {
+      // Panels may have been created even if scheduling failed, so always refresh.
+      fetchPanelsAndSlots(currentRound._id);
+      fetchDriveProgress();
       setIsAutoScheduling(false);
     }
   };
@@ -1279,12 +1276,14 @@ const DrivePipeline = () => {
         round: currentRound,
         participants: currentRound.participants,
         questionCount: questionStats.questionCount || currentRound.questionCount || 0,
+        slotCount: isInterviewRound && !loadingSlots ? slots.length : null,
       })
     : null;
 
   const handleRoundGuideAction = (action) => {
     if (action === 'settings') return openRoundSettings();
     if (action === 'publish') return handlePublishClick();
+    if (action === 'interviews') return setInterviewSetupOpen(true);
     if (action === 'work') {
       if (isInterviewRound) setRoundViewMode('roster');
       // wait a tick so the roster has rendered before scrolling to it
@@ -2085,7 +2084,7 @@ const DrivePipeline = () => {
                       }`}
                     >
                       <Video className="w-3.5 h-3.5" />
-                      <span>Conduct Interviews (Live Queue)</span>
+                      <span>Run interviews</span>
                     </button>
                     <button
                       onClick={() => setRoundViewMode('roster')}
@@ -2096,32 +2095,18 @@ const DrivePipeline = () => {
                       }`}
                     >
                       <Users className="w-3.5 h-3.5" />
-                      <span>Candidate Roster & Batches</span>
+                      <span>All candidates</span>
                     </button>
                   </div>
 
                   {roundViewMode === 'conduct' && (
                     <div className="flex flex-wrap items-center gap-2">
                       <button
-                        onClick={handleOpenCreatePanel}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5 text-sky-600" />
-                        <span>Add Panel</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setAutoScheduleForm({
-                            startTime: getISTDateDefault(currentRound.date || driveData?.drive?.driveDate),
-                            slotDurationMinutes: currentRound.slotDurationMinutes || 30,
-                            breakMinutes: 0,
-                          });
-                          setAutoScheduleModalOpen(true);
-                        }}
+                        onClick={() => setInterviewSetupOpen(true)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition-colors cursor-pointer border border-brand-200/60"
                       >
                         <Clock className="w-3.5 h-3.5 text-brand-600" />
-                        <span>Auto-Schedule Slots</span>
+                        <span>{slots.length > 0 ? 'Change interviewers or times' : 'Set up interviews'}</span>
                       </button>
                     </div>
                   )}
@@ -2172,51 +2157,21 @@ const DrivePipeline = () => {
                     </div>
                   </div>
 
-                  {/* Empty State: No Panels Configured */}
-                  {panels.length === 0 && (
-                    <div className="bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center space-y-3">
-                      <Users className="w-10 h-10 text-slate-300 mx-auto" />
-                      <h3 className="text-sm font-bold text-slate-800">No Interview Panels Configured</h3>
+                  {/* Not set up yet: one card, one button */}
+                  {slots.length === 0 && (
+                    <div className="bg-white rounded-xl border border-dashed border-brand-300 p-8 text-center space-y-3">
+                      <Users className="w-10 h-10 text-brand-300 mx-auto" />
+                      <h3 className="text-sm font-bold text-slate-800">Set up your interviews</h3>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
-                        Create interview panels (e.g. Panel 1 - Technical, Panel 2 - HR) with interviewer names. Once panels are set up, run Auto-Schedule to allocate candidate interview slots and generate meeting links.
+                        Tell us who will interview and when to start. We give each of the{' '}
+                        {currentRound.participants?.length || 0} candidates a time slot and a video link, and tell them.
                       </p>
                       <button
-                        onClick={handleOpenCreatePanel}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-600 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
-                      >
-                        <Plus className="w-4 h-4" />
-                        <span>Create First Panel</span>
-                      </button>
-                    </div>
-                  )}
-
-                  {/* Empty State: Panels exist but slots not yet auto-scheduled */}
-                  {panels.length > 0 && slots.length === 0 && (
-                    <div className="bg-sky-50 rounded-xl border border-sky-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-sky-600" />
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
-                            {panels.length} Panel(s) Ready for Scheduling
-                          </h4>
-                        </div>
-                        <p className="text-xs text-sky-800">
-                          Click Auto-Schedule to distribute all {currentRound.participants?.length || 0} enrolled candidates across your configured panels, check for schedule clashes across campus, and generate unique video links.
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setAutoScheduleForm({
-                            startTime: getISTDateDefault(currentRound.date || driveData?.drive?.driveDate),
-                            slotDurationMinutes: currentRound.slotDurationMinutes || 30,
-                            breakMinutes: 0,
-                          });
-                          setAutoScheduleModalOpen(true);
-                        }}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-600 text-white text-xs font-bold shadow-sm shrink-0 cursor-pointer"
+                        onClick={() => setInterviewSetupOpen(true)}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
                       >
                         <Clock className="w-4 h-4" />
-                        <span>Auto-Schedule Slots Now</span>
+                        <span>Set up interviews</span>
                       </button>
                     </div>
                   )}
@@ -5026,98 +4981,15 @@ const DrivePipeline = () => {
         </div>
       )}
 
-      {/* 2. AUTO-SCHEDULE SLOTS MODAL */}
-      {autoScheduleModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-brand-600" />
-                <h3 className="text-base font-bold text-slate-900">Auto-Schedule Interview Slots</h3>
-              </div>
-              <button
-                onClick={() => setAutoScheduleModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 text-sm font-bold cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <p className="text-xs text-slate-500">
-              Distribute all <strong>{currentRound?.participants?.length || 0}</strong> enrolled candidates across your{' '}
-              <strong>{panels.length}</strong> active panel(s) in sequential queue order. Unique meeting links (or panel custom links) will be generated.
-            </p>
-
-            <form onSubmit={handleAutoSchedule} className="space-y-3.5 text-xs">
-              <div>
-                <label className="font-semibold text-slate-700 block mb-1">
-                  First Slot Start Date & Time (IST - Default 10:00 AM)
-                </label>
-                <input
-                  type="datetime-local"
-                  required
-                  value={autoScheduleForm.startTime}
-                  onChange={(e) => setAutoScheduleForm({ ...autoScheduleForm, startTime: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                />
-                <p className="text-[11px] text-slate-500 mt-1">
-                  Standard interview start is 10:00 AM IST. Warning triggers if scheduled before 8:00 AM, after 9:00 PM IST, or outside the drive date.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Minutes per batch</label>
-                  <input
-                    type="number"
-                    min="10"
-                    max="180"
-                    required
-                    value={autoScheduleForm.slotDurationMinutes}
-                    onChange={(e) => setAutoScheduleForm({ ...autoScheduleForm, slotDurationMinutes: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Break Between Slots (Minutes)</label>
-                  <input
-                    type="number"
-                    min="0"
-                    max="60"
-                    value={autoScheduleForm.breakMinutes}
-                    onChange={(e) => setAutoScheduleForm({ ...autoScheduleForm, breakMinutes: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200/80 text-amber-900 text-[11px] flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <span>
-                  The scheduler automatically verifies each candidate against other ongoing drives and checks that no panel is double-booked.
-                </span>
-              </div>
-
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => setAutoScheduleModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isAutoScheduling}
-                  className="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold disabled:opacity-50 cursor-pointer shadow-xs"
-                >
-                  {isAutoScheduling ? 'Scheduling Slots...' : 'Generate Interview Schedule'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {interviewSetupOpen && currentRound && (
+        <InterviewSetup
+          existingPanels={panels}
+          candidateCount={currentRound.participants?.length || 0}
+          defaultStart={getISTDateDefault(currentRound.date || driveData?.drive?.driveDate)}
+          saving={isAutoScheduling}
+          onClose={() => setInterviewSetupOpen(false)}
+          onSubmit={handleSetupInterviews}
+        />
       )}
 
       {/* 3. EVALUATION MODAL */}
